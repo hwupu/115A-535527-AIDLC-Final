@@ -2,7 +2,7 @@
 - Date: 2026-11-29
 - Author: 張棨翔
 - Tool / model: Claude Code / Opus 5.5
-- PR: (number added when the PR is opened)
+- PR: #132
 
 ## Prompt
 Check the CP2 submission (uploaded 2026-11-28 from `849944c`) against the course pages for CP2 and the team
