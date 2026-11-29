@@ -40,5 +40,5 @@ Four outside-team participants across two prototype runs (U01–U04; records in 
 | Hesitation while the AI draft was generated (51–117 s, facilitator observation, both runs) | Planned (#112): record in 15–20 s parts and show the drafts of each part as soon as it is transcribed |
 | Hesitation at the misspelled 瘻管 (毆管, 樓管) in the transcript and the 量測禁忌 draft (facilitator observation, both runs) | Medical vocabulary hints for Whisper (#89) |
 | Confirming AI drafts one by one takes long; extra steps may put nurses off (U04, U03) | Planned (#113): confirm the AI drafts of one section at a time; checklist prompts (#87) |
-| Suggest the triage level from the TTAS criteria and the chief complaint (U04) | PO wants it (2026-11-24). It changes the rule that the nurse decides 檢傷級數 and the AI never does, so the design and a `DECISIONS.md` entry await team confirmation |
+| Suggest the triage level from the TTAS criteria and the chief complaint (U04) | Decided 2026-11-24, approved in the #116 review (2026-11-25): a program looks up a TTAS rule table from the chief complaint and the vitals and shows a 「TTAS 參考級數」 with the matched criterion; the LLM never outputs a level, and the nurse still selects and confirms 檢傷級數 (`DECISIONS.md`). Implementation: #115 |
 
