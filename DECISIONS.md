@@ -5,6 +5,25 @@ Update this line via PR at every handover. Week 9 (劉順松) now has a retrospe
 
 Entry format: Status, Context, Decision, Consequences, Decided by. New entries go at the top of the 2026-11 block.
 
+## 2026-11-29 — CP2 final record: the walking skeleton's slice was documents; correct and resubmit
+- Status: accepted (PO 張棨翔; reviewed in the `docs/cp2-final-corrections` PR)
+- Context: CP2 was uploaded to E3 on 2026-11-28 by 吳普軒 (#49) from `849944c`. That version disagreed with itself.
+  The report §9 and the worksheet checklist said every walking-skeleton item was done, but Part 2 still said the
+  slice "needs to be selected", the Part 3b "Explained by" column was empty, and the status files said the package
+  was not ready.
+- Decision: record what happened instead of either claim. The session was held with all four on 2026-11-26
+  (21:30–23:12); Parts 1, 2 and 5 were done; in Part 3 each member built and connected one piece, but the slice was
+  the CP2 record (#120, #125), not a new product feature. The non-author explainers given at the meeting are added to
+  Part 3b; in the Part 2 trace 張棨翔 explained the frontend box and its author, 吳普軒, corrected parts of it.
+  Earlier notes and ticks are kept, with dated
+  corrections next to them. The corrected package is uploaded again before the deadline.
+- Rejected: building a code slice on 2026-11-29 and recording it as the 11/26 session (that would misstate the
+  date); leaving the 11/28 upload unchanged (the report contradicted the worksheet).
+- Consequences: #131 stays open for the product-feature slice, which belongs in Phase 3. The "Future merge-day plan"
+  heading below still says "not executed"; it was written before the 11/26 meeting, and the outcome under it records
+  what happened.
+- Decided by: 張棨翔 (PO), with Claude Code drafting; 吳普軒 informed of the resubmission.
+
 ## 2026-11-28 — CP2 team requirements recorded as completed at the 2026-11-26 meeting
 - Status: participant report confirmed by 吳普軒; repository review does not independently verify every session event
 - Context: `_package.py` still listed the walking skeleton, merge day and the fresh-clone test as unfinished, because

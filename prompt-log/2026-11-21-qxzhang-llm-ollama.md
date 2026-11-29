@@ -2,7 +2,7 @@
 - Date: 2026-11-21
 - Author: 張棨翔
 - Tool / model: Claude Code / Opus 5.5
-- PR: (to fill)
+- PR: #85
 
 ## Prompt
 Make the app demo-able on the workstation for Nov 23 with the extraction model on Ollama: gemma3:1b first,
@@ -28,6 +28,6 @@ Ollama ran on CUDA, `ollama-pull` fetched the model, llm became ready after 83 s
 microphone (needs #83 as well).
 
 ## Outcome
-- Kept: (to fill)
-- Changed: (to fill)
-- Rejected (and why): (to fill)
+- Kept (outcome filled in on 2026-11-29): the Ollama runtime, gemma3:1b as the default and gemma4:e4b as the official model, prompt v4, the warm-up and `/ready`.
+- Changed: after my own test returned empty answers from gemma4:e4b, `think: false` for thinking models; the docs now separate the default and official models.
+- Rejected (and why): keeping Transformers/torch in the llm image (much larger, no GPU path). The four follow-ups in 吳普軒's review (offline start, `lru_cache` on a failed `/api/show`, no `MODEL_LOCK`, the healthcheck time) were not opened as issues.

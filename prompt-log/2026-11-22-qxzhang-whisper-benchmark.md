@@ -2,7 +2,7 @@
 - Date: 2026-11-22
 - Author: 張棨翔
 - Tool / model: Claude Code / Opus 5.5
-- PR: (to fill)
+- PR: #90
 
 ## Prompt
 Do A1: compare Whisper sizes for latency and CER, including masked speech and medical terms. I record the sentences
@@ -22,6 +22,6 @@ myself through a small recording page; then run the comparison and record the de
 Checked: eval tests pass (3); ruff clean on the new files; benchmark ran tiny, base, small and medium on all 36 clips.
 
 ## Outcome
-- Kept: (to fill)
-- Changed: (to fill)
-- Rejected (and why): (to fill)
+- Kept (outcome filled in on 2026-11-29): the benchmark script, the 18 sentences, `zh_digits()` and the decision for `small`.
+- Changed: none; 林均澔's first review point (the recording guide) was not changed before the merge.
+- Rejected (and why): `medium`: more accurate but about three times slower on CPU, too slow for triage.

@@ -2,7 +2,7 @@
 - Date: 2026-11-21
 - Author: 張棨翔
 - Tool / model: Claude Code / Opus 5.5
-- PR: (to fill)
+- PR: #84
 
 ## Prompt
 Fix #83: real-API recordings produce no transcript because the api drops the audio that arrives after
@@ -19,6 +19,6 @@ Checked: the new tests fail on `main` (3 failed / 2 passed) and pass with the fi
 passed, eval 2 passed, ruff clean. Not yet checked with a real microphone and Whisper in the browser.
 
 ## Outcome
-- Kept: (to fill)
-- Changed: (to fill)
-- Rejected (and why): (to fill)
+- Kept (outcome filled in on 2026-11-29): the backend fix (`awaiting_final`) and the five regression tests.
+- Changed: none.
+- Rejected (and why): a frontend change; as #83 asked, the fix is in the backend.

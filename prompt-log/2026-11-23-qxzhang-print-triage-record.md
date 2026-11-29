@@ -23,6 +23,6 @@ Checked in a Node 24 container: lint and typecheck clean, 76 tests passed, build
 for identifiers from the sample; none found.
 
 ## Outcome
-- Kept: (to fill)
-- Changed: (to fill)
-- Rejected (and why): (to fill)
+- Kept (outcome filled in on 2026-11-29): the ED-style printed record and its tests.
+- Changed: added the PR number to this entry.
+- Rejected (and why): diagnoses and the physical exam are left out of the printout; the sample PDF never enters git.

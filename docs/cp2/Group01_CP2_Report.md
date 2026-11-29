@@ -6,7 +6,9 @@
 
 Repository: https://github.com/hwupu/115A-535527-AIDLC-Final
 
-> Updated 2026-11-28. The walking skeleton, merge day and fresh-clone test were completed by all four of us on 2026-11-26 (21:30–23:12). Remaining gaps are in the final section; final readiness is recorded in SUBMISSION_STATUS.json.
+> Updated 2026-11-29 (final). All four of us held the walking skeleton and merge day at one meeting on 2026-11-26
+> (21:30–23:12, +08:00). The walking skeleton's slice was the CP2 record, not a new product feature (§9). What is
+> not done or not tested is listed under "Known gaps".
 
 ## What the tool does
 
@@ -131,32 +133,58 @@ screen, speaker labels, Whisper on the GPU, the TTAS reference level by rule tab
 no RAG, and the Week 8-12 steward records (Week 10 had no pull requests, #119). The Week 12 entry holds the
 merge-day plan and outcome.
 
-Week 9 is now recorded late from evidence: implementation and #73 were created Nov 4, but no Week 9 formal review by 414551016 was found across all 40 PRs. No completed Week 9 steward term is claimed. The single README/course-folder organization was explicitly confirmed by 劉順松 on Nov 26.
+Steward weeks: 吳普軒 Week 8, 劉順松 Week 9 and Week 12, 林均澔 Week 10, 張棨翔 Week 11; each has an entry. Three
+of them were written late, and they say so: Week 8 (no handover recorded), Week 9 (劉順松 worked on #73 that week
+but made no steward reviews, so the week is recorded as not carried out) and Week 10 (no pull requests that week;
+林均澔's reviews are in #74, #75, #90, #91 and #94). 劉順松's steward term is Week 12, in which he reviewed and
+merged #94–#96, #98, #120 and #124. The single README/course-folder organization was confirmed by 劉順松 on Nov 26.
 
 ## 8. Contributions
 
-Audited from all 40 repository PRs and formal review records on 2026-11-26, through main 924d688. Counts below are PRs authored and merged with base main; documentation is included. Written approvals are repository evidence, not certification of substantive human review or course credit. Reverted and restored PRs (#122/#123) remain in historical counts.
+Counted from GitHub on 2026-11-29, through main `849944c`. "Merged PRs" are PRs each member authored that merged
+into `main` (documentation included); "with code" counts those that change `.py`, `.ts`, `.vue`, `.js` or shell
+files. Reverted and restored PRs (#122/#123) stay in the counts.
 
-| Member | Merged main PR count | Written approval examples | Steward record |
-|---|---|---|---|
-| 吳普軒 | 16 | #67, #68, #85, #117 | Week 8 recorded late; handover not recorded |
-| 張棨翔 | 14 | #80, #81, #82, #109 | Week 11 recorded |
-| 劉順松 | 3 | #74, #94-#96, #98, #114, #120, #124 | Week 9 unverified execution; Week 12 recorded |
-| 林均澔 | 3 | #74, #75, #90, #91, #94 | Week 10 recorded late; no approvals that week |
+| Member | Area lead (README) | Merged PRs | With code | Main code PRs | Approvals with a written comment (examples) | Steward week |
+|---|---|---|---|---|---|---|
+| 吳普軒 | Frontend, CI | 18 | 12 | #56, #70–#72, #74, #109 | #67, #68, #85, #117 | Week 8 |
+| 張棨翔 | LLM, API, STT | 15 | 8 | #85, #95, #99, #117 | #80, #81, #82, #109 | Week 11 |
+| 劉順松 | Audit log, metrics | 4 | 4 | #73, #80 | #74, #94–#96, #98, #120, #124 | Week 12 (Week 9 not carried out) |
+| 林均澔 | Scenarios, test data, English docs | 3 | 2 | #81, #82 | #74, #75, #90, #91, #94 | Week 10 (no PRs that week) |
 
-Evidence: evidence/closeout-2026-11-26/repository-review-audit.json. 劉順松's two code PRs are #73 and #80; #103 is documentation. Approvals executed with Codex assistance on explicit instructions remain disclosed as such.
+All four have at least two merged PRs with substantive code and at least two approvals with a written comment. The
+amount of code is uneven, and that follows the area split: 吳普軒 built the frontend shell and screens, 張棨翔 the
+model and speech services, 劉順松 the persistent workflow and evaluation (#73), and 林均澔 the recording UI and live
+transcript. Some of 劉順松's approvals in Week 12 were carried out by Codex on his explicit instruction; the
+`DECISIONS.md` Week 12 entry says which. Audit data: `evidence/closeout-2026-11-26/repository-review-audit.json`.
 
-The GitHub contributor graph was recaptured on 2026-11-26 after the merge-day PRs (#126, #127, #129) merged: claude 81 commits (+21,605 / -4,738), hwupu 52 (+17,765 / -4,054), XiangLibra 30 (+4,296 / -684), 414551016 9 (+1,015 / -270), junlinwk 5 (+688 / -74) and LSS-580812 5 (+74 / -37). These are displayed GitHub identities, not six human team members. Co-author attribution and excluded merge commits make this different from PR counts; identities are not combined without verified mapping. Screenshot: CONTRIBUTOR_GRAPH.png. It is a dated snapshot and will not include this closeout PR.
+The GitHub contributor graph (`CONTRIBUTOR_GRAPH.png`, captured 2026-11-26) shows six identities for four people:
+
+- `claude` (81 commits) is not a separate contributor. No commit on `main` is authored by Claude; GitHub credits
+  it through the `Co-Authored-By` lines on commits that team members wrote with Claude Code, reviewed and merged.
+- `414551016` (9 commits) and `LSS-580812` (5 commits) are both 劉順松's accounts, 14 commits in total.
+- `hwupu` is 吳普軒 (52), `XiangLibra` is 張棨翔 (30), `junlinwk` is 林均澔 (5).
 
 ## 9. Walking skeleton
 
 The course asks for the worksheets at `docs/walking_skeleton.md` and `docs/merge_day.md`; we keep all course files
 under `docs/cp2/` (filled worksheets) and `docs/references/` (the instructor's blank originals).
 
-All four of us held the walking-skeleton session at the meeting on 2026-11-26, 21:30–23:12 (+08:00), and completed every item on the worksheet's checklist (confirmed by 吳普軒, 2026-11-28).
+All four of us held the session at the meeting on 2026-11-26, 21:30–23:12 (+08:00), and took Route 2 because the
+prototype already ran end to end.
 
-- #80 is prior AI-failure work and is not counted again as a new session slice.
-- #120 is the documentary record merged during the meeting (21:44).
+- **Done:** Part 1 (one agreed sentence, which opens this report); Part 2 (the path drawn, and every box explained
+  by a non-author: 劉順松 the LLM service, 張棨翔 the API and the frontend, 吳普軒 the STT service); Part 3 (one piece each,
+  connected on one branch, each explained by a non-author); Part 4 (#120, reviewed and merged by the steward,
+  劉順松, at 21:44; #125 followed at 23:06); Part 5 (team check).
+- **Not done as the worksheet intends:** the slice we built was the CP2 record (documents, plus packaging checks in
+  `_package.py`), not a new feature on the product path. Nothing on the path was faked, the second user already
+  worked and the AI failure state was already merged (#80, not counted again), so we spent the time on the record.
+  The #120 review was not on screen with everyone watching, and the author did not reply before the merge.
+- **Only the author could explain the frontend in full:** 張棨翔's explanation needed corrections from 吳普軒. Next
+  time a teammate pairs with 吳普軒 on a frontend change.
+- **What we learned:** the walking skeleton belongs at the start of a phase. Held after the prototype already ran,
+  it turned into a records session. Worksheet: `WALKING_SKELETON.md` (final status at the top).
 
 ## 10. Merge day
 
@@ -171,14 +199,18 @@ into stacked branches after their base had reached `main`, so they missed `main`
 
 ## Known gaps
 
-- PR130 records 吳普軒's confirmation of the meeting, but still requests the actual new walking-skeleton technical slice, its merged code PR and non-author explanation mapping. These artifact details remain unverified; #120 is documentary. The final readiness gate remains false until required evidence and team/ZIP/upload actions are resolved.
-
-- On this laptop Ollama is not reachable at 127.0.0.1:11434 as checked Nov 26; no new real-model run is claimed.
-- Week 9 steward execution is unverified; the historical record does not retrospectively satisfy an individual threshold. Team/instructor action is needed if alternative credit is sought.
+- Walking skeleton: no new product feature was built in the session; its slice was the CP2 record (§9, #131).
+- Merge day and the fresh-clone test are reported by the four of us; tester-by-tester run logs were not kept.
+- On the laptop used for the closeout check (Nov 26) Ollama was not running; no new real-model run is claimed.
+- Week 9 steward duties were not carried out; 劉順松's steward term is Week 12 (§7).
 - User-test timing and provisional AI grading were reported by the facilitator; exact Nov 23 commit and historical N-xx mapping remain unrecorded. Nurse verification of grading, held-out evaluation and paper baseline are not completed.
 - TTAS reference implementation (#115), load testing (#100), medical vocabulary and draft-streaming follow-ups are tracked separately. No clinical deployment or safety certification is claimed.
-- This closeout PR needs another teammate's review. Whole-team ZIP review and E3 upload have not happened in this run. See CLOSEOUT_STATUS.md and SUBMISSION_STATUS.json.
+- Several AI-assisted PRs before Week 12 do not say what the AI did, and some `prompt-log/` outcomes were filled in
+  late (on 2026-11-29); see `AI_USAGE_GUIDELINES.md`.
 
 ## AI use in this checkpoint
 
-Claude Code and Codex helped write code, tests and documents; the current closeout logs the assistance in `prompt-log/` and its PR description. Historical gaps are disclosed in AI_USAGE_GUIDELINES.md; not every historical PR has complete disclosure. Formal reviews and merges may be executed by an AI agent on explicit human instruction. This is not evidence of independent human reading, joint attendance or consensus.
+Claude Code and Codex helped write code, tests and documents, including this report; each AI-assisted change is
+logged in `prompt-log/` and in its PR description. Not every earlier PR disclosed its AI use; the gaps are listed in
+`AI_USAGE_GUIDELINES.md`. An AI agent approved or merged a PR only on a named member's explicit instruction, and that
+member is responsible for it.

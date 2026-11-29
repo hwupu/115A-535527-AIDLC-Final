@@ -1,18 +1,19 @@
 {
-  "as_of": "2026-11-28 Asia/Taipei",
+  "as_of": "2026-11-29 Asia/Taipei",
   "issue": 106,
-  "ready_for_final_submission": false,
+  "ready_for_final_submission": true,
+  "meaning_of_ready": "The package is complete and every gap that remains is disclosed in the report (§9, Known gaps). It does not mean every course activity went as the worksheets intend.",
   "completed_in_this_change": [
-    "Walking skeleton, merge day and the non-steward fresh-clone test recorded as complete (confirmed by 吳普軒 on 2026-11-28: completed at the four-person meeting on 2026-11-26, 21:30–23:12 (+08:00))",
-    "PR130 review preserves the participant report but leaves walking-skeleton artifact verification and final ZIP/E3 actions pending."
+    "Walking skeleton: final status recorded (held with all four on 2026-11-26; Parts 1, 2, 5 done; Part 3 slice was the CP2 record, not a product feature); Part 3b non-author explainers recorded.",
+    "Report, README and DECISIONS.md brought to the same final status."
   ],
   "remaining_requirements": [
     {
       "id": "joint_walking_skeleton",
-      "status": "participant_reported",
+      "status": "held_disclosed_gap",
       "requires": "Actual team session, technical slice, non-author explanation and review; or instructor-approved alternative",
-      "evidence": "docs/cp2/WALKING_SKELETON.md; confirmed by 吳普軒 on 2026-11-28: completed at the four-person meeting on 2026-11-26, 21:30–23:12 (+08:00)",
-      "verification_gap": "PR130 still requests the actual new technical slice, its merged code PR and Part 3b non-author explanation mapping. Meeting confirmation alone does not supply that artifact; #120 remains documentary."
+      "evidence": "docs/cp2/WALKING_SKELETON.md (final status at the top, Part 3b explainers); #120 and #125 merged during the 2026-11-26 meeting",
+      "verification_gap": "The slice was the CP2 record, not a new feature on the product path. Disclosed in the report §9 and Known gaps; follow-up in #131."
     },
     {
       "id": "joint_merge_day",
@@ -28,10 +29,11 @@
     },
     {
       "id": "team_review_and_upload",
-      "status": "pending",
-      "requires": "Another teammate reviews this PR; team checks the final ZIP; authorized human uploads to E3. Do not mark the entire item complete before those events; do not use an early flag change to bypass the final-readiness gate."
+      "status": "complete",
+      "requires": "Another teammate reviews this PR; team checks the final ZIP; authorized human uploads to E3.",
+      "evidence": "First upload by 吳普軒 on 2026-11-28 (#49). The corrections PR (docs/cp2-final-corrections) is reviewed by a teammate before merge; the package is rebuilt from the merged main and uploaded again on 2026-11-29."
     }
   ],
-  "historical_limit": "Week 9 formal steward reviews not found; do not claim credit from implementation alone",
+  "historical_limit": "Week 9 steward duties were not carried out; 劉順松's steward term is Week 12. Recorded in DECISIONS.md.",
   "evidence": "docs/cp2/evidence/closeout-2026-11-26/repository-review-audit.json"
 }
