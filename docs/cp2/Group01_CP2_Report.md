@@ -173,15 +173,16 @@ under `docs/cp2/` (filled worksheets) and `docs/references/` (the instructor's b
 All four of us held the session at the meeting on 2026-11-26, 21:30–23:12 (+08:00), and took Route 2 because the
 prototype already ran end to end.
 
-- **Done:** Part 1 (one agreed sentence, which opens this report); Part 2 (the path drawn, and the backend boxes
-  explained by non-authors: 劉順松 the LLM service, 張棨翔 the API, 吳普軒 the STT service); Part 3 (one piece each,
+- **Done:** Part 1 (one agreed sentence, which opens this report); Part 2 (the path drawn, and every box explained
+  by a non-author: 劉順松 the LLM service, 張棨翔 the API and the frontend, 吳普軒 the STT service); Part 3 (one piece each,
   connected on one branch, each explained by a non-author); Part 4 (#120, reviewed and merged by the steward,
   劉順松, at 21:44; #125 followed at 23:06); Part 5 (team check).
 - **Not done as the worksheet intends:** the slice we built was the CP2 record (documents, plus packaging checks in
   `_package.py`), not a new feature on the product path. Nothing on the path was faked, the second user already
   worked and the AI failure state was already merged (#80, not counted again), so we spent the time on the record.
   The #120 review was not on screen with everyone watching, and the author did not reply before the merge.
-- **Only the author could explain the frontend** (吳普軒). Next time a teammate pairs on a frontend change.
+- **Only the author could explain the frontend in full:** 張棨翔's explanation needed corrections from 吳普軒. Next
+  time a teammate pairs with 吳普軒 on a frontend change.
 - **What we learned:** the walking skeleton belongs at the start of a phase. Held after the prototype already ran,
   it turned into a records session. Worksheet: `WALKING_SKELETON.md` (final status at the top).
 

@@ -16,7 +16,8 @@ the deadline, so the package can be uploaded again.
   3b "Explained by" column was empty and the status files said "not ready". Six of my prompt-log entries still said
   "(to fill)", which our own AI usage guidelines v0.3 forbid.
 - `docs/cp2/WALKING_SKELETON.md`: a dated final-status note; the Part 3b explainers I supplied (given at the
-  2026-11-26 meeting); the Part 2 goal actually chosen; the frontend box explained only by its author; two commit
+  2026-11-26 meeting); the Part 2 goal actually chosen; the frontend box (explained by 張棨翔, with 吳普軒 correcting parts of it, as I
+  reported); two commit
   hashes lost in a rebase replaced with `8f7dd0c`; #125 marked merged; a correction under the two checklist ticks that
   overstate what happened. Earlier notes are kept.
 - `docs/cp2/Group01_CP2_Report.md`: §7 steward weeks, §8 counts through `849944c` with the area split and the

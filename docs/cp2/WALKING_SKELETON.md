@@ -15,7 +15,8 @@
 > packaging checks in `_package.py`), **not a new feature on the product path**. The prototype already ran end to
 > end, and we used the session time for the CP2 record instead. The merged PRs from the session are #120
 > (21:44) and #125 (23:06). Each piece was explained by a non-author at the meeting; the names were added to the
-> Part 3b table on 2026-11-29. The frontend box was explained only by its author, 吳普軒.
+> Part 3b table on 2026-11-29. In the Part 2 trace, 張棨翔 explained the frontend box and its author, 吳普軒,
+> corrected parts of it; only the author could explain it in full.
 > Two ticks in the quick checklist at the end overstate what happened; see the correction under it. Nothing above
 > is deleted, so the record shows how our understanding changed. Follow-up: #131.
 
@@ -138,8 +139,9 @@ The LLM/API explanations below were initially AI-assisted drafts; 張棨翔 subs
 > confirmed. Confirmation is refused while any draft is unconfirmed; the nurse's 檢傷級數 is stored with it, the report
 > is then read-only, and the physician reads it at `GET /sessions/{sid}/report`.
 >
-> Frontend screens (written by 吳普軒), explained by: 吳普軒, the author. No other member could explain
-> this box at the meeting; see "boxes only their author could explain" below.
+> Frontend screens (written by 吳普軒), explained by: 張棨翔, with 吳普軒 correcting parts of it (given at the
+> meeting, recorded on 2026-11-29). Only the author could explain this box in full; see "boxes only their author
+> could explain" below.
 >
 > STT, explained by 吳普軒: `services/stt` receives the whole recorded clip at `POST /transcribe` and returns the
 > transcript. It runs faster-whisper (`small` by default, `WHISPER_MODEL`) in Chinese with `beam_size=5` and a VAD

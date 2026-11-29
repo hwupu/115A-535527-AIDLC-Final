@@ -14,7 +14,8 @@ Entry format: Status, Context, Decision, Consequences, Decided by. New entries g
 - Decision: record what happened instead of either claim. The session was held with all four on 2026-11-26
   (21:30–23:12); Parts 1, 2 and 5 were done; in Part 3 each member built and connected one piece, but the slice was
   the CP2 record (#120, #125), not a new product feature. The non-author explainers given at the meeting are added to
-  Part 3b; the frontend box was explained only by its author, 吳普軒. Earlier notes and ticks are kept, with dated
+  Part 3b; in the Part 2 trace 張棨翔 explained the frontend box and its author, 吳普軒, corrected parts of it.
+  Earlier notes and ticks are kept, with dated
   corrections next to them. The corrected package is uploaded again before the deadline.
 - Rejected: building a code slice on 2026-11-29 and recording it as the 11/26 session (that would misstate the
   date); leaving the 11/28 upload unchanged (the report contradicted the worksheet).
