@@ -2,7 +2,7 @@
 - Date: 2026-11-22
 - Author: 張棨翔
 - Tool / model: Claude Code / Opus 5.5
-- PR: (to fill)
+- PR: #91
 
 ## Prompt
 Fix the gap found while reviewing #82: in real-API mode every transcript line shows "—" because the api stores
@@ -20,6 +20,6 @@ change; one real recording through the stt service returned `duration` 8.82 and 
 streaming partial results while the nurse is still speaking (the other half of #8).
 
 ## Outcome
-- Kept: (to fill)
-- Changed: (to fill)
-- Rejected (and why): (to fill)
+- Kept (outcome filled in on 2026-11-29): Whisper timing on recorded lines, the timeline continued across recordings, and the test.
+- Changed: none.
+- Rejected (and why): partial results while the nurse is still speaking (the other half of #8), left for later.
