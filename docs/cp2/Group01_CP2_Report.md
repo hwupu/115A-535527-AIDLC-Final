@@ -159,6 +159,7 @@ transcript. Some of 劉順松's approvals in Week 12 were carried out by Codex o
 `DECISIONS.md` Week 12 entry says which. Audit data: `evidence/closeout-2026-11-26/repository-review-audit.json`.
 
 The GitHub contributor graph (`CONTRIBUTOR_GRAPH.png`, captured 2026-11-26) shows six identities for four people:
+
 - `claude` (81 commits) is not a separate contributor. No commit on `main` is authored by Claude; GitHub credits
   it through the `Co-Authored-By` lines on commits that team members wrote with Claude Code, reviewed and merged.
 - `414551016` (9 commits) and `LSS-580812` (5 commits) are both 劉順松's accounts, 14 commits in total.
