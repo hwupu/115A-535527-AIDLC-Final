@@ -36,12 +36,12 @@ Paths are from the repository root. In the zip, the repository files are under `
 The course asks for the worksheets at `docs/walking_skeleton.md` and `docs/merge_day.md`. We keep course files in
 `docs/cp2/`; the instructor's blank originals are in `docs/references/`.
 
-## Readiness and remaining requirements
+## Status at submission (2026-11-29)
 
-吳普軒 reports completion of the walking skeleton, merge day and fresh-clone test at the four-person meeting on 2026-11-26, 21:30–23:12 (+08:00). The actual walking-skeleton code-slice PR and explanation mapping remain unverified in PR130. The remaining gaps are listed in the report.
-The machine-readable status is `SUBMISSION_STATUS.json`; evidence and next actions are in
-`CLOSEOUT_STATUS.md`.
-Do not infer completion from the absence of a temporary table column.
+All ten deliverables are in this submission. All four of us held the walking skeleton and merge day at one meeting
+on 2026-11-26 (21:30–23:12, +08:00). The walking skeleton's slice was the CP2 record, not a new product feature;
+the report (§9 and "Known gaps") says what was not done. `SUBMISSION_STATUS.json` holds the same status in
+machine-readable form; `CLOSEOUT_STATUS.md` is the working record of the closeout.
 
 ## Other files in this folder
 

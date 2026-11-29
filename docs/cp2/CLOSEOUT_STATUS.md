@@ -2,6 +2,15 @@
 
 This record supports #106. It does not close the issue or certify final readiness.
 
+## Final status 2026-11-29 (supersedes the open items below)
+- The first upload to E3 was made by 吳普軒 on 2026-11-28 from `849944c`. A corrected package was rebuilt from the
+  merged `docs/cp2-final-corrections` PR and uploaded again on 2026-11-29.
+- Walking skeleton: held with all four on 2026-11-26. The Part 3b explainers are now recorded in
+  `WALKING_SKELETON.md`. The slice was the CP2 record, not a new product feature; this is disclosed in the report
+  (§9, Known gaps) and followed up in #131. No session, date or review was added after the fact.
+- Merge day and the fresh-clone test: held at the same meeting, reported by the four members.
+- The sections below are kept as the record of how the closeout went.
+
 ## Update 2026-11-28
 The walking skeleton, merge day and the non-steward fresh-clone test (follow-through items 1 and 2 below) were completed at the four-person meeting on 2026-11-26, 21:30–23:12 (+08:00), confirmed by 吳普軒. Item 3/4 (teammate review, final ZIP check, E3 upload) remains.
 
