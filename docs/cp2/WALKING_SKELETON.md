@@ -9,6 +9,16 @@
 > **PR130 review clarification (劉順松, Codex-assisted):** the Nov 28 update and ticks below are retained as 吳普軒's participant report. PR130 itself still requests the actual technical slice, merged code PR and Part 3b explanation mapping. Those details are not supplied by the general completion statement; #120 remains documentary. This review records the report, not independent observation or full artifact verification.
 > Instructor's blank original: `docs/references/walking_skeleton_worksheet.md`.
 
+> **Final status (2026-11-29, recorded by 張棨翔).** This settles the notes above. The session took place: all four
+> of us met on 2026-11-26, 21:30–23:12 (+08:00). Parts 1, 2 and 5 were done in full. In Part 3 each of us built one
+> piece and we connected them on one branch, but the slice we chose was the CP2 record (documents, plus 劉順松's
+> packaging checks in `_package.py`), **not a new feature on the product path**. The prototype already ran end to
+> end, and we used the session time for the CP2 record instead. The merged PRs from the session are #120
+> (21:44) and #125 (23:06). Each piece was explained by a non-author at the meeting; the names were added to the
+> Part 3b table on 2026-11-29. The frontend box was explained only by its author, 吳普軒.
+> Two ticks in the quick checklist at the end overstate what happened; see the correction under it. Nothing above
+> is deleted, so the record shows how our understanding changed. Follow-up: #131.
+
 **What this is.** A single working session where your team gets the thinnest possible version of your tool running from input to output, together. It does not need to be good. It needs to **run**, and all four of you need to have had your hands on it.
 
 **What this is not.** It is not a list of things to finish. If you only complete Parts 1 to 4, that is a good session. Your teamwork during these 75 minutes matters more than how much code you end up with.
@@ -90,6 +100,11 @@ If they did not match, that is a useful finding. Write down the difference you h
 **Our goal for today** (one example, going in as ____, coming out as ____; or, Route 2: the slice we chose):
 
 > Route 2. The second user and the prior AI-failure work (#80) are already merged. #120 is an interim documentary record, not a new technical slice. The next thin code slice and its joint implementation still need to be selected and recorded. This follows 張棨翔's comment on #126; #80 cannot count again.
+>
+> **What we actually chose (recorded 2026-11-29):** nothing on the path was faked, the second user works and the
+> AI failure state was already merged (#80), so we used the session for the CP2 record: one piece each, on the
+> shared branch `docs/cp2-status-refresh` (#120), plus 劉順松's closeout and packaging checks (#125). We did not
+> build a new product feature.
 
 **3. Split the building (with the hand-offs agreed).** Give each person, or each pair, **one building task**: usually one box, or one connection between boxes. Before anyone starts, agree **what each piece receives and returns** (for example "the model step receives the ticket text and returns `{category, summary}`"). This is what lets the pieces connect in Part 3.
 
@@ -123,7 +138,8 @@ The LLM/API explanations below were initially AI-assisted drafts; 張棨翔 subs
 > confirmed. Confirmation is refused while any draft is unconfirmed; the nurse's 檢傷級數 is stored with it, the report
 > is then read-only, and the physician reads it at `GET /sessions/{sid}/report`.
 >
-> Frontend screens (written by 吳普軒), explained by: 
+> Frontend screens (written by 吳普軒), explained by: 吳普軒, the author. No other member could explain
+> this box at the meeting; see "boxes only their author could explain" below.
 >
 > STT, explained by 吳普軒: `services/stt` receives the whole recorded clip at `POST /transcribe` and returns the
 > transcript. It runs faster-whisper (`small` by default, `WHISPER_MODEL`) in Chinese with `beam_size=5` and a VAD
@@ -156,12 +172,17 @@ The LLM/API explanations below were initially AI-assisted drafts; 張棨翔 subs
 
 | Piece | Built by | Explained by | Connected? (yes / with a fix / not yet) | What we had to fix at the connection |
 |---|---|---|---|---|
-| CP2 status refresh (`b50103d`) | 張棨翔 | | yes | rebased onto `main` after #123, no conflicts |
-| Week 8 steward entry (`f39a093`) | 吳普軒 | | yes | none |
-| Merge-day record (`338c2df`) and worksheet lines | 吳普軒 | | yes | none |
-| Steward review notes (`963acfa`) | 劉順松 | | yes | none; merged #124 and #120 into `main`, CI green on both |
-| Week 10 steward entry (#119, `7a31046`) | 林均澔 | | yes, merged into `main` separately before #120 | none |
-| Week 9 evidence, report and package guards (`8188be2`, `04e961f`) | 劉順松, Codex-assisted | Non-author explanation not yet recorded | #125, in review | Fixed a CRLF/LF source-hash mismatch; verified 62 ZIP payload hashes |
+| CP2 status refresh (`b50103d`) | 張棨翔 | 吳普軒 | yes | rebased onto `main` after #123, no conflicts |
+| Week 8 steward entry (`8f7dd0c`) | 吳普軒 | 張棨翔 | yes | none |
+| Merge-day record (`8f7dd0c`) and worksheet lines | 吳普軒 | 林均澔 | yes | none |
+| Steward review notes (`963acfa`) | 劉順松 | 林均澔 | yes | none; merged #124 and #120 into `main`, CI green on both |
+| Week 10 steward entry (#119, `7a31046`) | 林均澔 | 劉順松 | yes, merged into `main` separately before #120 | none |
+| Week 9 evidence, report and package guards (`8188be2`, `04e961f`) | 劉順松, Codex-assisted | 張棨翔 | yes, merged as #125 (2026-11-26 23:06) | Fixed a CRLF/LF source-hash mismatch; verified 62 ZIP payload hashes |
+
+The "Explained by" column records the explanations given at the 2026-11-26 meeting; the names were added to this
+worksheet on 2026-11-29. Pieces 1–3 and 5 were built before the meeting (3a) and explained and connected at it (3b);
+劉順松's two pieces were built during the meeting. The commit for pieces 2 and 3 was first listed under hashes
+that changed in a rebase; `8f7dd0c` (2026-11-26 14:02, 吳普軒) is the commit on `main`.
 
 **Where did it first run end to end?** (a time, or "not yet")
 
@@ -263,5 +284,14 @@ Answer these together, honestly. Nobody is graded on how good the answers sound.
 ☑ We saved this worksheet as `docs/walking_skeleton.md` and added a line to `DECISIONS.md`
 
 (All ticked: confirmed by 吳普軒 on 2026-11-28: completed at the four-person meeting on 2026-11-26, 21:30–23:12 (+08:00).)
+
+**Correction (2026-11-29, 張棨翔).** Two ticks overstate what happened:
+- "the new slice works": the prototype ran end to end, but the slice we built was the CP2 record (documents and
+  packaging checks), not a new product feature.
+- "reviewed by the steward with at least one real comment": 劉順松's #120 comment was a real one, but the review
+  was a Codex-assisted repository review, not on screen with everyone watching, and the author did not answer it
+  before the merge.
+The other ticks stand. The worksheet is saved as `docs/cp2/WALKING_SKELETON.md` rather than
+`docs/walking_skeleton.md` (see `docs/cp2/README.md`).
 
 If you could not tick all of these, that is okay. Write what happened in Part 5 and submit what you have.
