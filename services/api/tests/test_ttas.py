@@ -86,3 +86,33 @@ def test_confirm_records_reference_beside_the_nurses_level_and_never_sets_it():
     events = client.get(f"/sessions/{sid}/audit").json()
     level = next(e for e in events if e["type"] == "level_entered")
     assert level["payload"] == {"triage_level": 2, "ttas_reference_level": 3}
+
+
+def test_no_level_while_an_input_is_an_unconfirmed_ai_draft():
+    # #140 review: an AI draft (e.g. 血氧百分之八十八 misread as 100) must not produce a level.
+    from app.main import ttas_for
+
+    def field(value, status):
+        return {"value": value, "status": status, "source_span": None, "source": "ai"}
+
+    d = {
+        "fields": {
+            "chief_complaint": field("喘", "護理師已確認"),
+            "measurement.vitals.spo2": field(93, "AI 草稿"),
+            "measurement.vitals.temp_c": field(None, "未提及"),
+        }
+    }
+    r = ttas_for(d)
+    assert r["status"] == "awaiting_confirmation"
+    assert r["level"] is None and r["criterion"] is None and r["to_assess"] == []
+    d["fields"]["measurement.vitals.spo2"]["status"] = "護理師已確認"
+    assert ttas_for(d)["level"] == 3
+
+
+def test_matched_level_lists_every_stricter_criterion_to_assess():
+    # #140 review: S03 at level 3 must still show the seven level 1-2 criteria (休克, 意識改變...).
+    r = reference("喘", vitals(spo2=93))
+    assert r["level"] == 3
+    assert len(r["to_assess"]) == 7
+    assert all(c["level"] < 3 for c in r["to_assess"])
+    assert {"休克", "意識程度改變(GCS9-13)"} <= {c["text"] for c in r["to_assess"]}

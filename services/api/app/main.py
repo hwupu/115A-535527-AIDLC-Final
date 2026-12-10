@@ -181,6 +181,10 @@ def ttas_for(d):
     values = {p: fields.get(p, {}).get("value") for p in used}
     result = ttas_reference(values["chief_complaint"], values)
     result["uses_drafts"] = any(fields.get(p, {}).get("status") == "AI 草稿" for p in used)
+    if result["uses_drafts"] and result["status"] in ("matched", "needs_assessment"):
+        # An unconfirmed draft can be misheard (百分之八十八 → 100): no level until confirmed.
+        hidden = {"level": None, "complaint": None, "criterion": None, "to_assess": []}
+        result.update(status="awaiting_confirmation", **hidden)
     return result
 
 

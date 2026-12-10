@@ -58,7 +58,8 @@ export interface Session {
 // shown next to the level picker and never selected for the nurse.
 export interface TtasCriterion { text: string; level: number; code?: string; specific?: boolean }
 export interface TtasReference {
-  status: "matched" | "needs_assessment" | "unknown_complaint" | "no_complaint";
+  // awaiting_confirmation: an input is still an AI draft, so the api shows no level yet.
+  status: "matched" | "needs_assessment" | "awaiting_confirmation" | "unknown_complaint" | "no_complaint";
   level: number | null;
   complaint: { code: string; name: string } | null;
   criterion: TtasCriterion | null;
