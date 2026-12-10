@@ -308,3 +308,50 @@ def test_v5_impossible_vital_from_the_model_is_not_filled(monkeypatch):
     monkeypatch.setattr("app.main.generate", lambda *args: json.dumps(raw, ensure_ascii=False))
     body = {"transcript": "護理師：斜壓兩，右手。", "prompt_version": "v5"}
     assert client.post("/extract", json=body).json()["fields"] == {}
+
+
+# #135: spoken shorthand drops the last unit: 一百五 is 150, not 105.
+@pytest.mark.parametrize(
+    "spoken,digits",
+    [
+        ("一百五", "150"),
+        ("兩百一", "210"),
+        ("一千二", "1200"),
+        ("一百零五", "105"),
+        ("一百五十八", "158"),
+        ("兩百一十", "210"),
+        ("一百", "100"),
+        ("三十八點五", "38.5"),
+        ("九七", "97"),
+    ],
+)
+def test_zh_digits_spoken_shorthand(spoken, digits):
+    from app.main import zh_digits
+
+    assert zh_digits(spoken) == digits
+
+
+def test_v5_spoken_shorthand_blood_pressure(monkeypatch):
+    raw = {"fields": {"measurement.vitals.bp_sys": {"value": 105, "source_span": "血壓一百五"}}}
+    monkeypatch.setattr("app.main.generate", lambda *args: json.dumps(raw, ensure_ascii=False))
+    body = {"transcript": "護理師：血壓一百五，九十。", "prompt_version": "v5"}
+    fields = client.post("/extract", json=body).json()["fields"]
+    assert fields["measurement.vitals.bp_sys"]["value"] == 150
+
+
+# #136 review: 「百分之」's 百 was read as 100, so 血氧百分之九十七 became 100 and hid low oxygen.
+@pytest.mark.parametrize(
+    "spoken,digits",
+    [("百分之九十七", "97"), ("血氧百分之八十八", "血氧88"), ("百分之百", "100")],
+)
+def test_zh_digits_percent(spoken, digits):
+    from app.main import zh_digits
+
+    assert zh_digits(spoken) == digits
+
+
+@pytest.mark.parametrize("span,expected", [("血氧百分之九十七", 97), ("血氧百分之八十八", 88)])
+def test_v5_spo2_spoken_as_percent(span, expected):
+    from app.main import vital_number
+
+    assert vital_number("measurement.vitals.spo2", span) == expected

@@ -14,7 +14,23 @@ from pydantic import BaseModel
 
 app = FastAPI(title="triage stt")
 MODEL = os.getenv("WHISPER_MODEL", "small")
-DEVICE = os.getenv("WHISPER_DEVICE", "auto")  # auto: GPU if it works, else CPU; or cuda / cpu
+DEVICE = os.getenv("WHISPER_DEVICE", "auto")
+# Medical vocabulary hint (#89): on by default since the 2026-12-10 benchmark
+# (fewer medical-term errors, no inserted terms); WHISPER_HOTWORDS=off turns it off.
+HOTWORDS_ON = os.getenv("WHISPER_HOTWORDS", "on") == "on"
+HOTWORDS_FILE = Path(__file__).with_name("hotwords.txt")
+
+
+def hotwords():
+    """The vocabulary hint as one string, or None when it is off."""
+    if not HOTWORDS_ON:
+        return None
+    lines = HOTWORDS_FILE.read_text(encoding="utf-8").splitlines()
+    return " ".join(
+        w.strip() for w in lines if w.strip() and not w.startswith("#")
+    )  # auto: GPU if it works, else CPU; or cuda / cpu
+
+
 INFERENCE_LOCK = Lock()
 log = logging.getLogger("stt")
 RUNTIME = {"device": "", "compute_type": ""}  # what load_model actually chose
@@ -100,7 +116,11 @@ async def transcribe(audio: UploadFile) -> TranscribeResponse:
     try:
         with INFERENCE_LOCK:
             segments, info = load_model().transcribe(
-                io.BytesIO(data), language="zh", beam_size=5, vad_filter=True
+                io.BytesIO(data),
+                language="zh",
+                beam_size=5,
+                vad_filter=True,
+                hotwords=hotwords(),
             )
             converter = OpenCC("s2twp")
             result = [

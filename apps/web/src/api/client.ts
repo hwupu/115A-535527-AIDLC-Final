@@ -14,6 +14,7 @@ import type {
   SessionStatus,
   SessionSummary,
   TriageLevel,
+  TtasReference,
 } from "./types";
 
 export interface RealtimeConnection {
@@ -42,6 +43,7 @@ export interface ApiClient extends EvaluationApi {
   patchField(sessionId: string, path: string, change: { value: FieldValue } | { confirm: true }): Promise<Field>;
   /** Save the report. `triage_level` is the nurse's own entry. Fails with 409 `drafts_unconfirmed` while any AI 草稿 remains. */
   confirmSession(sessionId: string, body: { triage_level: TriageLevel }): Promise<{ confirmed_at: string }>;
+  getTtasReference(sessionId: string): Promise<TtasReference>;
   connect(sessionId: string, role: Role, handlers: RealtimeHandlers): RealtimeConnection;
 }
 

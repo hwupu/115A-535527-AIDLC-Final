@@ -43,13 +43,18 @@ def zh_digits(text):
                 current = ZH_DIGITS[c]
             else:
                 total, current = total + (current or 1) * ZH_UNITS[c], 0
+        # Spoken shorthand drops the last unit: 一百五 = 150, 兩百一 = 210 (but 一百零五 = 105).
+        if len(chars) >= 2 and chars[-2] in '百千' and chars[-1] in ZH_DIGITS and chars[-1] not in '零〇':
+            current *= ZH_UNITS[chars[-2]] // 10
         return str(total + current)
 
     def convert(match):
         fraction = ''.join(str(ZH_DIGITS[c]) for c in match[2] or '')
         return integer(match[1]) + ('.' + fraction if fraction else '')
 
-    return re.sub(r'([零〇一二兩三四五六七八九十百千]+)(?:點([零〇一二三四五六七八九]+))?', convert, text)
+    # 「百分之九十七」 is 97%: its 百 is part of the word for percent, not a hundred.
+    return re.sub(r'([零〇一二兩三四五六七八九十百千]+)(?:點([零〇一二三四五六七八九]+))?', convert,
+                  text.replace('百分之', ''))
 
 
 def score(expected, fields, loose=()):

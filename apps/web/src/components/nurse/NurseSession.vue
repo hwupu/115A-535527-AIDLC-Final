@@ -24,7 +24,7 @@ import { fieldDefs } from "@/report/schema";
 import { useNurseSessionStore } from "@/stores/nurseSession";
 
 const store = useNurseSessionStore();
-const { segments, fields, flags, triageLevel, consent, connection, selectedPath, highlight, drafts, blockers, confirmed, busy, error, reportText } = storeToRefs(store);
+const { ttasReference, segments, fields, flags, triageLevel, consent, connection, selectedPath, highlight, drafts, blockers, confirmed, busy, error, reportText } = storeToRefs(store);
 const recorder = useRecorder();
 const tab = ref<"transcript" | "report">("report");
 const note = ref("");
@@ -179,6 +179,7 @@ function select(path: string) {
       :drafts="drafts"
       :blockers="blockers"
       :busy="busy"
+      :ttas-reference="ttasReference"
       @update:level="store.setTriageLevel"
       @confirm="store.confirmSession"
       @jump="jump"

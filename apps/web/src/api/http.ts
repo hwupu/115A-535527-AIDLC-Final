@@ -57,6 +57,8 @@ export const httpClient: ApiClient = {
   confirmSession: (sessionId, body) =>
     request(`/sessions/${sessionId}/confirm`, { method: "POST", body: JSON.stringify(body) }),
 
+  getTtasReference: (sessionId) => request(`/sessions/${sessionId}/ttas-reference`),
+
   connect(sessionId: string, role: Role, handlers: RealtimeHandlers): RealtimeConnection {
     const scheme = location.protocol === "https:" ? "wss" : "ws";
     const ws = new WebSocket(`${scheme}://${location.host}/api/sessions/${sessionId}/ws?role=${role}`);

@@ -24,6 +24,10 @@ parser.add_argument('--models', nargs='+', default=['tiny', 'base', 'small'])
 parser.add_argument('--device', default='cpu')
 parser.add_argument('--compute-type', default='int8')
 parser.add_argument('--out', type=Path, default=ROOT / 'evidence' / 'stt-benchmark.jsonl')
+parser.add_argument('--hotwords', type=Path, default=None,
+                    help='vocabulary file (services/stt/app/hotwords.txt) passed as Whisper hotwords')
+parser.add_argument('--no-hint', action='store_true',
+                    help='load --hotwords only to count inserted terms; do not pass it to Whisper')
 args = parser.parse_args()
 
 
@@ -49,6 +53,11 @@ from faster_whisper import WhisperModel  # noqa: E402
 from opencc import OpenCC  # noqa: E402
 
 converter = OpenCC('s2twp')
+terms = []
+if args.hotwords:
+    terms = [w.strip() for w in args.hotwords.read_text(encoding='utf-8').splitlines()
+             if w.strip() and not w.startswith('#')]
+hint = None if args.no_hint else (' '.join(terms) or None)
 args.out.parent.mkdir(exist_ok=True)
 rows = []
 with args.out.open('w', encoding='utf-8') as file:
@@ -62,7 +71,7 @@ with args.out.open('w', encoding='utf-8') as file:
             started = time.perf_counter()
             # Same settings as services/stt/app/main.py.
             segments, info = model.transcribe(str(clip['path']), language='zh', beam_size=5,
-                                              vad_filter=True)
+                                              vad_filter=True, hotwords=hint)
             text = converter.convert(''.join(s.text for s in segments))
             seconds = time.perf_counter() - started
             row = {'model': name, 'device': args.device, 'compute_type': args.compute_type,
@@ -74,7 +83,9 @@ with args.out.open('w', encoding='utf-8') as file:
                    'cer_digits': round(cer(zh_digits(strip_punctuation(reference)),
                                            zh_digits(strip_punctuation(text))), 4),
                    'seconds': round(seconds, 3), 'audio_seconds': round(info.duration, 2),
-                   'model_load_seconds': load_seconds}
+                   'model_load_seconds': load_seconds, 'hotwords': bool(hint),
+                   # #89 hallucination check: list terms the transcript has but the sentence does not.
+                   'inserted_terms': [t for t in terms if t in text and t not in reference]}
             rows.append(row)
             file.write(json.dumps(row, ensure_ascii=False) + '\n')
             file.flush()
@@ -102,4 +113,10 @@ def summary(group_key, label):
 
 summary(lambda r: [r['condition']], 'condition')
 summary(lambda r: r['tags'], 'tag')
+if terms:
+    print('\nInserted vocabulary terms (in the transcript, not in the sentence):')
+    for name in args.models:
+        hits = [(f"{r['id']}_{r['condition']}", t) for r in rows if r['model'] == name
+                for t in r['inserted_terms']]
+        print(f'  {name:8}', len(hits), hits)
 print(f'\nRaw results: {args.out}')

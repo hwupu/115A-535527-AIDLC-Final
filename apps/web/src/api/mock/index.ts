@@ -276,6 +276,12 @@ export const mockClient: ApiClient = {
     return delay(structuredClone(s.fields[path]));
   },
 
+  // The mock has no TTAS table; the real lookup and its tests live in the api (services/api/app/ttas.py).
+  async getTtasReference(sessionId) {
+    get(sessionId);
+    return delay({ status: "no_complaint" as const, level: null, complaint: null, criterion: null, matched_complaints: [], to_assess: [], uses_drafts: false, note: "mock" });
+  },
+
   async confirmSession(sessionId, body) {
     const s = get(sessionId);
     if (Object.values(s.fields).some((f) => f.status === "AI 草稿")) {

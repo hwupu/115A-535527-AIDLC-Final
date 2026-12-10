@@ -2,7 +2,7 @@
 - Date: 2026-12-10
 - Author: 張棨翔
 - Tool / model: Claude Code / Opus 5.5
-- PR: —
+- PR: #133
 
 ## Prompt
 Fix #19: in the U01/U02 run STT heard 血壓 as 「斜壓兩」 and systolic BP became 2. Test first.
