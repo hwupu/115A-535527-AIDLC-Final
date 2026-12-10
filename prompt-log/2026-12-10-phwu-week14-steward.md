@@ -2,7 +2,7 @@
 - Date: 2026-12-10
 - Author: 吳普軒 (hwupu)
 - Tool / model: Claude Code / Claude Opus 5.5
-- PR: (to fill when opened)
+- PR: #139
 
 ## Prompt
 "Do step 3": the steward record-keeping from the CP3 plan. Add the Week 14 entry to `DECISIONS.md` and update the
