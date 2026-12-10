@@ -162,7 +162,7 @@ function select(path: string) {
         <SafetyBanner :fields="fields" @edit="store.editField" />
         <FlagList :flags="flags" />
         <ChecklistPanel :fields="fields" @jump="jump" />
-        <ReportForm :fields="fields" :selected-path="selectedPath" @select="select" @edit="store.editField" @confirm="store.confirmField" />
+        <ReportForm :fields="fields" :selected-path="selectedPath" @select="select" @edit="store.editField" @confirm="store.confirmField" @confirm-section="store.confirmSection" />
       </div>
     </div>
 

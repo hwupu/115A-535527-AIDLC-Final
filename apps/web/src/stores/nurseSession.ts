@@ -12,7 +12,7 @@ import type {
   TriageLevel,
   TtasReference,
 } from "@/api";
-import { emptyFields, fieldDefByPath, fieldDefs, reportToText } from "@/report/schema";
+import { emptyFields, fieldDefByPath, fieldDefs, reportToText, sectionDrafts, type SectionId } from "@/report/schema";
 
 export type Consent = "unknown" | "yes" | "no";
 export interface Connection {
@@ -225,6 +225,13 @@ export const useNurseSessionStore = defineStore("nurseSession", () => {
     await mutateField(path, { ...current, status: "護理師已確認" }, () => api.patchField(id, path, { confirm: true }));
   }
 
+  // "確認本區" (#113): one confirm request per field, so each field gets its own audit record; all are shown
+  // as confirmed at once and any the api rejects roll back on their own. Safety fields (vital signs, BP site,
+  // 量測禁忌, wristband) are never included: the nurse confirms those one by one.
+  async function confirmSection(section: SectionId) {
+    await Promise.all(sectionDrafts(fields.value, section).map((def) => confirmField(def.path)));
+  }
+
   async function addNurseText(text: string): Promise<boolean> {
     const t = text.trim();
     if (!t || !sessionId.value) return false;
@@ -279,6 +286,6 @@ export const useNurseSessionStore = defineStore("nurseSession", () => {
     confirmedAt, busy, error,
     active, confirmed, drafts, blockers, canConfirm, highlight, reportText,
     applyServerMessage, startNew, open, openByVisitNo, leave, setConsent, startRecording, stopRecording, sendAudio, selectField,
-    editField, confirmField, addNurseText, setTriageLevel, confirmSession,
+    editField, confirmField, confirmSection, addNurseText, setTriageLevel, confirmSession,
   };
 });

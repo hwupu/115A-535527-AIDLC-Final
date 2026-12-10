@@ -36,6 +36,26 @@ Entry format: Status, Context, Decision, Consequences, Decided by. New entries g
   #140. Reviewers still request changes only for real problems, never to meet the count.
 - Recorded by: 吳普軒, with Claude Code drafting
 
+## 2026-12-10 — Section confirm for AI drafts; safety fields stay one by one (#113)
+- Status: accepted (PO 張棨翔 in the #138 review, with TOCC 有／無 added as safety fields)
+- Context: U04 (physician, 2026-11-24) asked to confirm AI drafts a block at a time instead of field by field; the
+  11/24 run took about 55 s to confirm 19 fields one by one. In the 11/23 run the nurse confirmed a wrong systolic BP
+  (2) before correcting it (#19), so a faster confirm must not make a wrong number easier to pass.
+- Decision: each report section gets 「確認本區 AI 草稿（N 項）」. It confirms that section's AI drafts with one
+  request per field, so the audit log keeps one record per field. Safety fields are never included: the vital signs,
+  血壓量測部位, 量測禁忌, the 禁止治療 wristband and the four TOCC 有／無 answers (發燒咳嗽感冒, 旅遊, 接觸, 群聚). The
+  nurse confirms them one by one, and the section shows that reminder. TOCC 職業 and the detail fields can still be
+  confirmed with the section button. That covers every field in 量測禁忌與生命徵象, so that section has no section button.
+- Why 血壓量測部位 is a safety field: it goes with 量測禁忌 (BP must not be taken on a fistula arm). It was missing
+  from the final record in both S03 tool runs (`docs/cp3/TOOL_RUNS_FINAL_RECORD.md`, #137).
+- Why TOCC 有／無 are safety fields: a wrong TOCC value is a safety finding (`docs/cp2/USER_TEST_PROTOCOL.md`), and a
+  missing travel history must not become 「無」 (`docs/cp2/DESIGN_RATIONALE.md`). Added by the PO in the #138 review.
+- Rejected: including every field (repeats the #19 risk); treating 血壓量測部位 as an ordinary field (first version
+  of #138); confirming TOCC 有／無 with the section button (second version of #138).
+- Consequences: the per-field 確認 button stays. Saving is still blocked while any AI draft remains, safety fields
+  included.
+- Decided by: 吳普軒 (frontend lead), confirmed by 張棨翔 (PO) in the #138 review
+
 ## 2026-12-10 — Whisper medical vocabulary hint on by default (#89)
 - Status: accepted
 - Context: STT misheard rare medical words in tests and user runs: 胸悶 as 熊悶/兇悶/兄們, 瘻管 as 樓管/毆管,
