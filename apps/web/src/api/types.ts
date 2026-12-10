@@ -54,6 +54,20 @@ export interface Session {
 }
 
 // What the physician reads: only available after the nurse confirmed. Read-only.
+// TTAS reference level (#115): looked up by the api from a rule table, never by the AI; only a reference,
+// shown next to the level picker and never selected for the nurse.
+export interface TtasCriterion { text: string; level: number; code?: string }
+export interface TtasReference {
+  status: "matched" | "needs_assessment" | "unknown_complaint" | "no_complaint";
+  level: number | null;
+  complaint: { code: string; name: string } | null;
+  criterion: TtasCriterion | null;
+  matched_complaints: { code: string; name: string }[];
+  to_assess: TtasCriterion[];
+  uses_drafts: boolean;
+  note: string;
+}
+
 export interface ConfirmedReport {
   session_id: string;
   visit_no: string;

@@ -1,0 +1,76 @@
+"""TTAS reference level (#115): a rule-table lookup, never the LLM; the nurse decides 檢傷級數."""
+
+from fastapi.testclient import TestClient
+
+from app.main import app
+from app.ttas import reference
+
+client = TestClient(app)
+
+
+def vitals(**kw):
+    return {f"measurement.vitals.{k}": v for k, v in kw.items()}
+
+
+def test_s03_dyspnoea_with_spo2_93_is_reference_level_3():
+    r = reference("喘到走不動", vitals(spo2=93))
+    assert r["status"] == "matched"
+    assert r["level"] == 3
+    assert r["complaint"] == {"code": "A0101", "name": "呼吸短促"}
+    assert r["criterion"]["code"] == "A010110"  # 輕度呼吸窘迫(92-94%)
+
+
+def test_spo2_bands_follow_the_table():
+    assert reference("喘", vitals(spo2=89))["level"] == 1
+    assert reference("喘", vitals(spo2=91))["level"] == 2
+    assert reference("喘", vitals(spo2=94))["level"] == 3
+
+
+def test_normal_spo2_alone_gives_no_level_and_lists_what_the_nurse_must_assess():
+    r = reference("胸悶", vitals(spo2=96))
+    assert r["status"] == "needs_assessment"
+    assert r["level"] is None
+    texts = {c["text"] for c in r["to_assess"]}
+    assert "疑似心因性胸痛/胸悶" in texts
+    assert "休克" in texts
+
+
+def test_several_complaints_take_the_most_severe_numeric_match():
+    r = reference("發燒、咳嗽、喉嚨痛", vitals(spo2=91, temp_c=38.5))
+    assert [c["code"] for c in r["matched_complaints"]] == ["A0103", "A1302"]
+    assert r["level"] == 2
+
+
+def test_core_temperature_over_41_is_level_1_for_fever():
+    r = reference("發燒", vitals(temp_c=41.5))
+    assert r["level"] == 1
+    assert r["criterion"]["code"] == "A130204"
+
+
+def test_missing_or_unknown_complaint_is_not_guessed():
+    assert reference(None, vitals(spo2=85))["status"] == "no_complaint"
+    r = reference("頭暈", vitals(spo2=85))
+    assert r["status"] == "unknown_complaint"
+    assert r["level"] is None
+
+
+def test_endpoint_uses_current_fields_and_marks_drafts():
+    sid = client.post("/sessions", json={"created_by": "nurse"}).json()["session_id"]
+    client.patch(f"/sessions/{sid}/fields", json={"path": "chief_complaint", "value": "喘"})
+    client.patch(f"/sessions/{sid}/fields", json={"path": "measurement.vitals.spo2", "value": 93})
+    r = client.get(f"/sessions/{sid}/ttas-reference").json()
+    assert r["level"] == 3
+    assert r["uses_drafts"] is False
+    assert "護理師" in r["note"]
+
+
+def test_confirm_records_reference_beside_the_nurses_level_and_never_sets_it():
+    sid = client.post("/sessions", json={"created_by": "nurse"}).json()["session_id"]
+    client.patch(f"/sessions/{sid}/fields", json={"path": "chief_complaint", "value": "喘"})
+    client.patch(f"/sessions/{sid}/fields", json={"path": "measurement.vitals.spo2", "value": 93})
+    client.post(f"/sessions/{sid}/claim")
+    assert client.post(f"/sessions/{sid}/confirm", json={"triage_level": 2}).status_code == 200
+    assert client.get(f"/sessions/{sid}/report").json()["triage_level"] == 2
+    events = client.get(f"/sessions/{sid}/audit").json()
+    level = next(e for e in events if e["type"] == "level_entered")
+    assert level["payload"] == {"triage_level": 2, "ttas_reference_level": 3}
