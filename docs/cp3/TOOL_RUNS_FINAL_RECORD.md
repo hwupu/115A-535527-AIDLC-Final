@@ -28,9 +28,19 @@ should check the judgment calls marked †.**
 | 16 | 行動 | 輪椅 | ✓ | ✓ |
 | | **Total (16 fields)** | | **✓ 12 · ✗ 1 · ○ 3** | **✓ 14 · ✗ 1 · ○ 1** |
 
-Time from start to confirmation (same sessions, from the audit log): 5 min 02 s and 3 min 28 s. Wrong or missing
-safety fields (vital signs, 量測禁忌, TOCC) in the final record: none in either run; in the first run the wrong
-systolic BP was confirmed and corrected 11 s later.
+Time from start to confirmation (same sessions, from the audit log): 5 min 02 s and 3 min 28 s.
 
-Limits for the comparison: two runs; scenario S03 here and S01 in the before runs; tool runs came first in both
-pairs; the AI draft wait was 117 s and 51 s because the demo's Ollama ran on the CPU at the time (about 1 s on the GPU).
+Safety fields (vital signs, 量測禁忌, TOCC, and the arm used for blood pressure, which is part of 量測禁忌 for a
+patient with a dialysis fistula, as in #138): **both runs left the blood-pressure arm (row 8) empty in the final
+record.** The vital-sign values, the restriction itself and TOCC were right in both final records; in the first run
+the wrong systolic BP was confirmed and corrected 11 s later.
+
+Limits for the comparison:
+- Two runs only.
+- **Same method, different field lists.** Both sides score 16 fields of the final record against the scenario's
+  answer key, but the fields follow the scenario: S03 here has the 禁止治療 wristband, the blood-pressure arm and the
+  medical history, with systolic and diastolic BP as two fields; the S01 list on the before form has TOCC
+  occupation, contact and cluster and the temperature, with blood pressure as one field. Compare the counts as
+  "fields wrong or missing out of 16", not field by field.
+- Scenario S03 here and S01 in the before runs; tool runs came first in both pairs (no counterbalancing).
+- The AI draft wait was 117 s and 51 s because the demo's Ollama ran on the CPU at the time (about 1 s on the GPU).
