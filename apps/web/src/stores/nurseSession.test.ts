@@ -1,5 +1,5 @@
 import { createPinia, setActivePinia } from "pinia";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { api } from "@/api";
 import type { ServerMessage } from "@/api";
 import { useNurseSessionStore } from "./nurseSession";
@@ -40,6 +40,55 @@ describe("nurse session store", () => {
     store.applyServerMessage(draft("tocc.travel", "無"));
     await store.confirmField("tocc.travel");
     expect(store.fields["tocc.travel"]).toMatchObject({ value: "無", status: "護理師已確認", source: "ai" });
+  });
+
+  it("confirms a whole section's AI drafts and leaves other sections alone (#113)", async () => {
+    store.applyServerMessage(draft("tocc.occupation", "國小老師"));
+    store.applyServerMessage(draft("tocc.travel_details", "上週去日本"));
+    store.applyServerMessage(draft("chief_complaint", "發燒"));
+    await store.editField("tocc.contact_details", "家人也咳嗽");
+    await store.confirmSection("tocc");
+    expect(store.fields["tocc.occupation"]).toMatchObject({ value: "國小老師", status: "護理師已確認", source: "ai" });
+    expect(store.fields["tocc.travel_details"]).toMatchObject({ value: "上週去日本", status: "護理師已確認", source: "ai" });
+    expect(store.fields["tocc.contact_details"]).toMatchObject({ value: "家人也咳嗽", source: "nurse_edit" });
+    expect(store.fields.chief_complaint.status).toBe("AI 草稿");
+  });
+
+  it("section confirm sends one confirm per field, so each field gets its own audit record (#113)", async () => {
+    const spy = vi.spyOn(api, "patchField");
+    store.applyServerMessage(draft("hpi.onset", "昨晚"));
+    store.applyServerMessage(draft("hpi.severity", "中度"));
+    await store.confirmSection("hpi");
+    expect(spy.mock.calls.map(([, path, change]) => [path, change])).toEqual([
+      ["hpi.onset", { confirm: true }],
+      ["hpi.severity", { confirm: true }],
+    ]);
+    spy.mockRestore();
+  });
+
+  it("section confirm never confirms TOCC 有／無 answers (#138 review)", async () => {
+    const spy = vi.spyOn(api, "patchField");
+    for (const p of ["tocc.fever_cough_cold", "tocc.travel", "tocc.contact", "tocc.cluster"]) store.applyServerMessage(draft(p, "無"));
+    await store.confirmSection("tocc");
+    expect(spy).not.toHaveBeenCalled();
+    for (const p of ["tocc.fever_cough_cold", "tocc.travel", "tocc.contact", "tocc.cluster"]) expect(store.fields[p].status).toBe("AI 草稿");
+    spy.mockRestore();
+  });
+
+  it("section confirm never confirms vital signs, BP site, 量測禁忌 or the wristband (#113, #19, #137)", async () => {
+    const spy = vi.spyOn(api, "patchField");
+    const safety = [
+      ["measurement.vitals.bp_sys", 2],
+      ["measurement.vitals.hr", 92],
+      ["measurement.vitals.bp_site", "右手"],
+      ["measurement.restrictions", ["左手：洗腎瘻管"]],
+      ["measurement.wristband_no_treatment", true],
+    ] as const;
+    for (const [path, value] of safety) store.applyServerMessage(draft(path, value));
+    await store.confirmSection("measurement");
+    expect(spy).not.toHaveBeenCalled();
+    for (const [path] of safety) expect(store.fields[path].status).toBe("AI 草稿");
+    spy.mockRestore();
   });
 
   it("clearing a field sends it back to 未提及", async () => {

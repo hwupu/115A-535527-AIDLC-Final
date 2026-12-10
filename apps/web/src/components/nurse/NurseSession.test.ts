@@ -46,6 +46,35 @@ describe("nurse session screen", () => {
     expect(wrapper.text()).toContain("檢傷級數：第 3 級（護理師判定）");
   });
 
+  it("confirms a section's AI drafts with one button, but vital signs and TOCC 有／無 stay one by one (#113)", async () => {
+    const store = useNurseSessionStore();
+    await store.startNew();
+    const wrapper = mount(NurseSession);
+    const ai = (path: string, value: unknown) =>
+      store.applyServerMessage({ type: "field.update", path, value, status: "AI 草稿", source_span: "原文", source: "ai" });
+    ai("tocc.travel", "無");
+    ai("tocc.travel_details", "上週去日本");
+    ai("tocc.occupation", "國小老師");
+    ai("measurement.vitals.bp_sys", 2);
+    ai("measurement.vitals.bp_site", "右手");
+    await flushPromises();
+
+    // Only TOCC gets the button: every field in 量測禁忌與生命徵象 is a safety field.
+    const sectionButtons = () => wrapper.findAll('button[data-action="confirm-section"]');
+    expect(sectionButtons().map((b) => b.text())).toEqual(["確認本區 AI 草稿（2 項）"]);
+    expect(wrapper.text()).toContain("生命徵象、量測禁忌、手圈與 TOCC 有無請逐項確認");
+
+    await sectionButtons()[0].trigger("click");
+    await flushPromises();
+    expect(store.fields["tocc.travel_details"].status).toBe("護理師已確認");
+    expect(store.fields["tocc.occupation"].status).toBe("護理師已確認");
+    expect(store.fields["tocc.travel"].status).toBe("AI 草稿"); // 「旅遊史：無」 is confirmed on its own
+    expect(store.fields["measurement.vitals.bp_sys"].status).toBe("AI 草稿");
+    expect(store.fields["measurement.vitals.bp_site"].status).toBe("AI 草稿");
+    expect(sectionButtons()).toHaveLength(0);
+    expect(store.blockers).toContain("還有 3 項 AI 草稿未確認");
+  });
+
   it("shows the 量測禁忌 reminder and asks for the wristband", async () => {
     const store = useNurseSessionStore();
     await store.startNew();
