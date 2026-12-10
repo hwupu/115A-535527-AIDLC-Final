@@ -2,7 +2,7 @@
 - Date: 2026-12-10
 - Author: 吳普軒 (hwupu)
 - Tool / model: Claude Code / Claude Opus 5.5
-- PR: (to fill when opened; Closes #113)
+- PR: #138 (Closes #113)
 
 ## Prompt
 "Do step 2" (open my own code PR for CP3, suggested in the CP3 sprint plan as #113). The issue left one question
