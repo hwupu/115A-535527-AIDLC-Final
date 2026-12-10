@@ -239,7 +239,26 @@ VITAL_LABELS = {
 }
 
 
+# Wide sanity bounds on what can be measured on a living patient, not clinical thresholds (those
+# need a nurse, #18). A value outside them is a misheard or misparsed quote: in a user test STT
+# turned 血壓 into 「斜壓兩」 and systolic BP became 2 (#19).
+PLAUSIBLE = {
+    "measurement.vitals.bp_sys": (40, 300),
+    "measurement.vitals.bp_dia": (20, 200),
+    "measurement.vitals.hr": (20, 250),
+    "measurement.vitals.spo2": (30, 100),
+    "measurement.vitals.temp_c": (30, 45),
+}
+
+
 def vital_number(path, span):
+    """The quote's value for this vital, or None if it is ambiguous or physically impossible."""
+    number = _vital_number(path, span)
+    low, high = PLAUSIBLE[path]
+    return number if number is not None and low <= number <= high else None
+
+
+def _vital_number(path, span):
     """Match a labelled value; ambiguous multi-number quotes must not use the first number."""
     text = zh_digits(span)
     labelled = re.findall(VITAL_LABELS[path] + r"[^\d。！？!?\n]{0,8}" + NUMBER, text, re.I)

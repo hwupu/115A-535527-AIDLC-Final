@@ -261,3 +261,50 @@ def test_v5_ambiguous_or_wrong_label_is_not_a_pulse(span):
     from app.main import vital_number
 
     assert vital_number("measurement.vitals.hr", span) is None
+
+
+# #19: STT heard 血壓 as 「斜壓兩」 (U01/U02 run, 2026-11-23) and systolic BP became 2.
+def test_v5_stt_misheard_bp_quote_from_user_test_is_dropped():
+    from app.main import vital_number
+
+    assert vital_number("measurement.vitals.bp_sys", "斜壓兩右手體斜壓158") is None
+
+
+@pytest.mark.parametrize(
+    "path,span",
+    [
+        ("measurement.vitals.bp_sys", "斜壓兩"),
+        ("measurement.vitals.bp_sys", "2"),
+        ("measurement.vitals.bp_dia", "兩"),
+        ("measurement.vitals.hr", "脈搏兩"),
+        ("measurement.vitals.spo2", "血氧9"),
+        ("measurement.vitals.temp_c", "體溫385"),
+    ],
+)
+def test_v5_physiologically_impossible_vitals_are_dropped(path, span):
+    from app.main import vital_number
+
+    assert vital_number(path, span) is None
+
+
+@pytest.mark.parametrize(
+    "path,span,expected",
+    [
+        ("measurement.vitals.bp_sys", "血壓兩百一十", 210),
+        ("measurement.vitals.bp_dia", "舒張壓四十五", 45),
+        ("measurement.vitals.hr", "脈搏四十二", 42),
+        ("measurement.vitals.spo2", "血氧八十二", 82),
+        ("measurement.vitals.temp_c", "體溫三十五點二", 35.2),
+    ],
+)
+def test_v5_abnormal_but_possible_vitals_are_kept(path, span, expected):
+    from app.main import vital_number
+
+    assert vital_number(path, span) == expected
+
+
+def test_v5_impossible_vital_from_the_model_is_not_filled(monkeypatch):
+    raw = {"fields": {"measurement.vitals.bp_sys": {"value": 2, "source_span": "斜壓兩"}}}
+    monkeypatch.setattr("app.main.generate", lambda *args: json.dumps(raw, ensure_ascii=False))
+    body = {"transcript": "護理師：斜壓兩，右手。", "prompt_version": "v5"}
+    assert client.post("/extract", json=body).json()["fields"] == {}
