@@ -1,9 +1,30 @@
 # Decisions Log
 
-**Current code steward: 劉順松 (Week 12, Nov 23 – 29), per the confirmed rotation.** Rotation schedule: `README.md`.
-Update this line via PR at every handover. Week 9 (劉順松) now has a retrospective evidence record below; a completed handover or formal review during that week is not verified. Week 10 (林均澔) was also recorded late. Retrospective documentation must distinguish evidenced implementation from steward actions.
+**Current code steward: 吳普軒 (Week 14, Dec 7 – 13), per the confirmed rotation.** Rotation schedule: `README.md`.
+Update this line via PR at every handover. Week 9 (劉順松) now has a retrospective evidence record below; a completed handover or formal review during that week is not verified. Week 10 (林均澔) was also recorded late. Week 13 (林均澔, Nov 30 – Dec 6) has no record yet, and neither the Week 12 → 13 nor the Week 13 → 14 handover was recorded. Retrospective documentation must distinguish evidenced implementation from steward actions.
 
 Entry format: Status, Context, Decision, Consequences, Decided by. New entries go at the top of the 2026-11 block.
+
+## 2026-12-10 — Week 14 steward (吳普軒): reviews so far
+- Status: in progress; completed at the handover to 張棨翔 (Week 15) on 2026-12-14
+- Context: 吳普軒 is the code steward for Week 14 (Dec 7 – 13). CP3 is due 2026-12-20, moved from 12/14 as announced
+  verbally in class; the course page still shows 12/14, and the CP3 rubric and submission template are still to be
+  announced.
+- What happened:
+  - #133 (#19, implausible vital signs dropped from AI drafts, 張棨翔) approved and merged 2026-12-10 (`f0866e5`). The
+    review names the checks (42 llm tests passed on the PR branch, `PLAUSIBLE` keys match `VITAL_LABELS`, spot checks
+    of `vital_number`) and raised one concern: spoken shorthand such as 一百五 is read as 105. Opened as #135 before
+    the merge.
+  - #134 (CP3 before-test form, 張棨翔) approved and merged 2026-12-10 (`929bb4d`). The review checked the 16-field
+    answer key against the S01 reference answer and asked how the completeness comparison will match the tool runs
+    (draft fields vs final record).
+  - Both reviews and merges were run by Claude Code under 吳普軒's account on 吳普軒's explicit instruction
+    (`AI_USAGE_GUIDELINES.md` v0.3); 吳普軒 is accountable for them.
+  - 吳普軒's own PR #138 (#113) is open; the steward cannot be the only approver of an own PR, so another member reviews it.
+- Open at the time of writing: #136 (#135) and #137 (張棨翔), #138.
+- Consequences: no "Request changes" review in the repository yet; CP3 needs one full revision cycle per member, so
+  reviewers request changes when they find something real to fix, never to meet the count.
+- Recorded by: 吳普軒, with Claude Code drafting
 
 ## 2026-11-29 — CP2 final record: the walking skeleton's slice was documents; correct and resubmit
 - Status: accepted (PO 張棨翔; reviewed in the `docs/cp2-final-corrections` PR)
