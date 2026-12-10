@@ -76,3 +76,35 @@ def test_cpu_can_be_forced(monkeypatch):
     main.load_model()
     assert opened == [("cpu", "int8")]
     main.load_model.cache_clear()
+
+
+class Recorder:
+    def __init__(self):
+        self.kwargs = None
+
+    def transcribe(self, audio, **kwargs):
+        self.kwargs = kwargs
+        return iter([]), type("Info", (), {"duration": 1.0})()
+
+
+def test_hotwords_off_sends_no_hint(monkeypatch):
+    from app import main
+
+    model = Recorder()
+    monkeypatch.setattr(main, "load_model", lambda: model)
+    monkeypatch.setattr(main, "HOTWORDS_ON", False)
+    assert client.post("/transcribe", files={"audio": ("a.webm", b"x")}).status_code == 200
+    assert model.kwargs["hotwords"] is None
+
+
+def test_hotwords_on_sends_the_vocabulary_without_comments(monkeypatch):
+    from app import main
+
+    model = Recorder()
+    monkeypatch.setattr(main, "load_model", lambda: model)
+    monkeypatch.setattr(main, "HOTWORDS_ON", True)
+    client.post("/transcribe", files={"audio": ("a.webm", b"x")})
+    words = model.kwargs["hotwords"].split()
+    assert {"胸悶", "瘻管", "血壓"} <= set(words)
+    assert not any(w.startswith("#") for w in words)
+    assert len(words) <= 30
