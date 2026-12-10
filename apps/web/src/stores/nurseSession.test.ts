@@ -66,17 +66,20 @@ describe("nurse session store", () => {
     spy.mockRestore();
   });
 
-  it("section confirm never confirms vital signs, 量測禁忌 or the wristband (#113, #19)", async () => {
-    store.applyServerMessage(draft("measurement.vitals.bp_sys", 2));
-    store.applyServerMessage(draft("measurement.vitals.hr", 92));
-    store.applyServerMessage(draft("measurement.restrictions", ["左手：洗腎瘻管"]));
-    store.applyServerMessage(draft("measurement.wristband_no_treatment", true));
-    store.applyServerMessage(draft("measurement.vitals.bp_site", "右手"));
+  it("section confirm never confirms vital signs, BP site, 量測禁忌 or the wristband (#113, #19, #137)", async () => {
+    const spy = vi.spyOn(api, "patchField");
+    const safety = [
+      ["measurement.vitals.bp_sys", 2],
+      ["measurement.vitals.hr", 92],
+      ["measurement.vitals.bp_site", "右手"],
+      ["measurement.restrictions", ["左手：洗腎瘻管"]],
+      ["measurement.wristband_no_treatment", true],
+    ] as const;
+    for (const [path, value] of safety) store.applyServerMessage(draft(path, value));
     await store.confirmSection("measurement");
-    expect(store.fields["measurement.vitals.bp_site"].status).toBe("護理師已確認");
-    for (const path of ["measurement.vitals.bp_sys", "measurement.vitals.hr", "measurement.restrictions", "measurement.wristband_no_treatment"]) {
-      expect(store.fields[path].status).toBe("AI 草稿");
-    }
+    expect(spy).not.toHaveBeenCalled();
+    for (const [path] of safety) expect(store.fields[path].status).toBe("AI 草稿");
+    spy.mockRestore();
   });
 
   it("clearing a field sends it back to 未提及", async () => {

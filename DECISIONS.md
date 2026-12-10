@@ -11,13 +11,16 @@ Entry format: Status, Context, Decision, Consequences, Decided by. New entries g
   11/24 run took about 55 s to confirm 19 fields one by one. In the 11/23 run the nurse confirmed a wrong systolic BP
   (2) before correcting it (#19), so a faster confirm must not make a wrong number easier to pass.
 - Decision: each report section gets 「確認本區 AI 草稿（N 項）」. It confirms that section's AI drafts with one
-  request per field, so the audit log keeps one record per field. Vital signs, 量測禁忌 and the 禁止治療 wristband
-  are never included; the nurse confirms them one by one, and the section shows that reminder.
-- Rejected: including every field (repeats the #19 risk); no button in the 量測 section at all (血壓量測部位 is not a
-  safety field and can be confirmed with the others).
+  request per field, so the audit log keeps one record per field. Safety fields are never included: the vital signs,
+  血壓量測部位, 量測禁忌 and the 禁止治療 wristband. The nurse confirms them one by one, and the section shows that
+  reminder. That covers every field in 量測禁忌與生命徵象, so that section has no section button.
+- Why 血壓量測部位 is a safety field: it goes with 量測禁忌 (BP must not be taken on a fistula arm). It was missing
+  from the final record in both S03 tool runs (`docs/cp3/TOOL_RUNS_FINAL_RECORD.md`, #137).
+- Rejected: including every field (repeats the #19 risk); treating 血壓量測部位 as an ordinary field (first version
+  of #138).
 - Consequences: the per-field 確認 button stays. Saving is still blocked while any AI draft remains, safety fields
   included.
-- Decided by: 吳普軒 (frontend lead); 張棨翔 (PO) to confirm in the #113 PR review
+- Decided by: 吳普軒 (frontend lead); 張棨翔 (PO) to confirm in the #138 review
 
 ## 2026-11-29 — CP2 final record: the walking skeleton's slice was documents; correct and resubmit
 - Status: accepted (PO 張棨翔; reviewed in the `docs/cp2-final-corrections` PR)

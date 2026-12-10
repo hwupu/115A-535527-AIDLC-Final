@@ -58,23 +58,19 @@ describe("nurse session screen", () => {
     ai("measurement.vitals.bp_site", "右手");
     await flushPromises();
 
+    // Only TOCC gets the button: every field in 量測禁忌與生命徵象 is a safety field.
     const sectionButtons = () => wrapper.findAll('button[data-action="confirm-section"]');
-    expect(sectionButtons().map((b) => b.text())).toEqual(["確認本區 AI 草稿（2 項）", "確認本區 AI 草稿（1 項）"]);
+    expect(sectionButtons().map((b) => b.text())).toEqual(["確認本區 AI 草稿（2 項）"]);
     expect(wrapper.text()).toContain("生命徵象、量測禁忌與手圈請逐項確認");
 
-    await sectionButtons()[0].trigger("click"); // TOCC
+    await sectionButtons()[0].trigger("click");
     await flushPromises();
     expect(store.fields["tocc.travel"].status).toBe("護理師已確認");
     expect(store.fields["tocc.occupation"].status).toBe("護理師已確認");
-
-    await wrapper.find('button[data-action="confirm-section"]').trigger("click"); // 量測禁忌與生命徵象
-    await flushPromises();
-    expect(store.fields["measurement.vitals.bp_site"].status).toBe("護理師已確認");
     expect(store.fields["measurement.vitals.bp_sys"].status).toBe("AI 草稿");
-    // Only the safety field is left, so the section button is gone and the reminder stays.
+    expect(store.fields["measurement.vitals.bp_site"].status).toBe("AI 草稿");
     expect(sectionButtons()).toHaveLength(0);
-    expect(wrapper.text()).toContain("生命徵象、量測禁忌與手圈請逐項確認");
-    expect(store.blockers).toContain("還有 1 項 AI 草稿未確認");
+    expect(store.blockers).toContain("還有 2 項 AI 草稿未確認");
   });
 
   it("shows the 量測禁忌 reminder and asks for the wristband", async () => {

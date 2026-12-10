@@ -17,7 +17,7 @@ defineEmits<{
 
 const draftCount = (fields: ReportFields, section: string) =>
   fieldDefs.filter((d) => d.section === section && fields[d.path]?.status === "AI 草稿").length;
-// Drafts left for one-by-one confirmation because they are safety fields (vital signs, 量測禁忌, wristband).
+// Drafts left for one-by-one confirmation because they are safety fields (vital signs, BP site, 量測禁忌, wristband).
 const safetyDraftCount = (fields: ReportFields, section: SectionId) =>
   draftCount(fields, section) - sectionDrafts(fields, section).length;
 </script>

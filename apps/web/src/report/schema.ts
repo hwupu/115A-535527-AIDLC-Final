@@ -14,8 +14,9 @@ export interface FieldDef {
   unit?: string;
   options?: string[]; // for kind "choice"
   hint?: string;
-  // Safety field (vital signs, 量測禁忌, 禁止治療 wristband): the nurse confirms it on its own, never with
-  // "確認本區" (#113). In a user test a wrong systolic BP was confirmed before it was caught (#19).
+  // Safety field (vital signs and where BP is taken, 量測禁忌, 禁止治療 wristband): the nurse confirms it on its
+  // own, never with "確認本區" (#113). In a user test a wrong systolic BP was confirmed before it was caught (#19);
+  // the BP site belongs with 量測禁忌 (a fistula arm must not be used, docs/cp3/TOOL_RUNS_FINAL_RECORD.md, #137).
   safety?: true;
 }
 
@@ -42,7 +43,7 @@ export const fieldDefs: FieldDef[] = [
 
   { path: "measurement.restrictions", label: "量測禁忌（部位：原因）", kind: "list", section: "measurement", hint: "用逗號分隔，例如「左手：洗腎瘻管」", safety: true },
   { path: "measurement.wristband_no_treatment", label: "已戴「禁止治療」手圈", kind: "bool", section: "measurement", safety: true },
-  { path: "measurement.vitals.bp_site", label: "血壓量測部位", kind: "text", section: "measurement" },
+  { path: "measurement.vitals.bp_site", label: "血壓量測部位", kind: "text", section: "measurement", safety: true },
   { path: "measurement.vitals.bp_sys", label: "收縮壓", kind: "number", unit: "mmHg", section: "measurement", safety: true },
   { path: "measurement.vitals.bp_dia", label: "舒張壓", kind: "number", unit: "mmHg", section: "measurement", safety: true },
   { path: "measurement.vitals.hr", label: "脈搏", kind: "number", unit: "次/分", section: "measurement", safety: true },

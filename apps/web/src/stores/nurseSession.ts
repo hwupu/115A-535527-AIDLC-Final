@@ -225,8 +225,8 @@ export const useNurseSessionStore = defineStore("nurseSession", () => {
   }
 
   // "確認本區" (#113): one confirm request per field, so each field gets its own audit record; all are shown
-  // as confirmed at once and any the api rejects roll back on their own. Safety fields (vital signs, 量測禁忌,
-  // wristband) are never included: the nurse confirms those one by one.
+  // as confirmed at once and any the api rejects roll back on their own. Safety fields (vital signs, BP site,
+  // 量測禁忌, wristband) are never included: the nurse confirms those one by one.
   async function confirmSection(section: SectionId) {
     await Promise.all(sectionDrafts(fields.value, section).map((def) => confirmField(def.path)));
   }
