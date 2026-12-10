@@ -2,7 +2,7 @@
 - Date: 2026-12-10
 - Author: 張棨翔
 - Tool / model: Claude Code / Opus 5.5
-- PR: —
+- PR: #134
 
 ## Prompt
 CP3 needs outcome evidence with a before/after comparison. U01–U04 only used the tool, so write a quick "before"
