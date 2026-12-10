@@ -18,3 +18,5 @@
 - Rejected: writing the Week 13 entry for 林均澔 (that record belongs to 林均澔; only its absence is noted).
 - Update (same day): added the "Request changes" reviews on #136, #137, #140 and their merges after the fixes, the
   #144 merge, and follow-ups #141–#143. Merge commits checked on GitHub.
+- Review (張棨翔, Request changes): the CP3 due date now follows the course page (12/14) until E3 or the page
+  changes; the verbal 12/20 is recorded as unconfirmed.

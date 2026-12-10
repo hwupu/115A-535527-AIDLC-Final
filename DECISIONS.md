@@ -7,9 +7,10 @@ Entry format: Status, Context, Decision, Consequences, Decided by. New entries g
 
 ## 2026-12-10 — Week 14 steward (吳普軒): reviews so far
 - Status: in progress; completed at the handover to 張棨翔 (Week 15) on 2026-12-14
-- Context: 吳普軒 is the code steward for Week 14 (Dec 7 – 13). CP3 is due 2026-12-20, moved from 12/14 as announced
-  verbally in class; the course page still shows 12/14, and the CP3 rubric and submission template are still to be
-  announced.
+- Context: 吳普軒 is the code steward for Week 14 (Dec 7 – 13). The course page shows CP3 due 2026-12-14. 吳普軒
+  heard in class that it moves to 12/20; the session is not recorded, and other members did not hear it, so the plan
+  keeps 12/14 until E3 or the course page changes (agreed in the #139 review). The CP3 rubric and submission template
+  are still to be announced.
 - What happened:
   - #133 (#19, implausible vital signs dropped from AI drafts, 張棨翔) approved and merged 2026-12-10 (`f0866e5`). The
     review names the checks (42 llm tests passed on the PR branch, `PLAUSIBLE` keys match `VITAL_LABELS`, spot checks
