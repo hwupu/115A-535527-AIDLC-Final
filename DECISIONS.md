@@ -5,6 +5,20 @@ Update this line via PR at every handover. Week 9 (劉順松) now has a retrospe
 
 Entry format: Status, Context, Decision, Consequences, Decided by. New entries go at the top of the 2026-11 block.
 
+## 2026-12-10 — Section confirm for AI drafts; safety fields stay one by one (#113)
+- Status: proposed by the frontend lead; PO confirmation pending in the PR review
+- Context: U04 (physician, 2026-11-24) asked to confirm AI drafts a block at a time instead of field by field; the
+  11/24 run took about 55 s to confirm 19 fields one by one. In the 11/23 run the nurse confirmed a wrong systolic BP
+  (2) before correcting it (#19), so a faster confirm must not make a wrong number easier to pass.
+- Decision: each report section gets 「確認本區 AI 草稿（N 項）」. It confirms that section's AI drafts with one
+  request per field, so the audit log keeps one record per field. Vital signs, 量測禁忌 and the 禁止治療 wristband
+  are never included; the nurse confirms them one by one, and the section shows that reminder.
+- Rejected: including every field (repeats the #19 risk); no button in the 量測 section at all (血壓量測部位 is not a
+  safety field and can be confirmed with the others).
+- Consequences: the per-field 確認 button stays. Saving is still blocked while any AI draft remains, safety fields
+  included.
+- Decided by: 吳普軒 (frontend lead); 張棨翔 (PO) to confirm in the #113 PR review
+
 ## 2026-11-29 — CP2 final record: the walking skeleton's slice was documents; correct and resubmit
 - Status: accepted (PO 張棨翔; reviewed in the `docs/cp2-final-corrections` PR)
 - Context: CP2 was uploaded to E3 on 2026-11-28 by 吳普軒 (#49) from `849944c`. That version disagreed with itself.
