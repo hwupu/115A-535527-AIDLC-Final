@@ -46,6 +46,37 @@ describe("nurse session screen", () => {
     expect(wrapper.text()).toContain("檢傷級數：第 3 級（護理師判定）");
   });
 
+  it("confirms a section's AI drafts with one button, but vital signs stay one by one (#113)", async () => {
+    const store = useNurseSessionStore();
+    await store.startNew();
+    const wrapper = mount(NurseSession);
+    const ai = (path: string, value: unknown) =>
+      store.applyServerMessage({ type: "field.update", path, value, status: "AI 草稿", source_span: "原文", source: "ai" });
+    ai("tocc.travel", "無");
+    ai("tocc.occupation", "國小老師");
+    ai("measurement.vitals.bp_sys", 2);
+    ai("measurement.vitals.bp_site", "右手");
+    await flushPromises();
+
+    const sectionButtons = () => wrapper.findAll('button[data-action="confirm-section"]');
+    expect(sectionButtons().map((b) => b.text())).toEqual(["確認本區 AI 草稿（2 項）", "確認本區 AI 草稿（1 項）"]);
+    expect(wrapper.text()).toContain("生命徵象、量測禁忌與手圈請逐項確認");
+
+    await sectionButtons()[0].trigger("click"); // TOCC
+    await flushPromises();
+    expect(store.fields["tocc.travel"].status).toBe("護理師已確認");
+    expect(store.fields["tocc.occupation"].status).toBe("護理師已確認");
+
+    await wrapper.find('button[data-action="confirm-section"]').trigger("click"); // 量測禁忌與生命徵象
+    await flushPromises();
+    expect(store.fields["measurement.vitals.bp_site"].status).toBe("護理師已確認");
+    expect(store.fields["measurement.vitals.bp_sys"].status).toBe("AI 草稿");
+    // Only the safety field is left, so the section button is gone and the reminder stays.
+    expect(sectionButtons()).toHaveLength(0);
+    expect(wrapper.text()).toContain("生命徵象、量測禁忌與手圈請逐項確認");
+    expect(store.blockers).toContain("還有 1 項 AI 草稿未確認");
+  });
+
   it("shows the 量測禁忌 reminder and asks for the wristband", async () => {
     const store = useNurseSessionStore();
     await store.startNew();

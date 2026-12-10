@@ -1,5 +1,5 @@
 import { createPinia, setActivePinia } from "pinia";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { api } from "@/api";
 import type { ServerMessage } from "@/api";
 import { useNurseSessionStore } from "./nurseSession";
@@ -40,6 +40,43 @@ describe("nurse session store", () => {
     store.applyServerMessage(draft("tocc.travel", "無"));
     await store.confirmField("tocc.travel");
     expect(store.fields["tocc.travel"]).toMatchObject({ value: "無", status: "護理師已確認", source: "ai" });
+  });
+
+  it("confirms a whole section's AI drafts and leaves other sections alone (#113)", async () => {
+    store.applyServerMessage(draft("tocc.travel", "無"));
+    store.applyServerMessage(draft("tocc.occupation", "國小老師"));
+    store.applyServerMessage(draft("chief_complaint", "發燒"));
+    await store.editField("tocc.contact", "有");
+    await store.confirmSection("tocc");
+    expect(store.fields["tocc.travel"]).toMatchObject({ value: "無", status: "護理師已確認", source: "ai" });
+    expect(store.fields["tocc.occupation"]).toMatchObject({ value: "國小老師", status: "護理師已確認", source: "ai" });
+    expect(store.fields["tocc.contact"]).toMatchObject({ value: "有", source: "nurse_edit" });
+    expect(store.fields.chief_complaint.status).toBe("AI 草稿");
+  });
+
+  it("section confirm sends one confirm per field, so each field gets its own audit record (#113)", async () => {
+    const spy = vi.spyOn(api, "patchField");
+    store.applyServerMessage(draft("hpi.onset", "昨晚"));
+    store.applyServerMessage(draft("hpi.severity", "中度"));
+    await store.confirmSection("hpi");
+    expect(spy.mock.calls.map(([, path, change]) => [path, change])).toEqual([
+      ["hpi.onset", { confirm: true }],
+      ["hpi.severity", { confirm: true }],
+    ]);
+    spy.mockRestore();
+  });
+
+  it("section confirm never confirms vital signs, 量測禁忌 or the wristband (#113, #19)", async () => {
+    store.applyServerMessage(draft("measurement.vitals.bp_sys", 2));
+    store.applyServerMessage(draft("measurement.vitals.hr", 92));
+    store.applyServerMessage(draft("measurement.restrictions", ["左手：洗腎瘻管"]));
+    store.applyServerMessage(draft("measurement.wristband_no_treatment", true));
+    store.applyServerMessage(draft("measurement.vitals.bp_site", "右手"));
+    await store.confirmSection("measurement");
+    expect(store.fields["measurement.vitals.bp_site"].status).toBe("護理師已確認");
+    for (const path of ["measurement.vitals.bp_sys", "measurement.vitals.hr", "measurement.restrictions", "measurement.wristband_no_treatment"]) {
+      expect(store.fields[path].status).toBe("AI 草稿");
+    }
   });
 
   it("clearing a field sends it back to 未提及", async () => {

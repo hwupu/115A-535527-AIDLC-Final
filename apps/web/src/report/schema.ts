@@ -14,6 +14,9 @@ export interface FieldDef {
   unit?: string;
   options?: string[]; // for kind "choice"
   hint?: string;
+  // Safety field (vital signs, 量測禁忌, 禁止治療 wristband): the nurse confirms it on its own, never with
+  // "確認本區" (#113). In a user test a wrong systolic BP was confirmed before it was caught (#19).
+  safety?: true;
 }
 
 export const sections: { id: SectionId; label: string }[] = [
@@ -37,14 +40,14 @@ export const fieldDefs: FieldDef[] = [
   { path: "tocc.cluster", label: "群聚史", kind: "yesno", section: "tocc" },
   { path: "tocc.cluster_details", label: "群聚說明", kind: "text", section: "tocc" },
 
-  { path: "measurement.restrictions", label: "量測禁忌（部位：原因）", kind: "list", section: "measurement", hint: "用逗號分隔，例如「左手：洗腎瘻管」" },
-  { path: "measurement.wristband_no_treatment", label: "已戴「禁止治療」手圈", kind: "bool", section: "measurement" },
+  { path: "measurement.restrictions", label: "量測禁忌（部位：原因）", kind: "list", section: "measurement", hint: "用逗號分隔，例如「左手：洗腎瘻管」", safety: true },
+  { path: "measurement.wristband_no_treatment", label: "已戴「禁止治療」手圈", kind: "bool", section: "measurement", safety: true },
   { path: "measurement.vitals.bp_site", label: "血壓量測部位", kind: "text", section: "measurement" },
-  { path: "measurement.vitals.bp_sys", label: "收縮壓", kind: "number", unit: "mmHg", section: "measurement" },
-  { path: "measurement.vitals.bp_dia", label: "舒張壓", kind: "number", unit: "mmHg", section: "measurement" },
-  { path: "measurement.vitals.hr", label: "脈搏", kind: "number", unit: "次/分", section: "measurement" },
-  { path: "measurement.vitals.spo2", label: "血氧", kind: "number", unit: "%", section: "measurement" },
-  { path: "measurement.vitals.temp_c", label: "體溫（量測）", kind: "number", unit: "°C", section: "measurement" },
+  { path: "measurement.vitals.bp_sys", label: "收縮壓", kind: "number", unit: "mmHg", section: "measurement", safety: true },
+  { path: "measurement.vitals.bp_dia", label: "舒張壓", kind: "number", unit: "mmHg", section: "measurement", safety: true },
+  { path: "measurement.vitals.hr", label: "脈搏", kind: "number", unit: "次/分", section: "measurement", safety: true },
+  { path: "measurement.vitals.spo2", label: "血氧", kind: "number", unit: "%", section: "measurement", safety: true },
+  { path: "measurement.vitals.temp_c", label: "體溫（量測）", kind: "number", unit: "°C", section: "measurement", safety: true },
 
   { path: "hpi.onset", label: "發作時間", kind: "text", section: "hpi" },
   { path: "hpi.location", label: "部位", kind: "text", section: "hpi" },
@@ -59,6 +62,10 @@ export const fieldDefs: FieldDef[] = [
   { path: "patient.accompanied_by", label: "陪同者", kind: "text", section: "patient" },
   { path: "patient.mobility", label: "行動能力", kind: "choice", options: ["步行", "輪椅", "其他"], section: "patient" },
 ];
+
+// AI drafts in a section that "確認本區" may confirm together: every draft except the safety fields.
+export const sectionDrafts = (fields: ReportFields, section: SectionId): FieldDef[] =>
+  fieldDefs.filter((d) => d.section === section && !d.safety && fields[d.path]?.status === "AI 草稿");
 
 export const fieldDefByPath = (path: string): FieldDef | undefined => fieldDefs.find((d) => d.path === path);
 
