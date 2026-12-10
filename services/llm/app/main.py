@@ -191,6 +191,10 @@ def zh_digits(text):
                 current = ZH_DIGITS[c]
             else:
                 total, current = total + (current or 1) * ZH_UNITS[c], 0
+        # Spoken shorthand drops the last unit: 一百五 = 150, 兩百一 = 210 (but 一百零五 = 105).
+        last_two = chars[-2:]
+        if len(last_two) == 2 and last_two[0] in "百千" and last_two[1] in "一二兩三四五六七八九":
+            current *= ZH_UNITS[last_two[0]] // 10
         return str(total + current)
 
     def convert(match):

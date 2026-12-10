@@ -25,3 +25,8 @@ def test_missing_wrong_extra_and_null():
     assert score({'a': None}, {})['case_pass']
     assert score({}, {})['exact_match'] is None
     assert not score({'a': 1}, {'a': {'value': True}})['case_pass']
+
+
+def test_zh_digits_spoken_shorthand():
+    # #135: 一百五 is 150 and 兩百一 is 210, but 一百零五 stays 105.
+    assert [zh_digits(s) for s in ("一百五", "兩百一", "一百零五", "一百五十八")] == ["150", "210", "105", "158"]
