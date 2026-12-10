@@ -5,6 +5,21 @@ Update this line via PR at every handover. Week 9 (劉順松) now has a retrospe
 
 Entry format: Status, Context, Decision, Consequences, Decided by. New entries go at the top of the 2026-11 block.
 
+## 2026-12-10 — Long recordings go to STT in parts, cut at pauses (#112)
+- Status: accepted (PO 張棨翔); implemented in the #112 PR
+- Context: the design so far transcribed the whole clip after the nurse pressed stop, for a thin, reliable path
+  (`docs/cp2/DESIGN_RATIONALE.md`). In the U01–U04 runs participants hesitated while waiting for the draft. On the
+  GPU the wait after stop is now a few seconds, so the gain is drafts that appear while the nurse is still talking.
+- Decision: while recording, the web app cuts the clip at the first pause (volume low for 0.4 s) after 12 s, and at
+  25 s at the latest, then starts the next clip on the same microphone. Each part is a complete MediaRecorder file;
+  during an open recording a part is sent without its own start/stop, so other screens' recording light does not
+  blink. The api already transcribes each clip, places it after the earlier audio, re-drafts, and never overwrites a
+  field the nurse edited or confirmed.
+- Consequences: a word can still be split if someone talks for 25 s without a pause; more STT and LLM calls per
+  session (fine on the GPU, slower on a laptop CPU). Without Web Audio there is no pause detection, so only the 25 s
+  limit cuts. Supersedes "whole clip after stop" for long recordings; a short recording is still one clip.
+- Decided by: 張棨翔 (PO)
+
 ## 2026-12-10 — Section confirm for AI drafts; safety fields stay one by one (#113)
 - Status: accepted (PO 張棨翔 in the #138 review, with TOCC 有／無 added as safety fields)
 - Context: U04 (physician, 2026-11-24) asked to confirm AI drafts a block at a time instead of field by field; the

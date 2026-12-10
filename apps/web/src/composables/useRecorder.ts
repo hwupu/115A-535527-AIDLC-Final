@@ -1,7 +1,8 @@
 import { onScopeDispose, ref, type Ref } from "vue";
 
 // C2 contract: the nurse screen only depends on this shape. Replace the body, keep the return type.
-//   start(onChunk): ask for the microphone, then call onChunk with audio chunks until stop().
+//   start(onChunk): ask for the microphone, then call onChunk with audio chunks until stop(). Each chunk is a
+//   complete, decodable recording: a long recording comes in parts (cut at pauses, #112), the last one at stop().
 //   state "denied" = permission refused; "error" = no device or other failure (message in `error`).
 //   "requesting" = waiting for the browser's permission prompt (stop() cancels it).
 //   level: 0..1 input volume for the meter.
@@ -42,13 +43,25 @@ function describe(e: unknown): { state: RecorderState; message: string } {
   }
 }
 
-// Whole WebM/MP4 recording sent at stop: arbitrary MediaRecorder fragments are not independently decodable.
+// #112: a long recording goes out in parts so AI drafts appear while the nurse is still talking. A part ends at
+// the first pause after minMs (volume under quietLevel for quietMs), and never later than maxMs. Each part is a
+// whole MediaRecorder recording: arbitrary MediaRecorder fragments are not independently decodable.
+export const SEGMENT = { minMs: 12_000, maxMs: 25_000, quietMs: 400, quietLevel: 0.04, tickMs: 100 } as const;
+
+export const shouldCut = (elapsedMs: number, quietMs: number): boolean =>
+  elapsedMs >= SEGMENT.maxMs || (elapsedMs >= SEGMENT.minMs && quietMs >= SEGMENT.quietMs);
+
 export function useRecorder(): Recorder {
   const state = ref<RecorderState>("idle");
   const level = ref(0);
   const error = ref("");
   let timer: ReturnType<typeof setInterval> | undefined;
+  let cutTimer: ReturnType<typeof setInterval> | undefined;
   let media: MediaRecorder | undefined;
+  // True between cutting one part and starting the next; false means the next onstop is the last one.
+  let cutting = false;
+  let partStart = 0;
+  let quietFor = 0;
   let stream: MediaStream | undefined;
   let context: AudioContext | undefined;
   // Bumped by every start and stop, so a permission prompt answered after stop() does not start recording.
@@ -57,6 +70,9 @@ export function useRecorder(): Recorder {
   function release() {
     clearInterval(timer);
     timer = undefined;
+    clearInterval(cutTimer);
+    cutTimer = undefined;
+    cutting = false;
     stream?.getTracks().forEach((track) => track.stop());
     stream = undefined;
     void context?.close();
@@ -64,6 +80,7 @@ export function useRecorder(): Recorder {
     level.value = 0;
   }
   function finish() {
+    cutting = false; // whatever onstop comes next is the last part
     if (media?.state === "recording") media.stop(); // onstop sends the audio, then releases
     else release();
   }
@@ -90,16 +107,25 @@ export function useRecorder(): Recorder {
       }
       stream = s;
       const mimeType = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"].find((m) => MediaRecorder.isTypeSupported(m));
-      const recorder = new MediaRecorder(s, mimeType ? { mimeType } : undefined);
-      media = recorder;
-      const chunks: Blob[] = [];
-      recorder.ondataavailable = (event) => {
-        if (event.data.size) chunks.push(event.data);
-      };
-      recorder.onstop = () => {
-        const blob = new Blob(chunks, { type: recorder.mimeType });
-        if (blob.size) onChunk(blob);
-        release();
+      const startPart = () => {
+        const recorder = new MediaRecorder(s, mimeType ? { mimeType } : undefined);
+        media = recorder;
+        const chunks: Blob[] = [];
+        recorder.ondataavailable = (event) => {
+          if (event.data.size) chunks.push(event.data);
+        };
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: recorder.mimeType });
+          if (blob.size) onChunk(blob);
+          // A cut starts the next part on the same microphone, unless stop() came in between.
+          if (cutting && stream === s && mine === attempt) {
+            cutting = false;
+            startPart();
+          } else release();
+        };
+        recorder.start();
+        partStart = Date.now();
+        quietFor = 0;
       };
       // Unplugged headset or the OS took the microphone away: send what we have and say so.
       s.getAudioTracks().forEach((track) =>
@@ -111,7 +137,15 @@ export function useRecorder(): Recorder {
         }),
       );
       startMeter(s);
-      recorder.start();
+      startPart();
+      // Without the meter (no Web Audio) there is no pause to find, so only maxMs cuts a part.
+      cutTimer = setInterval(() => {
+        quietFor = context && level.value < SEGMENT.quietLevel ? quietFor + SEGMENT.tickMs : 0;
+        if (!cutting && media?.state === "recording" && shouldCut(Date.now() - partStart, quietFor)) {
+          cutting = true;
+          media.stop(); // onstop sends this part and starts the next
+        }
+      }, SEGMENT.tickMs);
       state.value = "recording";
     } catch (e) {
       if (mine !== attempt) return;

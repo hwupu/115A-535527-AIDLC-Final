@@ -1,6 +1,6 @@
 import { effectScope } from "vue";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { RECORDER_MESSAGES, useRecorder } from "./useRecorder";
+import { RECORDER_MESSAGES, SEGMENT, shouldCut, useRecorder } from "./useRecorder";
 
 // Fake microphone hardware: getUserMedia, MediaStream tracks and MediaRecorder.
 class FakeTrack {
@@ -144,5 +144,41 @@ describe("useRecorder", () => {
     scope.stop();
     expect(stream.track.stop).toHaveBeenCalled();
     expect(onChunk).toHaveBeenCalledTimes(1);
+  });
+});
+
+
+// #112: long recordings are sent in parts so AI drafts appear while the nurse is still talking.
+describe("segmented recording (#112)", () => {
+  it("cuts at the first pause after the minimum length, or at the maximum length", () => {
+    expect(shouldCut(SEGMENT.minMs - 100, SEGMENT.quietMs)).toBe(false); // too short, even in a pause
+    expect(shouldCut(SEGMENT.minMs, SEGMENT.quietMs - 100)).toBe(false); // still talking
+    expect(shouldCut(SEGMENT.minMs, SEGMENT.quietMs)).toBe(true); // a pause after the minimum
+    expect(shouldCut(SEGMENT.maxMs, 0)).toBe(true); // never longer than the maximum
+  });
+
+  it("sends a complete clip at the maximum length and keeps recording on the same microphone", async () => {
+    vi.useFakeTimers();
+    try {
+      const r = useRecorder();
+      const onChunk = vi.fn();
+      await r.start(onChunk);
+      vi.advanceTimersByTime(SEGMENT.maxMs - 200);
+      expect(onChunk).not.toHaveBeenCalled();
+      vi.advanceTimersByTime(400);
+      expect(onChunk).toHaveBeenCalledTimes(1);
+      expect(FakeMediaRecorder.instances).toHaveLength(2); // a new clip started right away
+      expect(FakeMediaRecorder.instances[1].state).toBe("recording");
+      expect(r.state.value).toBe("recording");
+      expect(stream.track.stop).not.toHaveBeenCalled(); // same microphone, not released between clips
+
+      r.stop();
+      expect(onChunk).toHaveBeenCalledTimes(2); // the last part is sent on stop
+      expect(stream.track.stop).toHaveBeenCalledTimes(1);
+      vi.advanceTimersByTime(SEGMENT.maxMs * 2);
+      expect(onChunk).toHaveBeenCalledTimes(2); // nothing after stop
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
