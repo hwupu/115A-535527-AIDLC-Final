@@ -1,9 +1,15 @@
 """TTAS reference level from a rule table (#115).
 
-The LLM never outputs a level; the nurse decides 檢傷級數. The rows are the structured lines used
-from 急診五級檢傷分類基準修正版（成人非外傷） for the complaints in our scenarios (S01, S03, S04);
-the PDF itself stays out of the repository. Only criteria a report value can decide are rules
-(SpO2 bands, core temperature); every other criterion needs the nurse's judgment and is listed.
+The LLM never outputs a level; the nurse decides 檢傷級數. Only criteria a report value can
+decide are rules (SpO2 bands, core temperature); every other criterion needs the nurse's
+judgment and is listed.
+
+Source (#143): 急診五級檢傷分類基準（成人非外傷）, Ministry of Health and Welfare, as amended
+108.6.11: https://dep.mohw.gov.tw/doma/cp-5037-57687-106.html (index of all revisions:
+https://dep.mohw.gov.tw/doma/lp-5037-106-1-20.html). The 108.6.11 amendment changed only A041011
+and A041017 (stroke symptom onset, 4.5 h to 6 h); the four complaints here (A0101, A0103, A0202,
+A1302) are unchanged, so these rows are current. Codes equal the table's 編碼 column. Only the
+rows used are kept here; the PDF stays out of the repository. A clinician has not yet checked them.
 """
 
 SPO2 = "measurement.vitals.spo2"
@@ -11,7 +17,7 @@ TEMP = "measurement.vitals.temp_c"
 
 # (criterion, level, rule): rule = (field, low, high), inclusive;
 # None = needs the nurse's judgment.
-# Codes are numbered in table order, so A0101's 10th row is A010110.
+# Rows keep the official table's order, so their codes (A0101 row 10 = A010110) equal its 編碼.
 _SHARED_TOP = [
     ("重度呼吸窘迫(<90%)", 1, (SPO2, 0, 89.99)),
     ("休克", 1, None),
