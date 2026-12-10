@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { api } from "@/api";
 import type {
   FieldValue,
@@ -10,6 +10,7 @@ import type {
   SessionStatus,
   TranscriptSegment,
   TriageLevel,
+  TtasReference,
 } from "@/api";
 import { emptyFields, fieldDefByPath, fieldDefs, reportToText } from "@/report/schema";
 
@@ -253,7 +254,27 @@ export const useNurseSessionStore = defineStore("nurseSession", () => {
     return true;
   }
 
+  // TTAS reference level (#115): looked up by the api from a rule table whenever the chief complaint or the
+  // numbers it uses change. Only shown next to the picker; triageLevel is never set from it.
+  const ttasReference = ref<TtasReference | null>(null);
+  const ttasInputs = computed(() =>
+    sessionId.value
+      ? JSON.stringify(["chief_complaint", "measurement.vitals.spo2", "measurement.vitals.temp_c"].map((p) => fields.value[p]))
+      : null,
+  );
+  watch(ttasInputs, async (inputs) => {
+    const id = sessionId.value;
+    if (!inputs || !id) return void (ttasReference.value = null);
+    try {
+      const r = await api.getTtasReference(id);
+      if (sessionId.value === id) ttasReference.value = r;
+    } catch {
+      ttasReference.value = null; // the reference is optional; the nurse decides without it
+    }
+  });
+
   return {
+    ttasReference,
     sessionId, visitNo, status, segments, fields, flags, triageLevel, consent, recording, connection, selectedPath,
     confirmedAt, busy, error,
     active, confirmed, drafts, blockers, canConfirm, highlight, reportText,
