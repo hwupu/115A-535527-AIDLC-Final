@@ -337,3 +337,21 @@ def test_v5_spoken_shorthand_blood_pressure(monkeypatch):
     body = {"transcript": "護理師：血壓一百五，九十。", "prompt_version": "v5"}
     fields = client.post("/extract", json=body).json()["fields"]
     assert fields["measurement.vitals.bp_sys"]["value"] == 150
+
+
+# #136 review: 「百分之」's 百 was read as 100, so 血氧百分之九十七 became 100 and hid low oxygen.
+@pytest.mark.parametrize(
+    "spoken,digits",
+    [("百分之九十七", "97"), ("血氧百分之八十八", "血氧88"), ("百分之百", "100")],
+)
+def test_zh_digits_percent(spoken, digits):
+    from app.main import zh_digits
+
+    assert zh_digits(spoken) == digits
+
+
+@pytest.mark.parametrize("span,expected", [("血氧百分之九十七", 97), ("血氧百分之八十八", 88)])
+def test_v5_spo2_spoken_as_percent(span, expected):
+    from app.main import vital_number
+
+    assert vital_number("measurement.vitals.spo2", span) == expected

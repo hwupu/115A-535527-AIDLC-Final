@@ -80,4 +80,6 @@ docs/cp2/*.png
 # Publish only the reviewed text-evidence snapshot under docs.
 !docs/cp2/evidence/
 !docs/cp2/evidence/**
+!docs/cp3/evidence/
+!docs/cp3/evidence/**
 

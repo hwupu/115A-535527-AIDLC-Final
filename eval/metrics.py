@@ -52,7 +52,9 @@ def zh_digits(text):
         fraction = ''.join(str(ZH_DIGITS[c]) for c in match[2] or '')
         return integer(match[1]) + ('.' + fraction if fraction else '')
 
-    return re.sub(r'([零〇一二兩三四五六七八九十百千]+)(?:點([零〇一二三四五六七八九]+))?', convert, text)
+    # 「百分之九十七」 is 97%: its 百 is part of the word for percent, not a hundred.
+    return re.sub(r'([零〇一二兩三四五六七八九十百千]+)(?:點([零〇一二三四五六七八九]+))?', convert,
+                  text.replace('百分之', ''))
 
 
 def score(expected, fields, loose=()):
