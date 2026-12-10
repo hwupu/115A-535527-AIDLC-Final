@@ -47,7 +47,7 @@ const safetyDraftCount = (fields: ReportFields, section: SectionId) =>
             確認本區 AI 草稿（{{ sectionDrafts(fields, section.id).length }} 項）
           </Button>
           <p v-if="safetyDraftCount(fields, section.id)" class="text-base text-muted-foreground">
-            生命徵象、量測禁忌與手圈請逐項確認
+            生命徵象、量測禁忌、手圈與 TOCC 有無請逐項確認
           </p>
         </div>
       </CardHeader>

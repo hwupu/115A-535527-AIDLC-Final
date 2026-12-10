@@ -26,3 +26,5 @@ and add a note in the PR for 張棨翔 that this PR is there to meet the CP3 req
   round trips. 血壓量測部位 was first an ordinary field; made a safety field after the #137 review (it goes with
   量測禁忌 for a fistula patient), so the 量測 section has no section button.
 - Rejected: including vital signs in section confirm (a wrong systolic BP of 2 was confirmed in the 11/23 test, #19).
+- Review (張棨翔, PO, Request changes): TOCC 有／無 are safety fields too (USER_TEST_PROTOCOL, DESIGN_RATIONALE).
+  Marked the four yes/no TOCC fields `safety`, updated the reminder, tests and the DECISIONS entry (now accepted).

@@ -43,14 +43,14 @@ describe("nurse session store", () => {
   });
 
   it("confirms a whole section's AI drafts and leaves other sections alone (#113)", async () => {
-    store.applyServerMessage(draft("tocc.travel", "無"));
     store.applyServerMessage(draft("tocc.occupation", "國小老師"));
+    store.applyServerMessage(draft("tocc.travel_details", "上週去日本"));
     store.applyServerMessage(draft("chief_complaint", "發燒"));
-    await store.editField("tocc.contact", "有");
+    await store.editField("tocc.contact_details", "家人也咳嗽");
     await store.confirmSection("tocc");
-    expect(store.fields["tocc.travel"]).toMatchObject({ value: "無", status: "護理師已確認", source: "ai" });
     expect(store.fields["tocc.occupation"]).toMatchObject({ value: "國小老師", status: "護理師已確認", source: "ai" });
-    expect(store.fields["tocc.contact"]).toMatchObject({ value: "有", source: "nurse_edit" });
+    expect(store.fields["tocc.travel_details"]).toMatchObject({ value: "上週去日本", status: "護理師已確認", source: "ai" });
+    expect(store.fields["tocc.contact_details"]).toMatchObject({ value: "家人也咳嗽", source: "nurse_edit" });
     expect(store.fields.chief_complaint.status).toBe("AI 草稿");
   });
 
@@ -63,6 +63,15 @@ describe("nurse session store", () => {
       ["hpi.onset", { confirm: true }],
       ["hpi.severity", { confirm: true }],
     ]);
+    spy.mockRestore();
+  });
+
+  it("section confirm never confirms TOCC 有／無 answers (#138 review)", async () => {
+    const spy = vi.spyOn(api, "patchField");
+    for (const p of ["tocc.fever_cough_cold", "tocc.travel", "tocc.contact", "tocc.cluster"]) store.applyServerMessage(draft(p, "無"));
+    await store.confirmSection("tocc");
+    expect(spy).not.toHaveBeenCalled();
+    for (const p of ["tocc.fever_cough_cold", "tocc.travel", "tocc.contact", "tocc.cluster"]) expect(store.fields[p].status).toBe("AI 草稿");
     spy.mockRestore();
   });
 

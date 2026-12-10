@@ -14,9 +14,11 @@ export interface FieldDef {
   unit?: string;
   options?: string[]; // for kind "choice"
   hint?: string;
-  // Safety field (vital signs and where BP is taken, 量測禁忌, 禁止治療 wristband): the nurse confirms it on its
-  // own, never with "確認本區" (#113). In a user test a wrong systolic BP was confirmed before it was caught (#19);
-  // the BP site belongs with 量測禁忌 (a fistula arm must not be used, docs/cp3/TOOL_RUNS_FINAL_RECORD.md, #137).
+  // Safety field (vital signs and where BP is taken, 量測禁忌, 禁止治療 wristband, TOCC 有／無): the nurse confirms
+  // it on its own, never with "確認本區" (#113). In a user test a wrong systolic BP was confirmed before it was caught
+  // (#19); the BP site belongs with 量測禁忌 (a fistula arm must not be used, docs/cp3/TOOL_RUNS_FINAL_RECORD.md,
+  // #137); a wrong TOCC answer is a safety finding (docs/cp2/USER_TEST_PROTOCOL.md) and a missing travel history must
+  // not become 「無」 (PO in the #138 review).
   safety?: true;
 }
 
@@ -31,14 +33,14 @@ export const sections: { id: SectionId; label: string }[] = [
 export const fieldDefs: FieldDef[] = [
   { path: "chief_complaint", label: "主訴", kind: "text", section: "chief_complaint", hint: "短句，例如「發燒、咳嗽」" },
 
-  { path: "tocc.fever_cough_cold", label: "發燒／咳嗽／感冒症狀", kind: "yesno", section: "tocc" },
+  { path: "tocc.fever_cough_cold", label: "發燒／咳嗽／感冒症狀", kind: "yesno", section: "tocc", safety: true },
   { path: "tocc.fever_cough_cold_details", label: "症狀說明", kind: "text", section: "tocc" },
-  { path: "tocc.travel", label: "兩個月內旅遊史", kind: "yesno", section: "tocc" },
+  { path: "tocc.travel", label: "兩個月內旅遊史", kind: "yesno", section: "tocc", safety: true },
   { path: "tocc.travel_details", label: "旅遊地點／時間", kind: "text", section: "tocc" },
   { path: "tocc.occupation", label: "職業", kind: "text", section: "tocc" },
-  { path: "tocc.contact", label: "接觸史", kind: "yesno", section: "tocc" },
+  { path: "tocc.contact", label: "接觸史", kind: "yesno", section: "tocc", safety: true },
   { path: "tocc.contact_details", label: "接觸說明", kind: "text", section: "tocc" },
-  { path: "tocc.cluster", label: "群聚史", kind: "yesno", section: "tocc" },
+  { path: "tocc.cluster", label: "群聚史", kind: "yesno", section: "tocc", safety: true },
   { path: "tocc.cluster_details", label: "群聚說明", kind: "text", section: "tocc" },
 
   { path: "measurement.restrictions", label: "量測禁忌（部位：原因）", kind: "list", section: "measurement", hint: "用逗號分隔，例如「左手：洗腎瘻管」", safety: true },
