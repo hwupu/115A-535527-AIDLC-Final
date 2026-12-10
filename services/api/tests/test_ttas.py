@@ -35,6 +35,18 @@ def test_normal_spo2_alone_gives_no_level_and_lists_what_the_nurse_must_assess()
     assert "休克" in texts
 
 
+def test_complaint_specific_criteria_are_listed_before_the_shared_ones():
+    # The screen shows the first three: for 胸悶 they must be the chest-pain rows, not 休克/無意識.
+    first = reference("胸悶", vitals(spo2=96))["to_assess"]
+    assert [c["text"] for c in first[:3]] == [
+        "急性中樞重度疼痛(8-10)",
+        "疑似心因性胸痛/胸悶",
+        "急性撕裂性疼痛",
+    ]
+    assert all(c["specific"] for c in first[:3])
+    assert first[-1]["specific"] is False
+
+
 def test_several_complaints_take_the_most_severe_numeric_match():
     r = reference("發燒、咳嗽、喉嚨痛", vitals(spo2=91, temp_c=38.5))
     assert [c["code"] for c in r["matched_complaints"]] == ["A0103", "A1302"]

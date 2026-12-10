@@ -96,6 +96,10 @@ COMPLAINTS = {
 NOTE = "TTAS 參考級數由程式依主訴與生命徵象查表，僅供參考；檢傷級數由護理師決定"  # noqa: E501
 
 
+# Criteria every complaint shares (respiratory distress, shock, consciousness, fever...).
+SHARED_TEXTS = {t for t, _, _ in _SHARED_TOP + _SHARED_MID + [MILD, UNUSUAL, ILL, WELL]}
+
+
 def _value(fields, path):
     v = fields.get(path)
     return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
@@ -141,12 +145,16 @@ def reference(chief_complaint, vitals):
         for _, text, level, rule in COMPLAINTS[code]["criteria"]:
             if rule is None and level < limit and (text not in judged or level < judged[text]):
                 judged[text] = level
+    # The complaint's own criteria first (the screen shows the first few), then the shared ones;
+    # each group by level, then in table order (dicts keep insertion order and sorted() is stable).
+    to_assess = [
+        {"text": t, "level": lv, "specific": t not in SHARED_TEXTS} for t, lv in judged.items()
+    ]
+    to_assess.sort(key=lambda c: (not c["specific"], c["level"]))
     out = {
         **base,
         "matched_complaints": [{"code": c, "name": COMPLAINTS[c]["name"]} for c in codes],
-        "to_assess": [
-            {"text": t, "level": lv} for t, lv in sorted(judged.items(), key=lambda x: x[1])
-        ],
+        "to_assess": to_assess,
     }
     if best is None:
         return {**out, "status": "needs_assessment"}
