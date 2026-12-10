@@ -20,6 +20,7 @@ from sqlalchemy import delete, select
 
 from app.contracts import FIELDS, empty_fields, valid_value
 from app.db import Audit, Database, Encounter, EvaluationRun
+from app.ttas import reference as ttas_reference
 
 app = FastAPI(title="Group1 CP2 local prototype")
 locks = {}
@@ -171,6 +172,26 @@ def list_sessions(
 def session(sid: str):
     with Database() as db:
         return get(db, sid).data
+
+
+def ttas_for(d):
+    """TTAS reference from the current fields, flagging whether it rests on AI drafts."""
+    fields = d["fields"]
+    used = ["chief_complaint", "measurement.vitals.spo2", "measurement.vitals.temp_c"]
+    values = {p: fields.get(p, {}).get("value") for p in used}
+    result = ttas_reference(values["chief_complaint"], values)
+    result["uses_drafts"] = any(fields.get(p, {}).get("status") == "AI 草稿" for p in used)
+    if result["uses_drafts"] and result["status"] in ("matched", "needs_assessment"):
+        # An unconfirmed draft can be misheard (百分之八十八 → 100): no level until confirmed.
+        hidden = {"level": None, "complaint": None, "criterion": None, "to_assess": []}
+        result.update(status="awaiting_confirmation", **hidden)
+    return result
+
+
+@app.get("/sessions/{sid}/ttas-reference")
+def ttas_reference_view(sid: str):
+    with Database() as db:
+        return ttas_for(get(db, sid).data)
 
 
 @app.post("/sessions/{sid}/finish-intake")
@@ -365,7 +386,12 @@ async def confirm(sid: str, body: Confirm):
                 fail(409, "drafts_unconfirmed", "仍有 AI 草稿未確認")
             d.update(status="confirmed", confirmed_at=now(), triage_level=body.triage_level)
             row.data = d
-            audit(db, sid, "level_entered", {"triage_level": body.triage_level})
+            audit(
+                db,
+                sid,
+                "level_entered",
+                {"triage_level": body.triage_level, "ttas_reference_level": ttas_for(d)["level"]},
+            )
             audit(db, sid, "report_confirmed", {})
             return {"confirmed_at": d["confirmed_at"]}
 

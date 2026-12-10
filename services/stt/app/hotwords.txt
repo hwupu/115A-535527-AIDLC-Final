@@ -1,0 +1,32 @@
+# Medical vocabulary hint for Whisper (faster-whisper `hotwords`), #89.
+# One term per line. Sources: eval/stt_sentences.json, docs/SCENARIOS.md, docs/cp2/SCENARIO_CARDS.md, the
+# glossary in docs/references/HANDOFF_scrum_setup.md §6, and terms misheard in the 2026-11/12 user tests
+# (胸悶 → 熊悶/兇悶, 瘻管 → 毆管/樓管, 血壓 → 斜壓).
+# (待確認) The list still needs a nurse's or doctor's check; keep it under 30 terms.
+胸悶
+胸痛
+喘
+呼吸困難
+瘻管
+洗腎
+血壓
+脈搏
+血氧
+體溫
+耳溫
+發燒
+咳嗽
+喉嚨痛
+盤尼西林
+過敏
+高血壓
+糖尿病
+腳腫
+冒冷汗
+頭暈
+嘔吐
+肚子痛
+輪椅
+拐杖
+退燒藥
+禁止治療

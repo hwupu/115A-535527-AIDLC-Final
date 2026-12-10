@@ -37,6 +37,7 @@ services:
     environment:
       WHISPER_MODEL: ${WHISPER_MODEL:-small}
       WHISPER_DEVICE: ${WHISPER_DEVICE:-auto}
+      WHISPER_HOTWORDS: ${WHISPER_HOTWORDS:-on}
   llm:
     build: services/llm
     ports: ["127.0.0.1:${LLM_PORT:-8002}:8000"]

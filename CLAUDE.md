@@ -4,7 +4,9 @@ Project rules for Claude Code. Also read `AI_USAGE_GUIDELINES.md`, `DECISIONS.md
 
 ## Project
 
-AI voice triage assistant (web app). The nurse decides 檢傷級數; the AI never does.
+AI voice triage assistant (web app). The nurse decides 檢傷級數; the AI never does. A rule table in code (not
+the AI) may show a TTAS reference level next to the picker, never selected for the nurse (`services/api/app/ttas.py`,
+`DECISIONS.md` 2026-11-24, #115).
 Keep clinical terms in Traditional Chinese as in the glossary in
 `docs/references/HANDOFF_scrum_setup.md` §6. Simulated data only.
 

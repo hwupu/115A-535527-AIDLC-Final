@@ -22,6 +22,20 @@ Entry format: Status, Context, Decision, Consequences, Decided by. New entries g
   included.
 - Decided by: 吳普軒 (frontend lead); 張棨翔 (PO) to confirm in the #138 review
 
+## 2026-12-10 — Whisper medical vocabulary hint on by default (#89)
+- Status: accepted
+- Context: STT misheard rare medical words in tests and user runs: 胸悶 as 熊悶/兇悶/兄們, 瘻管 as 樓管/毆管,
+  盤尼西林 as 潘尼西林. A misheard chief complaint also stops the TTAS reference lookup (#115). #89 allows the hint
+  only if medical words improve and no medical term is inserted where it was not said.
+- Decision: pass `services/stt/app/hotwords.txt` (27 terms, all marked 待確認 until a nurse or doctor checks them)
+  to faster-whisper as `hotwords`, on by default (`WHISPER_HOTWORDS=on`; `off` disables it).
+- Evidence (`docs/cp3/evidence/stt-hotwords-2026-12-10/`, 36 clips, workstation GPU): medical-term CER medium 0.087 →
+  0.049 (5 clips better, none worse), small 0.165 → 0.068; inserted terms 0 with and without the hint. 盤尼西林 and
+  胸悶 fixed; 瘻管 not fixed.
+- Consequences: 瘻管 needs the post-correction dictionary also listed in #89 (still open). The term list needs
+  林均澔's review and a clinician's check; one speaker and 18 sentences are a small test.
+- Decided by: 張棨翔 (PO)
+
 ## 2026-11-29 — CP2 final record: the walking skeleton's slice was documents; correct and resubmit
 - Status: accepted (PO 張棨翔; reviewed in the `docs/cp2-final-corrections` PR)
 - Context: CP2 was uploaded to E3 on 2026-11-28 by 吳普軒 (#49) from `849944c`. That version disagreed with itself.
