@@ -18,12 +18,21 @@ Entry format: Status, Context, Decision, Consequences, Decided by. New entries g
   - #134 (CP3 before-test form, 張棨翔) approved and merged 2026-12-10 (`929bb4d`). The review checked the 16-field
     answer key against the S01 reference answer and asked how the completeness comparison will match the tool runs
     (draft fields vs final record).
-  - Both reviews and merges were run by Claude Code under 吳普軒's account on 吳普軒's explicit instruction
+  - All reviews and merges this week were run by Claude Code under 吳普軒's account on 吳普軒's explicit instruction
     (`AI_USAGE_GUIDELINES.md` v0.3); 吳普軒 is accountable for them.
   - 吳普軒's own PR #138 (#113) is open; the steward cannot be the only approver of an own PR, so another member reviews it.
-- Open at the time of writing: #136 (#135) and #137 (張棨翔), #138.
-- Consequences: no "Request changes" review in the repository yet; CP3 needs one full revision cycle per member, so
-  reviewers request changes when they find something real to fix, never to meet the count.
+  - "Request changes" reviews on three 張棨翔 PRs, each for a real problem:
+    - #136: 「血氧百分之九十七」 was read as 100.
+    - #137: the before and after field lists differed, and the blood-pressure arm is a safety field.
+    - #140: a TTAS level was shown from unconfirmed AI drafts, and level 1–2 criteria were hidden.
+    Follow-ups #141 (negation), #142 (audit details) and #143 (table version, clinical check) were opened before the
+    review. All three PRs were fixed with tests, then approved and merged on 2026-12-10: #136 (`1d51d01`), #137
+    (`cc156fd`) and #140 (`c4a7653`). Each approval names what was checked and asks one question.
+  - #144 (#89, Whisper vocabulary hint, 張棨翔) approved and merged 2026-12-10 (`00b5cc3`). Checked: 9 stt tests and
+    ruff passed; the hint can be turned off. Asked who confirms the 待確認 term list with a clinician.
+- Open at the time of writing: #138, #139.
+- Consequences: 張棨翔 has completed a CP3 revision cycle (changes requested → updated → approved), on #136, #137 and
+  #140. Reviewers still request changes only for real problems, never to meet the count.
 - Recorded by: 吳普軒, with Claude Code drafting
 
 ## 2026-12-10 — Whisper medical vocabulary hint on by default (#89)

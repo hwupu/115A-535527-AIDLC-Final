@@ -16,3 +16,5 @@
 ## Outcome
 - Kept: facts checked on GitHub (merge commits, PR numbers); the AI-run reviews are recorded as such.
 - Rejected: writing the Week 13 entry for 林均澔 (that record belongs to 林均澔; only its absence is noted).
+- Update (same day): added the "Request changes" reviews on #136, #137, #140 and their merges after the fixes, the
+  #144 merge, and follow-ups #141–#143. Merge commits checked on GitHub.
