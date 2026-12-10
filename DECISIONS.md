@@ -1,9 +1,40 @@
 # Decisions Log
 
-**Current code steward: 劉順松 (Week 12, Nov 23 – 29), per the confirmed rotation.** Rotation schedule: `README.md`.
-Update this line via PR at every handover. Week 9 (劉順松) now has a retrospective evidence record below; a completed handover or formal review during that week is not verified. Week 10 (林均澔) was also recorded late. Retrospective documentation must distinguish evidenced implementation from steward actions.
+**Current code steward: 吳普軒 (Week 14, Dec 7 – 13), per the confirmed rotation.** Rotation schedule: `README.md`.
+Update this line via PR at every handover. Week 9 (劉順松) now has a retrospective evidence record below; a completed handover or formal review during that week is not verified. Week 10 (林均澔) was also recorded late. Week 13 (林均澔, Nov 30 – Dec 6) has no record yet, and neither the Week 12 → 13 nor the Week 13 → 14 handover was recorded. Retrospective documentation must distinguish evidenced implementation from steward actions.
 
 Entry format: Status, Context, Decision, Consequences, Decided by. New entries go at the top of the 2026-11 block.
+
+## 2026-12-10 — Week 14 steward (吳普軒): reviews so far
+- Status: in progress; completed at the handover to 張棨翔 (Week 15) on 2026-12-14
+- Context: 吳普軒 is the code steward for Week 14 (Dec 7 – 13). The course page shows CP3 due 2026-12-14. 吳普軒
+  heard in class that it moves to 12/20; the class date is not recorded and 張棨翔 did not hear it, so the plan
+  keeps 12/14 until E3 or the course page changes (agreed in the #139 review). The CP3 rubric and submission template
+  are still to be announced.
+- What happened:
+  - #133 (#19, implausible vital signs dropped from AI drafts, 張棨翔) approved and merged 2026-12-10 (`f0866e5`). The
+    review names the checks (42 llm tests passed on the PR branch, `PLAUSIBLE` keys match `VITAL_LABELS`, spot checks
+    of `vital_number`) and raised one concern: spoken shorthand such as 一百五 is read as 105. Opened as #135 before
+    the merge.
+  - #134 (CP3 before-test form, 張棨翔) approved and merged 2026-12-10 (`929bb4d`). The review checked the 16-field
+    answer key against the S01 reference answer and asked how the completeness comparison will match the tool runs
+    (draft fields vs final record).
+  - All reviews and merges this week were run by Claude Code under 吳普軒's account on 吳普軒's explicit instruction
+    (`AI_USAGE_GUIDELINES.md` v0.3); 吳普軒 is accountable for them.
+  - 吳普軒's own PR #138 (#113) is open; the steward cannot be the only approver of an own PR, so another member reviews it.
+  - "Request changes" reviews on three 張棨翔 PRs, each for a real problem:
+    - #136: 「血氧百分之九十七」 was read as 100.
+    - #137: the before and after field lists differed, and the blood-pressure arm is a safety field.
+    - #140: a TTAS level was shown from unconfirmed AI drafts, and level 1–2 criteria were hidden.
+    Follow-ups #141 (negation), #142 (audit details) and #143 (table version, clinical check) were opened before the
+    review. All three PRs were fixed with tests, then approved and merged on 2026-12-10: #136 (`1d51d01`), #137
+    (`cc156fd`) and #140 (`c4a7653`). Each approval names what was checked and asks one question.
+  - #144 (#89, Whisper vocabulary hint, 張棨翔) approved and merged 2026-12-10 (`00b5cc3`). Checked: 9 stt tests and
+    ruff passed; the hint can be turned off. Asked who confirms the 待確認 term list with a clinician.
+- Open at the time of writing: #138, #139.
+- Consequences: 張棨翔 has completed a CP3 revision cycle (changes requested → updated → approved), on #136, #137 and
+  #140. Reviewers still request changes only for real problems, never to meet the count.
+- Recorded by: 吳普軒, with Claude Code drafting
 
 ## 2026-12-10 — Section confirm for AI drafts; safety fields stay one by one (#113)
 - Status: accepted (PO 張棨翔 in the #138 review, with TOCC 有／無 added as safety fields)
