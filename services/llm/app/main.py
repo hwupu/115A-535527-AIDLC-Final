@@ -191,6 +191,10 @@ def zh_digits(text):
                 current = ZH_DIGITS[c]
             else:
                 total, current = total + (current or 1) * ZH_UNITS[c], 0
+        # Spoken shorthand drops the last unit: 一百五 = 150, 兩百一 = 210 (but 一百零五 = 105).
+        last_two = chars[-2:]
+        if len(last_two) == 2 and last_two[0] in "百千" and last_two[1] in "一二兩三四五六七八九":
+            current *= ZH_UNITS[last_two[0]] // 10
         return str(total + current)
 
     def convert(match):
@@ -198,7 +202,8 @@ def zh_digits(text):
         return integer(match[1]) + ("." + fraction if fraction else "")
 
     numeral = r"([零〇一二兩三四五六七八九十百千]+)(?:點([零〇一二三四五六七八九]+))?"
-    return re.sub(numeral, convert, text)
+    # 「百分之九十七」 is 97%: its 百 is part of the word for percent, not a hundred.
+    return re.sub(numeral, convert, text.replace("百分之", ""))
 
 
 HOME_READING = re.compile(r"在家|家裡|自己量|早上量|昨天量|晚上量|昨晚量")
