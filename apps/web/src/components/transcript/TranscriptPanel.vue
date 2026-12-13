@@ -4,13 +4,19 @@
 // PLACEHOLDER(C5): exact-substring highlight; C5 adds fuzzy matching across segments.
 import { ArrowDown } from "@lucide/vue";
 import { computed, nextTick, ref, watch } from "vue";
-import type { TranscriptSegment } from "@/api";
+import type { Speaker, TranscriptSegment } from "@/api";
 import { timestamp } from "./timestamp";
 
-const props = defineProps<{ segments: TranscriptSegment[]; highlight: string | null }>();
+const props = defineProps<{ segments: TranscriptSegment[]; highlight: string | null; speakerRoles?: boolean }>();
+const emit = defineEmits<{ speaker: [segmentId: string, speaker: Speaker] }>();
 const box = ref<HTMLElement | null>(null);
 
-const label = (s: TranscriptSegment) => (s.speaker === "nurse" ? "護理師" : "病患");
+const NAMES: Record<Speaker, string> = { nurse: "護理師", patient: "病患", family: "家屬", unknown: "未判斷" };
+const label = (s: TranscriptSegment) => NAMES[s.speaker] ?? "病患";
+// #102: one tap moves to the next speaker; an unknown line goes to 病患 first, the most common fix.
+const ORDER: Speaker[] = ["nurse", "patient", "family"];
+const next = (s: Speaker): Speaker => (s === "unknown" ? "patient" : ORDER[(ORDER.indexOf(s) + 1) % ORDER.length]);
+const editable = (s: TranscriptSegment) => !!props.speakerRoles && s.source !== "patient_input";
 
 function parts(text: string) {
   const span = props.highlight;
@@ -74,7 +80,16 @@ watch(
           <span v-else class="text-base text-muted-foreground" aria-hidden="true">—</span>
           <span :class="!s.final && 'text-muted-foreground'">
             <!-- Speaker as plain text, not a pill: the patient's lines get the darker colour. -->
-            <span class="mr-1 font-bold" :class="s.speaker === 'nurse' ? 'text-muted-foreground' : 'text-primary'">{{ label(s) }}<span v-if="s.source === 'patient_input'" class="font-normal">（自行輸入）</span>：</span>
+            <button
+              v-if="editable(s)"
+              type="button"
+              data-action="speaker"
+              class="mr-1 rounded px-1 font-bold underline decoration-dotted underline-offset-4 hover:bg-muted"
+              :class="s.speaker === 'nurse' ? 'text-muted-foreground' : 'text-primary'"
+              :aria-label="`說話者：${label(s)}，點一下改成${NAMES[next(s.speaker)]}`"
+              @click="emit('speaker', s.segment_id, next(s.speaker))"
+            >{{ label(s) }}<span v-if="s.speaker_source === 'ai'" class="font-normal">（AI）</span></button><span v-if="editable(s)" class="mr-1 font-bold">：</span>
+            <span v-else class="mr-1 font-bold" :class="s.speaker === 'nurse' ? 'text-muted-foreground' : 'text-primary'">{{ label(s) }}<span v-if="s.source === 'patient_input'" class="font-normal">（自行輸入）</span>：</span>
             {{ parts(s.text).before }}<mark v-if="parts(s.text).match" class="rounded bg-warning px-1 text-warning-foreground">{{ parts(s.text).match }}</mark>{{ parts(s.text).after }}
             <span v-if="!s.final" class="ml-1 text-base italic" data-test="partial">（辨識中…）</span>
           </span>

@@ -21,6 +21,7 @@ services:
     ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
     volumes: ["cp2-api-data:/srv/data"]
     environment:
+      SPEAKER_ROLES: ${SPEAKER_ROLES:-off}
       LLM_URL: http://llm:8000
       STT_URL: http://stt:8000
       EVAL_MODE: ${EVAL_MODE:-0}
@@ -42,6 +43,7 @@ services:
     build: services/llm
     ports: ["127.0.0.1:${LLM_PORT:-8002}:8000"]
     environment:
+      SPEAKER_MODELS: ${SPEAKER_MODELS:-gemma4:e4b}
       OLLAMA_URL: http://ollama:11434
       LLM_MODEL: ${LLM_MODEL:-gemma3:1b}
     depends_on: { ollama-pull: { condition: service_completed_successfully } }

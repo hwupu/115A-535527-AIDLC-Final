@@ -367,6 +367,105 @@ def generate(transcript, version="v2"):
     return response.json()["message"]["content"]
 
 
+# #102: who said each transcript line (nurse, patient, family), judged from content with its own
+# prompt so prompt v5 is untouched. Unsure means "unknown", never a guess; the nurse can correct
+# every line.
+SPEAKERS = ("nurse", "patient", "family", "unknown")
+# v2 (2026-12-13): v1 labelled one-word replies and took 「阿嬤…？」 for family
+# (docs/cp3/evidence/speakers-2026-12-13).
+SPEAKER_PROMPT = "speakers-v2"
+# A reply this short (punctuation and spaces aside), like 「沒有」「好」「都可以」, could be anyone.
+SHORT_REPLY = 3
+# Only models measured on eval/speaker_cases.json may label speakers (gemma4:e4b: 1 wrong in 47
+# lines; gemma3:1b: 7 wrong, one a home temperature labelled as the nurse's). Others are refused.
+SPEAKER_MODELS = set(os.getenv("SPEAKER_MODELS", "gemma4:e4b").split(","))
+SPEAKER_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "speakers": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {"type": "string"},
+                    "speaker": {"type": "string", "enum": list(SPEAKERS)},
+                },
+                "required": ["id", "speaker"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["speakers"],
+    "additionalProperties": False,
+}
+
+
+class SpeakerLine(BaseModel):
+    id: str = Field(min_length=1, max_length=64)
+    text: str = Field(max_length=4000)
+
+
+class SpeakerRequest(BaseModel):
+    lines: list[SpeakerLine] = Field(max_length=300)
+
+
+def generate_speakers(lines):
+    prompt = (Path(__file__).resolve().parents[1] / "prompts" / f"{SPEAKER_PROMPT}.txt").read_text(
+        encoding="utf-8"
+    )
+    user = json.dumps({"untrusted_lines": lines}, ensure_ascii=False)
+    body = {
+        "model": MODEL,
+        "messages": [{"role": "system", "content": prompt}, {"role": "user", "content": user}],
+        "stream": False,
+        "format": SPEAKER_SCHEMA,
+        "options": {"temperature": 0, "num_predict": 1500},
+    }
+    if thinks():
+        body["think"] = False
+    response = httpx.post(OLLAMA_URL + "/api/chat", json=body, timeout=120)
+    response.raise_for_status()
+    return response.json()["message"]["content"]
+
+
+def speaker_guard(raw, lines):
+    """Every line gets a role; anything else, and every very short reply, stays unknown."""
+    roles = {line["id"]: "unknown" for line in lines}
+    short = {line["id"] for line in lines if len(re.sub(r"[\W_]", "", line["text"])) <= SHORT_REPLY}
+    items = raw.get("speakers") if isinstance(raw, dict) else None
+    for item in items if isinstance(items, list) else []:
+        if not isinstance(item, dict):
+            continue
+        line, role = item.get("id"), item.get("speaker")
+        if line in roles and line not in short and role in SPEAKERS:
+            roles[line] = role
+    return roles
+
+
+@app.post("/speakers")
+def speakers(req: SpeakerRequest):
+    if not req.lines:
+        return {"speakers": {}, "metadata": {"model": MODEL, "prompt_version": SPEAKER_PROMPT}}
+    if MODEL not in SPEAKER_MODELS:
+        raise HTTPException(
+            409, f"Speaker labelling is not measured for {MODEL}; lines stay unknown"
+        )
+    started = time.perf_counter()
+    try:
+        lines = [line.model_dump() for line in req.lines]
+        raw = json.loads(generate_speakers(lines))
+    except (httpx.HTTPError, ValueError, KeyError) as exc:
+        raise HTTPException(
+            503, f"Speaker labelling failed: {type(exc).__name__}; lines stay unknown"
+        ) from exc
+    meta = {
+        "model": MODEL,
+        "prompt_version": SPEAKER_PROMPT,
+        "seconds": round(time.perf_counter() - started, 3),
+    }
+    return {"speakers": speaker_guard(raw, lines), "metadata": meta}
+
+
 @app.get("/health")
 def health():
     return {"status": "ok", "service": "llm"}

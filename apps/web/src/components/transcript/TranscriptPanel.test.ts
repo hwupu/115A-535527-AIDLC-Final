@@ -99,3 +99,27 @@ describe("TranscriptPanel", () => {
     w.unmount();
   });
 });
+
+// #102: with speaker roles on, the nurse taps a line's speaker to change it; patient-screen lines keep theirs.
+describe("TranscriptPanel speaker roles (#102)", () => {
+  it("shows no speaker buttons while the feature is off", () => {
+    const w = mount(TranscriptPanel, { props: { segments: [seg("a", "我喘", 0, { speaker: "nurse" })], highlight: null } });
+    expect(w.find('button[data-action="speaker"]').exists()).toBe(false);
+  });
+
+  it("labels each line and lets the nurse cycle its speaker", async () => {
+    const segments = [
+      seg("a", "哪裡不舒服？", 0, { speaker: "nurse", speaker_source: "ai" }),
+      seg("b", "嗯", 2, { speaker: "unknown" }),
+      seg("c", "我媽從昨天開始咳嗽", 4, { speaker: "family", speaker_source: "nurse" }),
+      seg("d", "我有糖尿病", 0, { speaker: "patient", source: "patient_input" }),
+    ];
+    const w = mount(TranscriptPanel, { props: { segments, highlight: null, speakerRoles: true } });
+    const buttons = w.findAll('button[data-action="speaker"]');
+    expect(buttons.map((b) => b.text())).toEqual(["護理師（AI）", "未判斷", "家屬"]); // the patient's own line is not editable
+    await buttons[0].trigger("click");
+    await buttons[1].trigger("click");
+    await buttons[2].trigger("click");
+    expect(w.emitted("speaker")).toEqual([["a", "patient"], ["b", "patient"], ["c", "nurse"]]);
+  });
+});
