@@ -5,6 +5,20 @@ Update this line via PR at every handover. Week 9 (劉順松) now has a retrospe
 
 Entry format: Status, Context, Decision, Consequences, Decided by. New entries go at the top of the 2026-11 block.
 
+## 2026-12-13 — TTAS reference: denied complaints do not match; the audit keeps what the level rested on (#141, #142)
+- Status: proposed; the PO confirms in the PR
+- Context: follow-ups from the #140 review of the 2026-11-24 decision. Substring matching let 「發燒，沒有喘」 match
+  呼吸短促 as well; the decision also asks the audit to keep the table version, the input sources and the rule code.
+- Decision: a complaint word does not count when a denial (沒有, 沒, 無, 不, 否認, 未) comes just before it in the
+  same clause, with only other complaint words, list joiners (、或和及) or fillers (有, 再, 會…) between, so
+  「否認胸痛、發燒」 denies both and 「沒有發燒很喘」 still matches 喘. One plain mention is enough to match.
+  `level_entered` now also stores the reference status, table version (108.6.11), complaint and rule codes, and the
+  value and status (AI 草稿 or 護理師已確認) of the three inputs. The reference response carries the table version.
+- Consequences: a fixed word list, not language understanding: a denial phrased another way (「喘的情形已經改善」)
+  still matches, and the nurse decides. The rule is added to `docs/cp3/TTAS_RULE_CHECK.md` for the clinician's check
+  (#143).
+- Decided by: 張棨翔 (PO), drafted with Claude Code
+
 ## 2026-12-13 — Danger-sign flags not built; #18 closed with its safety tests done
 - Status: accepted (PO 張棨翔)
 - Context: #18 asked for danger-sign flags shown as suggestions, with thresholds from a nurse, plus tests that the

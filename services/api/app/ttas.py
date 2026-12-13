@@ -12,6 +12,11 @@ A1302) are unchanged, so these rows are current. Codes equal the table's 編碼 
 rows used are kept here; the PDF stays out of the repository. A clinician has not yet checked them.
 """
 
+import re
+
+# Kept in the audit beside every level the nurse enters (#142).
+TABLE_VERSION = "急診五級檢傷分類基準（成人非外傷）108.6.11 修正"
+
 SPO2 = "measurement.vitals.spo2"
 TEMP = "measurement.vitals.temp_c"
 
@@ -106,6 +111,38 @@ NOTE = "TTAS 參考級數由程式依主訴與生命徵象查表，僅供參考�
 SHARED_TEXTS = {t for t, _, _ in _SHARED_TOP + _SHARED_MID + [MILD, UNUSUAL, ILL, WELL]}
 
 
+# #141: a complaint the patient denies (沒有喘, 否認胸痛、發燒) is not matched. A denial covers the
+# words right after it: other complaint words, list joiners and a few fillers, never other words
+# (沒有發燒很喘: 喘 is not denied). Clauses end at punctuation or 但/可是.
+NEGATION = re.compile(r"否認|沒有|沒|無|不|未")
+CLAUSE = re.compile(r"[，,。；;！!？?\s]|但是|但|可是")
+BETWEEN = re.compile(r"[、及和或跟與]|有|再|會|明顯|任何|什麼")
+ALL_SYNONYMS = sorted(
+    {w for c in COMPLAINTS.values() for w in c["synonyms"]}, key=len, reverse=True
+)
+
+
+def _denied(clause_before):
+    """True when the text just before a complaint word in its clause is a denial."""
+    cues = list(NEGATION.finditer(clause_before))
+    if not cues:
+        return False
+    rest = clause_before[cues[-1].end() :]
+    for word in ALL_SYNONYMS:
+        rest = rest.replace(word, "")
+    return not BETWEEN.sub("", rest)
+
+
+def _mentions(text, synonyms):
+    """True when a synonym appears at least once without being denied."""
+    for clause in CLAUSE.split(text):
+        for word in synonyms:
+            for m in re.finditer(re.escape(word), clause):
+                if not _denied(clause[: m.start()]):
+                    return True
+    return False
+
+
 def _value(fields, path):
     v = fields.get(path)
     return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
@@ -126,12 +163,11 @@ def reference(chief_complaint, vitals):
         "matched_complaints": [],
         "to_assess": [],
         "note": NOTE,
+        "table_version": TABLE_VERSION,
     }
     if not isinstance(chief_complaint, str) or not chief_complaint.strip():
         return {**base, "status": "no_complaint"}
-    codes = [
-        c for c, spec in COMPLAINTS.items() if any(s in chief_complaint for s in spec["synonyms"])
-    ]
+    codes = [c for c, spec in COMPLAINTS.items() if _mentions(chief_complaint, spec["synonyms"])]
     if not codes:
         return {**base, "status": "unknown_complaint"}
 
