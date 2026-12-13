@@ -15,9 +15,9 @@ Before the CP3 PDF is built (12/24), check these items and update the report tex
 Statuses above were checked on 2026-12-13.
 -->
 
-## 2. Design
+# 2. Design
 
-### 2.1 The user experience in one paragraph
+## 2.1 The user experience in one paragraph
 
 In CP1 interviews, triage nurses told us they write the same information twice, first on paper and then in the HIS,
 and that the handoff to the physician is often incomplete. Our tool replaces the paper step. The patient answers fixed
@@ -34,9 +34,9 @@ last Phase-3 change:
 3. **Missing is not "no".** A field the conversation never covered stays 「未提及」. An unasked travel history must
    never appear as 「無」.
 4. **Safety information is never traded for speed.** Vital signs, 量測禁忌 and the 「禁止治療」 wristband are always
-   prominent, and danger flags are shown as suggestions, not decisions.
+   prominent, and no shortcut may let an unchecked value through.
 
-### 2.2 Accessibility and visual design from the first commit
+## 2.2 Accessibility and visual design from the first commit
 
 Legibility and accessibility were requirements before the first screen was built, not items to fix after testing.
 Our frontend lead has five years of frontend work on WCAG accessibility and set these rules in the first frontend
@@ -65,7 +65,7 @@ fields as rows, with 18 px at every width and 1 px borders. The accessibility fl
 From then on, every revision changed **the flow and the accuracy of 檢傷問診**, not the look: which questions are asked
 and when, how fast drafts appear, how drafts are confirmed, and how wrong values are kept out of the record.
 
-### 2.3 What we learned from review and user testing
+## 2.3 What we learned from review and user testing
 
 **Cross-team review.** In the Week 12 lab (2026-11-23), Group 03 ran our main task end to end and set the app up from
 our README on a fresh machine. They raised four findings, and all four became Phase-3 issues. They also named two
@@ -101,7 +101,7 @@ The facilitator's observations and the session records added four findings the p
 Four people in two paired runs is a small sample, and high ratings from it are encouraging but not a general result.
 Task time and accuracy are reported in the Evaluation section.
 
-### 2.4 What changed in Phase 3, and why
+## 2.4 What changed in Phase 3, and why
 
 Every change traces to a finding above. The issue and PR numbers refer to the repository.
 
@@ -112,7 +112,7 @@ Every change traces to a finding above. The issue and PR numbers refer to the re
 | **TTAS reference level from a rule table, never pre-selected.** Code matches the chief complaint and the measured SpO2 and temperature to the TTAS criteria and shows 「TTAS 參考級數」 with the matched criterion under the level buttons. Criteria that need clinical judgement are only listed for the nurse to assess (#115, PR #140) | U04: in practice the chief complaint mostly sets the level | We accepted the idea without breaking principle 1. The language model never outputs a level, nothing is selected for the nurse, and no level is shown while its inputs are unconfirmed AI drafts. The record keeps both the reference and the nurse's level |
 | **Long recordings are sent in parts, cut at natural pauses** (after 12 s, at the latest 25 s), so drafts appear while the conversation goes on. Whisper also runs on the GPU when one is available (#112, PR #145; #88, PR #117) | Both pairs hesitated while waiting; U03 named speech-to-text waiting as the slowest part | This reverses our CP2 choice of transcribing the whole clip after the nurse pressed stop. New drafts never overwrite a field the nurse has already edited or confirmed |
 | **Medical vocabulary hint for speech-to-text** (#89, PR #144) | Both pairs hesitated at the misheard 瘻管; 胸悶 misheard in our tests | On 36 test clips, the character error rate on medical terms fell from 8.7 % to 4.9 %, and no term was inserted where it was not said. 胸悶 was fixed but 瘻管 was not, so a narrow correction that applies only after 洗腎 or 透析 is in review (PR #156) |
-| **Patient screen asks fixed questions one at a time**, read aloud, and shows the patient only their own words (#86, PR #109) | Group 03: the patient screen asked nothing, so travel history, BP arm, birth date and companion stayed 「未提及」 | The questions are fixed, not chosen by AI. Each answer is saved with its question, so a bare 「沒有」 lands in the right field. The patient never sees AI drafts, flags or a level |
+| **Patient screen asks fixed questions one at a time**, read aloud, and shows the patient only their own words (#86, PR #109) | Group 03: the patient screen asked nothing, so travel history, BP arm, birth date and companion stayed 「未提及」 | The questions are fixed, not chosen by AI. Each answer is saved with its question, so a bare 「沒有」 lands in the right field. The patient never sees AI drafts or a level |
 | **Checklist prompts on the nurse screen**, based on the hospital's triage checklist: "answered n / 8", ticked when a field has a value; tapping a question jumps to its field (#87, PR #110) | U03 and U04: fewer steps | It reminds the nurse what is still unasked without adding AI suggestions. It only checks that a field has a value, not that the value is right |
 | **One-hand keyboard shortcuts** on the nurse and doctor screens (#28, PR #111) | Group 03: at triage the nurse often has one hand on the patient | Fewer taps; the on-screen buttons stay for anyone who prefers them |
 | **ED-style printed triage record**, de-identified and marked as simulated data (PR #99) | U01: "a more formal PDF" | It follows the section order of a real ED record, so it reads like a familiar document, and it prints only the nurse's level. When U03 and U04 tried it, they found it more formal but said HIS import matters more |
@@ -128,7 +128,7 @@ Every change traces to a finding above. The issue and PR numbers refer to the re
 - **Several devices at once** (U01). A load test is in review (PR #159).
 - **The physician sees the full transcript and the first AI draft** (Group 03). Still open (#27).
 
-### 2.5 What Phase 3 taught us about the design
+## 2.5 What Phase 3 taught us about the design
 
 **Feedback about speed and safety pulled in opposite directions, and the safety incidents decided the tie.** U04
 asked for fewer confirmations; the BP-of-2 incident showed why some confirmations cannot be removed. Our answer was to
