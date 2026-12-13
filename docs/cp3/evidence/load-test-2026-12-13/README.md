@@ -16,14 +16,14 @@ Times are from the moment the audio is sent:
 p95 is the nearest-rank value; with 5 to 20 recordings per row it is close to the slowest one.
 All rows: `results.jsonl`; all tables: `report.txt` (`eval/load_test.py --out <file> --report`).
 
-## Result: normal setup (STT on the GPU, speaker roles on), two runs
+## Result: normal setup (STT on the GPU, speaker roles on), three runs
 
-| Devices at once | Recordings | Transcript p50 / p95 (s) | Draft p50 / p95 (s), run 1 | Draft p50 / p95 (s), run 2 |
-|---:|---:|---:|---:|---:|
-| 1 | 5 | 0.3 / 0.4 | 3.0 / 3.3 | 2.9 / 5.6 |
-| 2 | 10 | 0.4 / 0.9 | 3.7 / 6.1 | 3.5 / 6.1 |
-| 3 | 15 | 0.8 / 1.3 | 5.2 / 7.6 | 5.0 / 7.2 |
-| 4 | 20 | 1.1 / 1.8 | 6.2 / 10.2 | 7.6 / 15.0 |
+| Devices at once | Recordings | Transcript p50 / p95 (s) | Draft p50 / p95 (s), run 1 | Draft p50 / p95 (s), run 2 | Draft p50 / p95 (s), run 3 |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 5 | 0.3 / 0.4 | 3.0 / 3.3 | 2.9 / 5.6 | 2.6 / 3.1 |
+| 2 | 10 | 0.4 / 0.9 | 3.7 / 6.1 | 3.5 / 6.1 | 3.6 / 6.3 |
+| 3 | 15 | 0.8 / 1.3 | 5.2 / 7.6 | 5.0 / 7.2 | 5.2 / 7.1 |
+| 4 | 20 | 1.1 / 1.8 | 6.2 / 10.2 | 7.6 / 15.0 | 6.9 / 10.2 |
 
 ## Other setups (one run each)
 
@@ -39,12 +39,12 @@ the CPU and stays there until the stt container restarts.
 
 ## What this shows
 
-- 250 recordings, none failed or timed out.
+- 300 recordings, none failed or timed out.
 - **On the GPU the STT queue (`INFERENCE_LOCK`) does not matter.** A clip takes about 0.3 s, so with 4 devices the
   last transcript arrives within 2 s. The wait is now in the LLM: Ollama runs one request at a time, and each clip
   needs one call to label speakers and one to re-draft.
-- **Speaker roles cost about 1.3 s per clip.** With 4 devices the draft p95 is 8.3 s with them off and 10 to 15 s
-  with them on.
+- **Speaker roles cost about 1.3 s per clip.** With 4 devices the draft p95 is 8.3 s with them off and about 10 s
+  with them on (15 s in one of three runs).
 - **`OLLAMA_NUM_PARALLEL=4` did not help** on this shared GPU: the p95 was worse (15 s with 2 devices, 18 s with
   4), because the four requests share the same GPU.
 - **If the STT falls back to the CPU, the lock is the bottleneck.** Every clip takes about 6 s and waits behind the
@@ -55,6 +55,7 @@ the CPU and stays there until the stt container restarts.
 - The devices all send at the same moment. At the booth, people stop speaking at different times, so waits should
   be shorter.
 - Each clip is one sentence (about 7 s). The parts that #112 sends can be up to 25 s, so each STT step takes longer.
-- The GPU was shared, and the two normal-setup runs differ at 4 devices (draft p95 10 s and 15 s). These numbers
+- The GPU was shared. At 4 devices the three normal-setup runs gave a draft p95 of 10.2, 15.0 and 10.2 s. Run 3
+  was started only after checking that no one else's process was on the GPU. These numbers
   show the size of the wait, not an exact value.
 - The test ran on localhost from one speaker's recordings. Network delay is for the 12/18 campus-network test (#153).

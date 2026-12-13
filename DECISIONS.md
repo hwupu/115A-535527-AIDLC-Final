@@ -9,15 +9,15 @@ Entry format: Status, Context, Decision, Consequences, Decided by. New entries g
 - Status: accepted (PO 張棨翔, 2026-12-13)
 - Context: a tester outside the team asked whether several devices at once would overload the system (#101), and
   the booth will have visitors on more than one device. `eval/load_test.py` sent recordings from 1 to 4 devices at
-  the same moment to the workstation demo (`docs/cp3/evidence/load-test-2026-12-13/`, 250 recordings, none
+  the same moment to the workstation demo (`docs/cp3/evidence/load-test-2026-12-13/`, 300 recordings, none
   failed).
 - Decision: no code change. Keep Whisper's `INFERENCE_LOCK` and Ollama's default of one request at a time. On the
   GPU a clip takes about 0.3 s in STT, so with 4 devices the last transcript arrives within 2 s. The draft p95 is
-  7.6 s with 3 devices and 10 to 15 s with 4. Four parallel Ollama requests made the p95 worse (18 s with 4
+  7.6 s with 3 devices and about 10 s with 4 (10.2, 15.0 and 10.2 s in three runs). Four parallel Ollama requests made the p95 worse (18 s with 4
   devices), not better. At the booth, the GPU check in #153 must pass before opening: if Whisper has fallen back to
   the CPU, the transcript p95 with 4 devices is 24 s.
 - Consequences: let at most 3 devices record at once at the booth. Speaker roles add about 1.3 s per clip (draft
-  p95 with 4 devices: 8.3 s off, 10 to 15 s on), which informs the 12/18 decision on `SPEAKER_ROLES`. Whisper stays
+  p95 with 4 devices: 8.3 s off, about 10 s on), which informs the 12/18 decision on `SPEAKER_ROLES`. Whisper stays
   on the CPU until the stt container restarts. Retrying the GPU, or showing the device in `/health`, would be a
   separate ticket.
 - Decided by: 張棨翔 (PO)

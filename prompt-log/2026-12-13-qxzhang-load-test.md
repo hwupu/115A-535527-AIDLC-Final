@@ -11,7 +11,7 @@
 - `eval/load_test.py`: N nurse sessions, each with its own WebSocket, send one recording at the same moment, 5 rounds.
   It times the transcript, the speaker labels and the draft from the moment the audio is sent. `--report` prints the
   tables from a saved jsonl.
-- Ran it on the workstation demo in five setups: STT on the GPU (twice), speaker roles off, `OLLAMA_NUM_PARALLEL=4`,
+- Ran it on the workstation demo in five setups: STT on the GPU (three times; the third at the PO's request, after checking no one else was using the GPU), speaker roles off, `OLLAMA_NUM_PARALLEL=4`,
   and STT on the CPU. The CPU setup was not chosen: on start the shared GPU had no free memory, so Whisper had
   fallen back. Results: `docs/cp3/evidence/load-test-2026-12-13/`.
 - The demo was restored afterwards: `SPEAKER_ROLES=on`, Ollama with its defaults, stt restarted onto the GPU. Every
