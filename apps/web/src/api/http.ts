@@ -70,9 +70,18 @@ export const httpClient: ApiClient = {
     ws.onopen = () => { for (const data of pending.splice(0)) ws.send(data); };
     ws.onmessage = (e) => handlers.onMessage(JSON.parse(e.data));
     ws.onclose = () => handlers.onClose?.();
+    // While a recording is open (recording.start sent, no stop yet) the api accepts audio as it is. A part of a
+    // long recording (#112) goes out alone, so the recording light on other screens does not blink per part.
+    // The last part arrives after recording.stop and is wrapped, as before (#83).
+    let open = false;
     return {
-      send: (message) => send(JSON.stringify(message)),
+      send: (message) => {
+        if (message.type === "recording.start") open = true;
+        if (message.type === "recording.stop") open = false;
+        send(JSON.stringify(message));
+      },
       sendAudio: (chunk) => {
+        if (open) return send(chunk);
         send(JSON.stringify({ type: "recording.start" }));
         send(chunk);
         send(JSON.stringify({ type: "recording.stop" }));
