@@ -1,18 +1,18 @@
 <!--
 NOTE FOR EDITORS AND AI AGENTS (not part of the report; HTML comments do not render or print).
 Before the CP3 PDF is built (12/24), check these items and update the report text, then delete this note:
-1. PR #155 (speaker roles): 2.4 "Telling speakers apart" says "In review and off by default". If merged, say it is
-   implemented and off by default; if closed, say it was not done.
+1. Speaker roles (#102, merged in PR #155): 2.4 "Telling speakers apart" says the switch is off. The PO decides on
+   12/18 whether to turn it on for the demo (DECISIONS.md 2026-12-13). If it is on, change that sentence.
 2. PR #156 (瘻管 post-correction): 2.4 vocabulary row says "is in review (PR #156)". If merged, say 瘻管 is now
    corrected after 洗腎 or 透析.
-3. PR #159 (load test): 2.4 "Several devices at once" says "A load test is in review". If merged, give the result
-   in one sentence (numbers belong in the Evaluation section).
+3. Load test (#100, merged in PR #159): done. 2.4 gives the design result only; the latency numbers belong in
+   the Evaluation section.
 4. Issue #27 (physician transcript view): 2.4 says "Still open (#27)". If closed, move it to the 2.4 table.
 5. Phase-3 retest: if section confirm, segmented recording or the TTAS reference was retested with an outside user,
    add the result to 2.3 or the matching 2.4 row. If not, leave it out.
 6. Issue #143 (clinician check of the TTAS rule table): if done, add the outcome to the TTAS row in 2.4.
 7. Add a screenshot of the nurse screen (AI drafts, source sentence, section-confirm button) in the PDF near 2.1.
-Statuses above were checked on 2026-12-13.
+Statuses above were checked on 2026-12-13, after PRs #155, #157–#161 and #164 were merged.
 -->
 
 # 2. Design
@@ -122,10 +122,15 @@ Every change traces to a finding above. The issue and PR numbers refer to the re
 - **Sending the report into the HIS** (U01, U03; U03 and U04 ranked it above the printout). Not doing: the project
   excludes writing to a real HIS and uses simulated data only, so we kept copy text, print and JSON download.
   Re-typing into the HIS remains **the main gap for real use**.
-- **Telling speakers apart** (U02). In review and off by default (PR #155). The AI labels each line's speaker from
-  what is said, and says "unknown" when unsure; the nurse can correct it. Separating speakers by voice is deferred
-  until its licence, hardware needs and accuracy on short Mandarin speech through a mask are checked.
-- **Several devices at once** (U01). A load test is in review (PR #159).
+- **Telling speakers apart** (U02). Built, but off by default (#102, PR #155). The AI labels each line as nurse,
+  patient or family from what is said, and says "unknown" when unsure. A reply of three characters or fewer is
+  always "unknown", and the nurse picks the speaker from a list to correct a line. Only a model we measured may
+  label: gemma4:e4b got 1 of 47 scripted lines wrong, while gemma3:1b labelled a home temperature as the nurse's
+  measurement, so it is refused. We keep the switch off because it was built a week before the presentation. We
+  did not pursue separating speakers by voice (#9), because labels from content answer U02's request.
+- **Several devices at once** (U01). We measured it instead of redesigning it (#100, PR #159). On the workstation,
+  1 to 4 devices sent 300 recordings at the same moment and none failed. Drafts slowed as devices were added, so
+  we kept the design unchanged and limited the booth to 3 devices recording at once.
 - **The physician sees the full transcript and the first AI draft** (Group 03). Still open (#27).
 
 ## 2.5 What Phase 3 taught us about the design

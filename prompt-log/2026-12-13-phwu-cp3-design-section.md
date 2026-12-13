@@ -30,3 +30,6 @@ improve; make the file ready to copy into the report; leave the pre-PDF checks w
 - Update (same day): moved to `docs/cp3/report/02-design.md` with `# 2. Design` headings, following the
   one-file-per-section layout in #154. Removed "danger flags are shown as suggestions": flags were never built (#18
   closed without them, `DECISIONS.md` 2026-12-13 in #154).
+- Update (same day): after PRs #155 and #159 merged, 2.4 now says speaker roles are built but off by default
+  (with the measured models), and states the load-test design result (300 recordings from 1–4 devices, none
+  failed; at most 3 devices record at once). Latency numbers are left to the Evaluation section.
