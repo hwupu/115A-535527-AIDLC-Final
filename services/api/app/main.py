@@ -7,8 +7,11 @@ import io
 import json
 import os
 import re
+import subprocess
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
+from pathlib import Path
 from typing import Literal
 from uuid import uuid4
 
@@ -33,6 +36,30 @@ def now():
 
 def fail(status, code, message):
     raise HTTPException(status, {"code": code, "message": message})
+
+
+@lru_cache
+def git_commit():
+    """The code version for run records (#17): GIT_COMMIT from the image build, else git itself.
+
+    Run from a checkout (tests, eval scripts) it reads git; "+dirty" marks uncommitted changes.
+    Without either it is "uncommitted", so a record never claims a version it did not run.
+    """
+    if os.getenv("GIT_COMMIT"):
+        return os.environ["GIT_COMMIT"]
+    here = Path(__file__).parent
+    try:
+        commit = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"], cwd=here, capture_output=True, text=True
+        )
+        status = subprocess.run(
+            ["git", "status", "--porcelain"], cwd=here, capture_output=True, text=True
+        )
+    except OSError:
+        return "uncommitted"
+    if commit.returncode != 0:
+        return "uncommitted"
+    return commit.stdout.strip() + ("+dirty" if status.stdout.strip() else "")
 
 
 @app.exception_handler(HTTPException)
@@ -562,7 +589,7 @@ def export(rid: str, format: Literal["json", "csv"] = "json"):
             "model": "not_run",
             "prompt_version": "not_run",
             "whisper_model": "not_run",
-            "git_commit": os.getenv("GIT_COMMIT", "uncommitted"),
+            "git_commit": git_commit(),
         }
         metadata.update(s.get("inference", {}))
         if format == "json":
