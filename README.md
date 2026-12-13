@@ -37,7 +37,7 @@
 
 ### 範圍與已知限制
 
-- 沒有登入：角色畫面只是展示介面，不是權限控管。只綁定本機，不要對外開放，絕對不要輸入真實病患資料。
+- 沒有登入：角色畫面只是展示介面，不是權限控管。預設只綁定本機；期末攤位的 HTTPS 通道只在測試和活動當天開（#153），平常不要對外開放。絕對不要輸入真實病患資料。
 - 小模型可能放錯欄位、處理不了更正、輸出無效 JSON。逐字引用來源檢查與護理師確認能降低風險，但不保證臨床正確。
 - 不做：檢傷級數預測、醫療建議、寫入真實 HIS。
 
@@ -104,6 +104,7 @@
 | AI 使用規則 | [`AI_USAGE_GUIDELINES.md`](AI_USAGE_GUIDELINES.md)、[`CLAUDE.md`](CLAUDE.md) |
 | 評估計畫、測試情境 | [`docs/EVALUATION_PLAN.md`](docs/EVALUATION_PLAN.md)、[`docs/SCENARIOS.md`](docs/SCENARIOS.md) |
 | 課程繳交（CP2 報告、設計理由、評估報告、prompt 卡、team session 紀錄） | [`docs/cp2/`](docs/cp2/)，從 [`Group01_CP2_Report.md`](docs/cp2/Group01_CP2_Report.md) 開始 |
+| CP3：期末報告草稿、臨床檢查表、各項測試證據 | [`docs/cp3/`](docs/cp3/)（報告在 `report/`，證據在 `evidence/`） |
 | 訪談與原始資料 | [`docs/interviews/`](docs/interviews/)、[`docs/references/`](docs/references/)（歷史資料與課程提供的原始文件，不再修改） |
 | Backlog 與每個人的 ticket | [GitHub 看板](https://github.com/users/hwupu/projects/3)（唯一來源，文件裡不重複） |
 
@@ -120,9 +121,9 @@
 | 8 | 10/26 – 11/1 | S0：整理 repo、建立看板、確認計畫 |
 | 9–10 | 11/2 – 11/15 | **S1**：端到端骨架（說話 → 逐字稿 → 草稿 → 畫面）、Whisper／Gemma 調查 |
 | 11–12 | 11/16 – 11/29 | **S2**：可編輯的草稿、來源標註、稽核、評估 harness。📌 **CP2：11/23 課堂 peer review demo，11/29 E3 截止** |
-| 13–14 | 11/30 – 12/13 | **S3**：安全測試、試測、正式評估。📌 **CP3 12/14 繳交** |
-| 15 | 12/14 – 12/20 | 🛟 緩衝週：修 bug、分析、海報與排練（功能凍結） |
-| 16 | **12/21** | 🏆 **DEMO**（90 秒 lightning talk + 40 分鐘海報／展示） |
+| 13–14 | 11/30 – 12/13 | **S3**：安全測試、試測、正式評估 |
+| 15 | 12/14 – 12/20 | 🛟 緩衝週：修 bug、分析、海報與排練（功能凍結）。📌 **12/17 海報印好**、**12/20 main 凍結** |
+| 16 | **12/21** | 🏆 **期末發表** 10:10–12:00（海報、5 分鐘報告與問答、現場 demo；全員到場，12:00 前每人投票）。📌 **CP3 與組內互評 12/24 23:59 繳交** |
 
 日期與每個 Sprint 的目標以 [`docs/ROADMAP.md`](docs/ROADMAP.md) 為準；每個 Sprint 的項目在[看板](https://github.com/users/hwupu/projects/3)。
 
@@ -157,7 +158,7 @@ git push -u origin HEAD               # 開 PR 並連結 issue
 
 ## 📁 Repo 結構
 ```
-apps/web/         前端（Vue 3 + Vite + TS + Tailwind；shadcn-vue 待確認）
+apps/web/         前端（Vue 3 + Vite + TS + Tailwind + shadcn-vue + Pinia）
 services/api/     Session API、驗證、稽核紀錄（FastAPI + SQLite）
 services/stt/     Whisper 語音轉文字（POST /transcribe）
 services/llm/     欄位擷取，經由 Ollama（POST /extract；預設 gemma3:1b）

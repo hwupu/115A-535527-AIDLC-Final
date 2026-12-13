@@ -28,3 +28,14 @@
 - Changed: the three README lines above.
 - Rejected (and why): testing `start.sh` on the workstation. It has Node 22 without pnpm, and its ports are taken.
   A teammate should test it on a laptop.
+
+## Follow-up (same day): README and ROADMAP brought up to date
+- Prompt: 「README 和 ROADMAP 一起併進 #164」.
+- README:
+  - "only on localhost" now names the booth's HTTPS tunnel, which is open only on test and event days (#153);
+  - the schedule follows the course pages: CP3 and peer evaluation on 12/24; poster 12/17; freeze 12/20;
+    presentation 12/21 10:10–12:00, with attendance and the vote;
+  - a row for `docs/cp3/`;
+  - shadcn-vue is no longer "to be confirmed".
+- ROADMAP: CP3 moved from Dec 14 to Dec 24 in all places. The Final Presentation and peer evaluation rows follow
+  the course pages.
