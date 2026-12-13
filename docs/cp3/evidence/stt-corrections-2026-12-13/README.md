@@ -1,4 +1,9 @@
-# STT post-correction dictionary (#89), 2026-12-13
+# STT post-correction dictionary (#89), 2026-12-13: measured, not adopted
+
+**Not adopted** (`DECISIONS.md` 2026-12-13, "No automatic STT correction"). Review found sentences where the rule
+inserts 瘻管 although nobody said it (「洗腎、卵管結紮」, 「樓管理員」). The code, `services/stt/app/corrections.tsv` and
+`eval/stt_corrections_check.py` were removed before merging; they are in commit `dd511ad`. This folder keeps the
+measurement that was made before that decision.
 
 `python eval/stt_corrections_check.py docs/cp3/evidence/stt-hotwords-2026-12-10/*.jsonl` applies
 `services/stt/app/corrections.tsv` to the saved transcripts of the 2026-12-10 hotword benchmark (36 clips × medium,

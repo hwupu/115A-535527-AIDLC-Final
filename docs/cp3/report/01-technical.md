@@ -84,7 +84,7 @@ retrieval: the model is not allowed to use outside knowledge ([`DECISIONS.md`][d
 |---|---|---|
 | Wrong value with a real quote | An 「AI 草稿」 field with its quote; the nurse corrects it | Nothing is saved until confirmed; the audit log keeps the AI value and the nurse's value |
 | Value without support, or impossible number | Nothing: the field stays 「未提及」 for the nurse to fill | Quote check, plausibility bounds ([#133]) |
-| Misheard medical word | The quote shows the misheard word (e.g. 樓管 for 瘻管) | Vocabulary hint ([#144]); 瘻管 still fails, a correction list is open ([#89]) |
+| Misheard medical word | The quote shows the misheard word (e.g. 樓管 for 瘻管) | Vocabulary hint ([#144]); 瘻管 still fails. An automatic correction was measured and not adopted, because it inserted 瘻管 where nobody said it ([#89]); the nurse corrects it against the quote |
 | Slow model | Transcript appears first; drafts follow. On the workstation GPU a draft takes about 1 s; in November, on the CPU, 51–117 s | Parts of a long recording are drafted while talking ([#145]) |
 | Model or STT down, timeout, broken reply | 「草稿功能暫停，請手動填寫欄位。」; transcript and edits are kept | api returns an error instead of guessing ([#80]); every field can be typed by hand |
 | Patient does not consent to recording | 「病患不同意錄音：請手動填寫報告。」 | The whole record can be filled manually |

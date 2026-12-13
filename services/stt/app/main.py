@@ -12,8 +12,6 @@ from threading import Lock
 from fastapi import FastAPI, HTTPException, UploadFile
 from pydantic import BaseModel
 
-from app.corrections import correct
-
 app = FastAPI(title="triage stt")
 MODEL = os.getenv("WHISPER_MODEL", "small")
 DEVICE = os.getenv("WHISPER_DEVICE", "auto")
@@ -21,8 +19,6 @@ DEVICE = os.getenv("WHISPER_DEVICE", "auto")
 # (fewer medical-term errors, no inserted terms); WHISPER_HOTWORDS=off turns it off.
 HOTWORDS_ON = os.getenv("WHISPER_HOTWORDS", "on") == "on"
 HOTWORDS_FILE = Path(__file__).with_name("hotwords.txt")
-# Post-correction (#89, corrections.tsv), e.g. 洗腎樓管 → 洗腎瘻管; STT_CORRECTIONS=off.
-CORRECTIONS_ON = os.getenv("STT_CORRECTIONS", "on") == "on"
 
 
 def hotwords():
@@ -127,12 +123,9 @@ async def transcribe(audio: UploadFile) -> TranscribeResponse:
                 hotwords=hotwords(),
             )
             converter = OpenCC("s2twp")
-            result = []
-            for s in segments:
-                text = converter.convert(s.text)
-                if CORRECTIONS_ON:
-                    text = correct(text)
-                result.append(Segment(text=text, start=s.start, end=s.end))
+            result = [
+                Segment(text=converter.convert(s.text), start=s.start, end=s.end) for s in segments
+            ]
         return TranscribeResponse(
             segments=result,
             duration=round(info.duration, 2),
