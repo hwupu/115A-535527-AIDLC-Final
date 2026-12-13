@@ -13,6 +13,10 @@ Four screens share one session: **patient** (answers fixed questions one at a ti
 **triage nurse** (recording, transcript, drafts, confirmation, triage level), **physician** (read-only confirmed
 record) and **admin** (evaluation runs and timing). Only simulated data is used.
 
+**Not built.** Danger-sign flags: the screens can show them as suggestions, but no clinician gave us thresholds,
+so the backend sends none; the TTAS reference level covers SpO₂ and temperature from the official table instead
+([#18]). Speaker separation by voice: lines are labelled by content and the nurse corrects them ([#9], [#102]).
+
 ## 1.2 How it works
 
 ```
@@ -116,3 +120,6 @@ retrieval: the model is not allowed to use outside knowledge ([`DECISIONS.md`][d
 [db]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/services/api/app/db.py
 [decisions]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/DECISIONS.md
 [cases]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/eval/cases.json
+[#18]: https://github.com/hwupu/115A-535527-AIDLC-Final/issues/18
+[#9]: https://github.com/hwupu/115A-535527-AIDLC-Final/issues/9
+[#102]: https://github.com/hwupu/115A-535527-AIDLC-Final/issues/102

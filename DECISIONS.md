@@ -5,6 +5,17 @@ Update this line via PR at every handover. Week 9 (劉順松) now has a retrospe
 
 Entry format: Status, Context, Decision, Consequences, Decided by. New entries go at the top of the 2026-11 block.
 
+## 2026-12-13 — Danger-sign flags not built; #18 closed with its safety tests done
+- Status: accepted (PO 張棨翔)
+- Context: #18 asked for danger-sign flags shown as suggestions, with thresholds from a nurse, plus tests that the
+  AI never outputs a triage level. The tests and the suggestion styling were done (2026-11-24), but no nurse gave
+  thresholds, so the backend never sends a flag; only the mock data has them.
+- Decision: close #18 without flags rather than invent thresholds a week before the Final Presentation. The TTAS
+  reference level (#115) already shows what SpO₂ and temperature mean, from the official table.
+- Consequences: the report lists flags as not built (`docs/cp3/report/01-technical.md` §1.1). The flag display stays
+  in the UI, unused.
+- Decided by: 張棨翔 (PO)
+
 ## 2026-12-10 — Long recordings go to STT in parts, cut at pauses (#112)
 - Status: accepted (PO 張棨翔); implemented in the #112 PR
 - Context: the design so far transcribed the whole clip after the nurse pressed stop, for a thin, reliable path
