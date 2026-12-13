@@ -21,6 +21,14 @@ const emit = defineEmits<{
 }>();
 
 const display = computed(() => formatValue(props.def, props.field.value));
+// #24: a filled field without a quote says where its value came from, so the nurse knows there is nothing to check
+// in the transcript. An AI value always has a quote (the api drops it otherwise); if one ever lacks it, flag it.
+const noSource = computed(() => {
+  if (!display.value || props.field.source_span) return "";
+  if (props.field.source === "nurse_edit") return "護理師填寫，沒有逐字稿來源";
+  if (props.field.source === "patient_input") return "病患填寫，沒有逐字稿來源";
+  return "沒有逐字稿來源，請核對";
+});
 const editing = ref(false);
 const draft = ref("");
 const invalid = ref(false);
@@ -82,6 +90,9 @@ function save(raw: string) {
         <Quote class="size-4 shrink-0" aria-hidden="true" />
         <span>來源：「{{ field.source_span }}」</span>
       </button>
+      <p v-else-if="noSource && !editing" data-testid="no-source" class="text-base text-muted-foreground">
+        {{ noSource }}
+      </p>
     </div>
 
     <div class="flex flex-wrap items-center justify-end gap-2">
