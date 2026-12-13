@@ -269,6 +269,8 @@ async def add_lines(sid, lines, role, recorded=False):
                 }
                 if role == "patient":
                     segment["source"] = "patient_input"
+                if unknown:
+                    segment["speaker_source"] = "pending"  # shown as 「AI 判斷中」 until labelled
                 d["segments"].append(segment)
                 segments.append(segment)
             row.data = d
@@ -301,7 +303,7 @@ async def _label_speakers(sid):
             if not isinstance(roles, dict):
                 raise ValueError("Invalid speakers envelope")
     except (httpx.HTTPError, ValueError, KeyError):
-        return  # lines stay unknown; drafting still runs without labels
+        roles = {}  # lines stay unknown; drafting still runs without labels
     changes = []
     with Database.begin() as db:
         row = get(db, sid)
@@ -311,6 +313,9 @@ async def _label_speakers(sid):
             if _relabel(s) and role in SPEAKER_CHOICES and role != s["speaker"]:
                 s["speaker"], s["speaker_source"] = role, "ai"
                 changes.append(s)
+            elif s.get("speaker_source") == "pending":  # the AI could not tell: the nurse picks
+                s["speaker_source"] = None
+                changes.append(s)
         row.data = d
     for s in changes:
         await broadcast(sid, _speaker_event(s), nurse_only=True)
@@ -318,7 +323,8 @@ async def _label_speakers(sid):
 
 # A speaker fix re-drafts once the nurse pauses, so several fixes in a row cost one draft.
 REDRAFT_DELAY = float(os.getenv("REDRAFT_DELAY", "3"))
-redraft_due = {}
+redraft_due = {}  # per session: speaker fixes so far
+drafted = {}  # per session: speaker fixes the last draft already read
 background = set()
 
 
@@ -330,7 +336,9 @@ def _redraft_later(sid):
         if redraft_due.get(sid) != due:
             return  # a later fix scheduled its own draft
         async with locks.setdefault(sid, asyncio.Lock()):
-            await _draft(sid)
+            # A later fix, or a recording's draft that ran while we waited, already covers this one.
+            if redraft_due.get(sid) == due and drafted.get(sid, 0) < due:
+                await _draft(sid)
 
     task = asyncio.create_task(run())
     background.add(task)
@@ -359,6 +367,7 @@ async def _draft(sid):
     """Re-draft every field the nurse has not touched from the whole transcript."""
     with Database() as db:
         transcript = transcript_of(get(db, sid).data)
+    drafted[sid] = redraft_due.get(sid, 0)
     try:
         async with httpx.AsyncClient(timeout=180) as client:
             response = await client.post(

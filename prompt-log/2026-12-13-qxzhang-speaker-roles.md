@@ -24,5 +24,7 @@ switch that is off by default so the 12/21 demo is not at risk.
   replies (v2: 1 wrong); gemma3:1b mislabelled a home temperature as the nurse's, so unmeasured models are refused.
 - Changed after the live test (12/13): the first UI cycled the label one tap at a time, and each tap waited for the
   session lock and its own re-draft, so taps queued and late replies flipped labels back. Now a list, the
-  correction returns at once, and one re-draft runs 3 s after the last fix. 1 api test (40 → 41).
+  correction returns at once, and one re-draft runs 3 s after the last fix; it is skipped when a
+  recording's draft already read the fix. New lines show 「AI 判斷中…」 until labelled (the PO had started
+  setting every line by hand while they showed 未判斷). 2 api tests (40 → 42), 1 web test (109 → 110).
 - Rejected (and why): enabling it by default; trusting the prompt alone for one-word replies.

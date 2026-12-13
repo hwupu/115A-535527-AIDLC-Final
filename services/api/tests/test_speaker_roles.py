@@ -56,10 +56,12 @@ def record_one_clip(client, sid):
         ws.send_json({"type": "recording.stop"})
         ws.send_bytes(b"webm")
         ws.send_json({"type": "recording.start"})
-        starts = 0
+        starts, messages = 0, []
         while starts < 2:
             message = ws.receive_json()
+            messages.append(message)
             starts += message["type"] == "recording.state" and message["recording"]
+    return messages
 
 
 def wait_for(check, seconds=5):
@@ -94,7 +96,12 @@ def test_on_splits_lines_labels_them_and_sends_a_labelled_transcript(monkeypatch
     sent = fake_services(monkeypatch, roles)
     client = TestClient(app)
     sid = new_session(client)
-    record_one_clip(client, sid)
+    messages = record_one_clip(client, sid)
+    # Lines show at once as 「AI 判斷中」, then the labels follow.
+    shown = [m for m in messages if m["type"] == "transcript.segment"]
+    assert {(m["speaker"], m["speaker_source"]) for m in shown} == {("unknown", "pending")}
+    labelled = [m for m in messages if m["type"] == "transcript.speaker"]
+    assert [m["speaker"] for m in labelled] == ["nurse", "patient", "nurse"]
     segments = client.get(f"/sessions/{sid}").json()["segments"]
     assert [(s["text"], s["start"], s["speaker"], s["speaker_source"]) for s in segments] == [
         ("今天哪裡不舒服？", 0.2, "nurse", "ai"),
@@ -114,7 +121,7 @@ def test_unsure_or_failed_labelling_leaves_lines_unknown_and_unlabelled(monkeypa
     sid = new_session(client)
     record_one_clip(client, sid)
     segments = client.get(f"/sessions/{sid}").json()["segments"]
-    assert {s["speaker"] for s in segments} == {"unknown"}
+    assert {(s["speaker"], s["speaker_source"]) for s in segments} == {("unknown", None)}
     assert sent["extract"][-1] == "今天哪裡不舒服？\n我在家量體溫39度\n耳溫三十八點五"
 
 
@@ -170,4 +177,24 @@ def test_fixes_land_at_once_while_a_draft_runs_and_share_one_redraft(monkeypatch
         client.portal.call(busy.release)
         wait_for(lambda: len(sent["extract"]) > drafts)
         time.sleep(0.5)
+        assert len(sent["extract"]) == drafts + 1
+
+
+def test_no_extra_redraft_when_a_recordings_draft_already_read_the_fix(monkeypatch):
+    """Live test 12/13: three fixes made while a recording was labelled gave four drafts."""
+    monkeypatch.setattr("app.main.SPEAKER_ROLES", True)
+    monkeypatch.setattr("app.main.REDRAFT_DELAY", 0.2)
+    sent = fake_services(monkeypatch)
+    with TestClient(app) as client:
+        sid = new_session(client)
+        record_one_clip(client, sid)
+        seg = client.get(f"/sessions/{sid}").json()["segments"][0]["segment_id"]
+        busy = asyncio.Lock()
+        client.portal.call(busy.acquire)  # the recording is still being labelled
+        monkeypatch.setitem(api.locks, sid, busy)
+        client.patch(f"/sessions/{sid}/segments/{seg}", json={"speaker": "nurse"})
+        drafts = len(sent["extract"])
+        client.portal.call(api._draft, sid)  # the recording's own draft reads the fix
+        client.portal.call(busy.release)
+        time.sleep(0.6)
         assert len(sent["extract"]) == drafts + 1

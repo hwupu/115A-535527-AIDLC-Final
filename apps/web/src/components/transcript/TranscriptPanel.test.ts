@@ -125,4 +125,13 @@ describe("TranscriptPanel speaker roles (#102)", () => {
     await pickers[2].setValue("family"); // unchanged: nothing sent
     expect(w.emitted("speaker")).toEqual([["a", "nurse"], ["b", "patient"]]);
   });
+
+  it("says the AI is still judging a new line, and the nurse can still pick", async () => {
+    const segments = [seg("a", "哪裡不舒服", 0, { speaker: "unknown", speaker_source: "pending" })];
+    const w = mount(TranscriptPanel, { props: { segments, highlight: null, speakerRoles: true } });
+    const picker = w.find("select");
+    expect((picker.element as HTMLSelectElement).selectedOptions[0].text).toBe("AI 判斷中…");
+    await picker.setValue("nurse");
+    expect(w.emitted("speaker")).toEqual([["a", "nurse"]]);
+  });
 });

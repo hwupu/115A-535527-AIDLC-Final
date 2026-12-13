@@ -21,7 +21,7 @@ Entry format: Status, Context, Decision, Consequences, Decided by. New entries g
   Live test on the demo (12/13, SIM-000039, 6 recorded lines): 4 right; a nurse's question and a short patient
   reply were wrong. The first UI cycled the label one tap at a time and each tap waited for the session lock and
   its own re-draft, so taps queued and late replies flipped labels back. Changed to a list and a delayed shared
-  re-draft.
+  re-draft. New lines show 「AI 判斷中…」 until labelled, so the nurse waits for the AI and only fixes its errors.
 - Consequences: turned on for the demo only if it works on the workstation by 12/18; otherwise the report says
   "built and measured, off in the demo". Not yet measured on recorded speech; voice-based separation (#9) stays
   open.

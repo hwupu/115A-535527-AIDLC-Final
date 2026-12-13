@@ -12,7 +12,8 @@ const emit = defineEmits<{ speaker: [segmentId: string, speaker: Speaker] }>();
 const box = ref<HTMLElement | null>(null);
 
 const NAMES: Record<Speaker, string> = { nurse: "護理師", patient: "病患", family: "家屬", unknown: "未判斷" };
-const label = (s: TranscriptSegment) => NAMES[s.speaker] ?? "病患";
+const pending = (s: TranscriptSegment) => s.speaker_source === "pending";
+const label = (s: TranscriptSegment) => (pending(s) ? "AI 判斷中…" : NAMES[s.speaker] ?? "病患");
 // #102: the nurse picks the speaker directly. A tap-to-cycle button was tried first: reaching 護理師
 // took up to three taps, each one sent and re-drafted, and the label seemed to jump (live test 12/13).
 const CHOICES: Speaker[] = ["nurse", "patient", "family"];
@@ -89,12 +90,13 @@ watch(
               v-if="editable(s)"
               data-action="speaker"
               class="mr-1 rounded border border-border bg-card px-1 font-bold hover:bg-muted"
-              :class="s.speaker === 'nurse' ? 'text-muted-foreground' : 'text-primary'"
+              :class="s.speaker === 'nurse' || pending(s) ? 'text-muted-foreground' : 'text-primary'"
               :value="s.speaker"
               :aria-label="`說話者：${label(s)}${s.speaker_source === 'ai' ? '（AI 判斷）' : ''}，可改`"
               @change="pick(s, $event)"
             >
-              <option v-if="s.speaker === 'unknown'" value="unknown" disabled>未判斷</option>
+              <!-- The AI labels every recorded line; the nurse only fixes what it got wrong (or could not tell). -->
+              <option v-if="s.speaker === 'unknown'" value="unknown" disabled>{{ label(s) }}</option>
               <option v-for="c in CHOICES" :key="c" :value="c">{{ optionText(s, c) }}</option>
             </select><span v-if="editable(s)" class="mr-1 font-bold">：</span>
             <span v-else class="mr-1 font-bold" :class="s.speaker === 'nurse' ? 'text-muted-foreground' : 'text-primary'">{{ label(s) }}<span v-if="s.source === 'patient_input'" class="font-normal">（自行輸入）</span>：</span>

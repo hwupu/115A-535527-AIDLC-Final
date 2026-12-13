@@ -32,7 +32,7 @@ export type SessionStatus = "intake" | "ready" | "in_progress" | "confirmed";
 
 // family and unknown appear only with speaker roles on (#102); otherwise the speaker is the device.
 export type Speaker = "patient" | "nurse" | "family" | "unknown";
-export type SpeakerSource = "ai" | "nurse" | null;
+export type SpeakerSource = "ai" | "nurse" | "pending" | null; // pending: the AI is still judging
 
 export interface TranscriptSegment {
   segment_id: string;
