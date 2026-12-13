@@ -5,6 +5,20 @@ Update this line via PR at every handover. Week 9 (劉順松) now has a retrospe
 
 Entry format: Status, Context, Decision, Consequences, Decided by. New entries go at the top of the 2026-11 block.
 
+## 2026-12-13 — Second devices reach the demo over HTTPS through a Cloudflare Tunnel (#4)
+- Status: accepted (PO 張棨翔)
+- Context: browsers allow the microphone only on HTTPS or localhost. On 2026-11-24 #4 was deferred and the demo
+  used `localhost` through VS Code port forwarding, so every device needed SSH access to the workstation. At the
+  12/21 booth, two people use the system together, and visitors try it (#153). The PO set up a Cloudflare Tunnel
+  from the workstation to the dev server, on a domain the PO controls.
+- Decision: the web dev server accepts extra host names from `ALLOWED_HOSTS` (comma-separated; empty means
+  localhost only, as before). The tunnel's host name goes only in the demo's env file, not in the repository.
+  Vite's host check stays on for every other name.
+- Consequences: any device with a browser can use the microphone at the HTTPS address, without SSH. Anyone with
+  the address can also open the demo, and there is no login. The data is simulated only. Turn the route off
+  outside the 12/18 test and the 12/21 booth. Recording on at most 3 devices at once still holds (#100).
+  Supersedes the 2026-11-24 "localhost only" deferral of #4.
+
 ## 2026-12-13 — Speaker roles behind a switch, off by default; only measured models label (#102)
 - Status: accepted (PO 張棨翔)
 - Context: U02 asked to tell the speakers apart (2026-11-23 decision: the AI labels lines from content, the nurse

@@ -9,6 +9,7 @@ services:
     volumes: ["./apps/web/src:/repo/apps/web/src"]
     environment:
       VITE_API_MOCK: ${VITE_API_MOCK:-0}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-}
     depends_on: { api: { condition: service_healthy }, llm: { condition: service_healthy } }
   web-demo:
     profiles: [demo]
