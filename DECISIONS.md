@@ -23,8 +23,8 @@ Entry format: Status, Context, Decision, Consequences, Decided by. New entries g
   its own re-draft, so taps queued and late replies flipped labels back. Changed to a list and a delayed shared
   re-draft. New lines show 「AI 判斷中…」 until labelled, so the nurse waits for the AI and only fixes its errors.
 - Consequences: turned on for the demo only if it works on the workstation by 12/18; otherwise the report says
-  "built and measured, off in the demo". Not yet measured on recorded speech; voice-based separation (#9) stays
-  open.
+  "built and measured, off in the demo". Voice-based separation (#9, pyannote) is not pursued in this course:
+  #9 closed as not planned on 2026-12-13, as content-based labels answer the U02 request.
 - Decided by: 張棨翔 (PO)
 
 ## 2026-12-10 — Long recordings go to STT in parts, cut at pauses (#112)
