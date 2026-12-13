@@ -97,7 +97,7 @@
 | 想知道什麼 | 看這裡 |
 |---|---|
 | 進度與時程 | [`docs/ROADMAP.md`](docs/ROADMAP.md) |
-| 系統架構（提案） | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
+| 系統架構、執行與除錯 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
 | 前端：角色與使用者故事、流程、架構（提案） | [`docs/frontend/`](docs/frontend/) |
 | Scrum 角色與流程 | [`docs/SCRUM.md`](docs/SCRUM.md) |
 | 決策紀錄（含目前 code steward） | [`DECISIONS.md`](DECISIONS.md) |
