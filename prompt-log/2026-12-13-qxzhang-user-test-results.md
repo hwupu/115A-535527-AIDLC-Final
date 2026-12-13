@@ -35,3 +35,13 @@ facilitator's data from the runs.
   - S03 is the longer scenario.
   - Times cannot be checked against an audit log.
 - `USER_TESTS_U01-U04.md` now points to the baseline.
+
+## Follow-up (same day): findings mapped to changes
+- The PO asked for a table that links each user-test finding to what the team changed.
+- The assistant added §4 "From findings to changes" to `USER_TESTS_U01-U04.md`, in three parts:
+  - **Fixed**: each row names the PR and the test that checks it.
+  - **Not fixed**: what still fails, stated plainly. For example, the BP site was missing in both tool runs: the
+    checklist question 「兩隻手都可以量血壓嗎？」 points only to `measurement.restrictions`, never to `bp_site`.
+  - **What we would test next**.
+- Each claim was checked in the code and the merged PRs before it was written. The fixes are covered by unit or
+  live tests. They have **not** been re-tested with users.

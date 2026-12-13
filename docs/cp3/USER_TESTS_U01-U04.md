@@ -140,7 +140,46 @@ confirmation still waits while a draft is running.
 
 Waiting for the AI was about 39 % of run 1 and 25 % of run 2. The nurse's own checking took about 35–55 s.
 
-## 4. Limits
+## 4. From findings to changes
+
+This section is for the CP3 Evaluation section (failures and limitations) and the Design section (how user testing
+changed the tool). Each row has a finding from these runs or from the paper baseline, its cause, what we changed,
+and how the change was checked.
+
+**"Checked by" matters.** None of these changes was re-tested with users. They are checked by automated tests or
+by a measurement on recordings. Say so in the report.
+
+### Fixed
+
+| Finding (run) | Cause | Change | Checked by |
+|---|---|---|---|
+| Systolic BP drafted as **2**, confirmed, corrected 10.7 s later (run 1) | STT heard 血壓 as 「斜壓兩」; the number was read from the misheard quote | A vital sign outside wide physical bounds is dropped, e.g. systolic 40–300 (PR #133). Numbers are computed from the quote, not taken from the model (#136) | Unit test with the exact quote 「斜壓兩右手體斜壓158」 → no value (`services/llm/tests`) |
+| 瘻管 misheard as 毆管 or 樓管, kept in the 量測禁忌 quote (both runs) | Whisper does not know the word | Medical vocabulary hint (PR #144). Correction 樓管 → 瘻管, only after 洗腎 or 透析 (PR #156) | 36 recordings: medical-term error rate 0.087 → 0.049, no inserted terms. 144 transcripts: 8 corrected, 0 changed wrongly |
+| AI wait 117 s and 51 s; testers hesitated while waiting (both runs; C's Q4) | Ollama and Whisper ran on the CPU | Both on the GPU, with CPU fallback (#88, #117). Drafts while talking (#112) | A draft takes about 1 s on the GPU. A clip takes 0.3 s in STT. 3 devices at once: draft p95 about 7 s (PR #159) |
+| Confirming 17–19 fields one by one (D's Q4) | One button per field | Confirm a whole section at once; vital signs, 量測禁忌, the wristband and the BP site stay one by one (PR #138) | Web tests |
+| Who said what is unclear (B's Q4) | One transcript block per recording, all labelled nurse | Speaker labels by content, which the nurse can correct (PR #155, behind a switch) | API and web tests. Live test: 4 of 6 lines right before the fixes in that PR |
+| Concern about several devices (A's Q5) | Not measured before | Load test, 1–4 devices recording at the same moment (PR #159) | 300 recordings, none failed |
+| Paper took 8:05 and 6:51; re-entry was about 40 % of it (baseline) | The paper record is typed in again | The tool drafts from the conversation, so nothing is typed twice | Tool runs: 5:02 and 3:28 (−38 % and −50 %) |
+
+### Not fixed (say so in the report)
+
+| Finding | Why it is still open | What we would do next |
+|---|---|---|
+| **The BP site (右手) was missing from the final record in both tool runs** | It was said only as part of 「血壓量右手」, the AI did not draft it, and an empty field has nothing to confirm. The checklist question 「兩隻手都可以量血壓嗎？」 is linked to 量測禁忌, not to the BP site | Link that question to the BP site too, and ask for the site whenever 量測禁忌 names an arm |
+| **The final record was not more complete with the tool** (4 and 2 fields wrong or missing; paper 3 and 0), although all four testers thought it was | Small sample, longer scenario on the tool side, and the errors above | Re-run both conditions on the same scenario, in both orders, after the fixes above |
+| 陪同 lost: 「兒子在外面停車」 heard as 「我是在外面停車」 (run 1) | STT error; the quote check then correctly refused the field | Ask about the companion as a separate question. Measure Whisper medium on the GPU (used now; small was used then) on this sentence |
+| 發作時間 drafted as 昨天 (run 2; the card says today) | 「昨天沒有去洗腎」 is in the same sentence as the onset | Add this sentence to the prompt test suite (`eval/cases.json`) as a known failure |
+| Confirmations during a re-draft waited about 40 s (run 1) | A field confirmation waits for the session lock while a draft runs. Speaker changes no longer wait (#102) | Apply the #102 approach (immediate write, one re-draft later) to field confirmations |
+| HIS integration (A, C, D) | Out of scope: the AI never writes to a real HIS | Exports are copy, print and JSON; a hospital would need its own integration |
+
+### What we would test next
+
+- The same four steps with nurses only, on two scenarios, in both orders (tool first and paper first), after the
+  fixes above. This would tell whether the time saving holds and whether completeness changes.
+- Wrong or missing safety fields per run, as the main safety measure. The BP site is the first one to watch.
+- How often the nurse corrects an AI draft. This is low here: 1 edit per run.
+
+## 5. Limits
 
 - Two runs, four people, one scenario (S03). No statistical claim is possible.
 - The tool ran first in both pairs.
