@@ -9,6 +9,7 @@ Sources:
 - Paper forms (pages 1–3) and stopwatch logs collected on 2026-12-11 (based on `BASELINE_TEST_FORM.md`).
 - The system entry ran on another computer, whose database was not kept. **Times are from the stopwatch.**
 - Scenario card S01 (發燒、咳嗽、喉嚨痛) used to avoid memorization from the earlier S03 tool runs.
+- U01 and U03 got a list of the questions to ask (questions only, no answers), as in the tool runs.
 - For comparison (after: the AI tool runs): `USER_TESTS_U01-U04.md`; final record scored in `TOOL_RUNS_FINAL_RECORD.md`.
 
 | Run | Date | Nurse screen | Patient (S01 card) | Mode |
@@ -107,7 +108,8 @@ Checked against the final saved record in the system (`✓` correct, `✗` wrong
   | Paper, run 2 (S01) | 0 | none |
 
   The AI tool saved time. It did not make the record more complete, and its errors came from speech recognition
-  (血壓 heard as 斜壓兩) and from fields nobody said (the blood-pressure arm).
+  (血壓 heard as 斜壓兩) and from a field the AI did not draft: the blood-pressure arm, said only inside
+  「血壓量右手」, so the nurse had nothing to confirm.
 - **Limits**:
   - Small sample size (two pairs, four participants); no statistical significance is claimed, nor are results generalized to all ED nurses.
   - Different scenarios were used across conditions (S03 for AI tool vs. S01 for paper baseline) to prevent answer memorization. S03 is the longer interview (dialysis, wristband, two BP values), so the time comparison, if anything, favours paper.

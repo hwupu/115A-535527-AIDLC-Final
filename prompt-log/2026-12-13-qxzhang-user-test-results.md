@@ -45,3 +45,10 @@ facilitator's data from the runs.
   - **What we would test next**.
 - Each claim was checked in the code and the merged PRs before it was written. The fixes are covered by unit or
   live tests. They have **not** been re-tested with users.
+
+## Follow-up (same day): what the nurse was given
+- The PO said A and C got a list of the questions to ask (questions only, no answers), and that the paper baseline
+  used the same list.
+- Recorded in both files. The shared question order is now described as following the list, and the list is a limit
+  (the runs measure recording and confirming, not deciding what to ask).
+- Corrected the baseline: the blood-pressure arm was said (「血壓量右手」); the AI did not draft it.

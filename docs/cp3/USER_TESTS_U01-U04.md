@@ -20,6 +20,12 @@ Sources:
 Both runs: prompt v5, gemma4:e4b, Whisper small. At the time, Ollama ran on the CPU (now the GPU), and a recording
 was transcribed only after stop (now in parts, #112).
 
+**What the nurse was given.** Before each run, the nurse-screen user (A and C) got a list of the questions to ask:
+questions only, no answers. They did not see the patient's role card, the measured-values card or the answer key.
+The paper baseline (`BASELINE_TEST_FORM_FILLED.md`) used the same kind of list, so both conditions had the same
+prompts. A and B are not nurses, so without a list they would not have known what to ask. (Source: the facilitator,
+2026-12-13.)
+
 ## 1. Questionnaire (page 1 of the form)
 
 ### Ratings (1 = strongly disagree, 5 = strongly agree)
@@ -111,7 +117,8 @@ Effects of the mishearings:
 
 Effect of the self-correction: the AI did not draft the diastolic BP (92), so the nurse added it.
 
-Both nurses asked in the same order:
+Both nurses asked in the same order. They had the same question list, so the order most likely follows the list,
+not their own working habit:
 1. TOCC;
 2. both arms, then the 禁止治療 wristband;
 3. vital signs;
@@ -183,6 +190,8 @@ by a measurement on recordings. Say so in the report.
 
 - Two runs, four people, one scenario (S03). No statistical claim is possible.
 - The tool ran first in both pairs.
+- The nurse-screen users read from a question list (questions only). The runs measure recording and confirming,
+  not how a nurse decides what to ask. The same list was used on paper, so the comparison is fair on this point.
 - The paper baseline (before) with the same four people is in `BASELINE_TEST_FORM_FILLED.md` (#151): 8:05 and 6:51 on paper, against 5:02 and 3:28 with the tool.
 - The answer-key scoring, and the split of the transcript into questions and answers, were done by the coding
   assistant. A nurse should check both (#143).
