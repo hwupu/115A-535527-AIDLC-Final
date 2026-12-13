@@ -189,7 +189,7 @@ by a measurement on recordings. Say so in the report.
 | 陪同 lost: 「兒子在外面停車」 heard as 「我是在外面停車」 (run 1) | STT error; the quote check then correctly refused the field | Ask about the companion as a separate question. Measure Whisper medium on the GPU (used now; small was used then) on this sentence |
 | 發作時間 drafted as 昨天 (run 2; the card says today) | 「昨天沒有去洗腎」 is in the same sentence as the onset | Add this sentence to the prompt test suite (`eval/cases.json`) as a known failure |
 | Confirmations during a re-draft waited about 40 s (run 1) | A field confirmation waits for the session lock while a draft runs. Speaker changes no longer wait (#102) | Apply the #102 approach (immediate write, one re-draft later) to field confirmations |
-| A pressed record before giving consent and hesitated (run 1) | The record button is disabled until 「同意，可以錄音」 is chosen, but shows no reason (`RecorderPanel.vue`) | Show 「請先選擇病患是否同意錄音」 next to the disabled button, or point to the consent question |
+| A pressed record before giving consent and hesitated (run 1) | The record button is disabled until 「同意，可以錄音」 is chosen, but shows no reason (`RecorderPanel.vue`) | Show 「請先選擇病患是否同意錄音」 next to the disabled button, or point to the consent question (#167) |
 | HIS integration (A, C, D) | Out of scope: the AI never writes to a real HIS | Exports are copy, print and JSON; a hospital would need its own integration |
 
 ### What we would test next
