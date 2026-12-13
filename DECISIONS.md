@@ -5,6 +5,27 @@ Update this line via PR at every handover. Week 9 (劉順松) now has a retrospe
 
 Entry format: Status, Context, Decision, Consequences, Decided by. New entries go at the top of the 2026-11 block.
 
+## 2026-12-13 — No automatic STT correction; 瘻管 stays a known limitation the nurse corrects (#89)
+- Status: accepted (PO 張棨翔, 2026-12-13, PR #156)
+- Context: the 2026-12-10 vocabulary hint fixed 盤尼西林 and 胸悶 but not 瘻管 (still 卵管, 螺管, 樓管); the 12/13 demo
+  heard 攏管 and 瀧管. PR #156 first added a post-correction dictionary: after Whisper, a misheard word was replaced
+  with 瘻管 when 洗腎 or 透析 came just before it. On the 144 saved transcripts of the 12/10 benchmark it fixed 8 and
+  changed 0 wrongly (`docs/cp3/evidence/stt-corrections-2026-12-13/`).
+- Review (吳普軒): the rule inserted a medical word nobody said, which #89 forbids:
+  「病史有洗腎、卵管結紮」 → 「洗腎、瘻管結紮」; 「我爸在洗腎，樓管理員發現他昏倒」 → 「瘻管理員」; 「洗腎的樓管說他沒來」 →
+  「瘻管說」. Beyond the rule: a list of corrections can never be complete; an obvious misspelling (樓管) is easy for
+  the nurse to spot, while a wrong correction (瘻管結紮) looks like a real term and is harder to catch; and rewriting
+  the transcript changes the source sentence the nurse checks drafts against.
+- Decision: no automatic correction. The code was removed from PR #156 before merging (it is in commit `dd511ad`
+  for reference). The vocabulary hint (#144) stays: it only changes what Whisper hears, and inserted no term in the
+  tests.
+- Rejected: narrowing the rule (no 「、」「，」 in the gap, exclude 樓管理, keep the original text), because the next
+  counter-example would need another patch; keeping it as it was.
+- Consequences: 瘻管 is still misheard (樓管, 毆管) and is a known limitation; the nurse corrects it against the
+  source sentence, as both user tests did. A later option, not planned: keep the heard word and show 「瘻管？」 next to
+  it for the nurse to accept, without replacing it.
+- Decided by: 張棨翔 (PO), after review by 吳普軒; drafted with Claude Code
+
 ## 2026-12-13 — Second devices reach the demo over HTTPS through a Cloudflare Tunnel (#4)
 - Status: accepted (PO 張棨翔)
 - Context: browsers allow the microphone only on HTTPS or localhost. On 2026-11-24 #4 was deferred and the demo

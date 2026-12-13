@@ -1,0 +1,10 @@
+144 transcripts; changed 8: fixed 8, changed wrongly 0
+  medium hint=True  P05 0.083 → 0.000  左手有洗腎揉管 不能量血壓 → 左手有洗腎瘻管 不能量血壓
+  medium hint=True  P05 0.083 → 0.000  左手有洗腎螺管 不能量血壓 → 左手有洗腎瘻管 不能量血壓
+  small  hint=True  P05 0.083 → 0.000  左手有洗腎 樓管 不能量血壓 → 左手有洗腎 瘻管 不能量血壓
+  small  hint=True  P05 0.083 → 0.000  左手有洗腎螺管 不能量血壓 → 左手有洗腎瘻管 不能量血壓
+  medium hint=False P05 0.083 → 0.000  左手有洗腎卵管 不能量血壓 → 左手有洗腎瘻管 不能量血壓
+  medium hint=False P05 0.083 → 0.000  左手有洗腎螺管不能量血壓 → 左手有洗腎瘻管不能量血壓
+  small  hint=False P05 0.167 → 0.083  左手有洗腎樓管,不能量血呀! → 左手有洗腎瘻管,不能量血呀!
+  small  hint=False P05 0.083 → 0.000  左手有洗腎螺管,不能量血壓。 → 左手有洗腎瘻管,不能量血壓。
+瘻管 still wrong after correction: 0

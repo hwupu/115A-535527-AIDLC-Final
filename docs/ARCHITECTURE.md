@@ -130,7 +130,6 @@ Settings (`.env.example` lists them all):
 | `WHISPER_HOTWORDS` | `on` / `off` |
 | `LLM_MODEL` | `gemma3:1b` by default; `gemma4:e4b` on the workstation |
 | `SPEAKER_ROLES` | `on` / `off` (PR #155) |
-| `STT_CORRECTIONS` | `on` / `off` (PR #156) |
 | `EVAL_MODE` | `1` turns on the admin evaluation endpoints |
 | `GIT_COMMIT` | stamped into run records (PR #158) |
 | `ALLOWED_HOSTS` | extra host names for the Vite dev server (PR #160) |
