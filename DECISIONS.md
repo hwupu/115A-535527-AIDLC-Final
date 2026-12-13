@@ -5,6 +5,27 @@ Update this line via PR at every handover. Week 9 (劉順松) now has a retrospe
 
 Entry format: Status, Context, Decision, Consequences, Decided by. New entries go at the top of the 2026-11 block.
 
+## 2026-12-13 — Speaker roles behind a switch, off by default; only measured models label (#102)
+- Status: accepted (PO 張棨翔)
+- Context: U02 asked to tell the speakers apart (2026-11-23 decision: the AI labels lines from content, the nurse
+  corrects). Labels also let the model tell a patient's home reading from the nurse's measurement. Built on
+  2026-12-13, a week before the Final Presentation, so it must not put the demo at risk.
+- Decision: `SPEAKER_ROLES` (api), **off by default**: off keeps one transcript line per recording, speaker from the
+  device. On: one line per Whisper segment; the llm service labels each line nurse, patient, family or unknown with
+  its own prompt (`speakers-v2`, v5 untouched); a reply of three characters or fewer is unknown in code; the nurse
+  picks a line's speaker from a list (audited, never relabelled by the AI; one re-draft once the nurse pauses
+  3 s); the model reads a labelled transcript. Only models in `SPEAKER_MODELS` (default `gemma4:e4b`) may label; others are refused and lines stay
+  unknown.
+- Evidence (`docs/cp3/evidence/speakers-2026-12-13/`, 47 scripted lines): v1 on gemma4:e4b 43 correct, 4 wrong;
+  v2 41 correct, 1 wrong, 5 unknown. gemma3:1b: 7 wrong, one a home temperature labelled as the nurse's.
+  Live test on the demo (12/13, SIM-000039, 6 recorded lines): 4 right; a nurse's question and a short patient
+  reply were wrong. The first UI cycled the label one tap at a time and each tap waited for the session lock and
+  its own re-draft, so taps queued and late replies flipped labels back. Changed to a list and a delayed shared
+  re-draft. New lines show 「AI 判斷中…」 until labelled, so the nurse waits for the AI and only fixes its errors.
+- Consequences: turned on for the demo only if it works on the workstation by 12/18; otherwise the report says
+  "built and measured, off in the demo". Voice-based separation (#9, pyannote) is not pursued in this course:
+  #9 closed as not planned on 2026-12-13, as content-based labels answer the U02 request.
+
 ## 2026-12-13 — Several devices at once: keep the STT lock and one Ollama request at a time (#100)
 - Status: accepted (PO 張棨翔, 2026-12-13)
 - Context: a tester outside the team asked whether several devices at once would overload the system (#101), and

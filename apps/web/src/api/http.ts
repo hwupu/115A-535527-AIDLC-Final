@@ -59,6 +59,9 @@ export const httpClient: ApiClient = {
 
   getTtasReference: (sessionId) => request(`/sessions/${sessionId}/ttas-reference`),
 
+  patchSpeaker: (sessionId, segmentId, speaker) =>
+    request(`/sessions/${sessionId}/segments/${segmentId}`, { method: "PATCH", body: JSON.stringify({ speaker }) }),
+
   connect(sessionId: string, role: Role, handlers: RealtimeHandlers): RealtimeConnection {
     const scheme = location.protocol === "https:" ? "wss" : "ws";
     const ws = new WebSocket(`${scheme}://${location.host}/api/sessions/${sessionId}/ws?role=${role}`);

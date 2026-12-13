@@ -173,3 +173,19 @@ describe("mock api rules the real api must also follow", () => {
     expect(seen).not.toContain("flags.update");
   });
 });
+
+describe("speaker roles in the store (#102)", () => {
+  it("applies a speaker update from the api and sends the nurse's correction", async () => {
+    const store = useNurseSessionStore();
+    await store.startNew();
+    store.applyServerMessage({ type: "transcript.segment", segment_id: "s1", speaker: "unknown", text: "嗯", start: 0, end: 1, final: true });
+    store.applyServerMessage({ type: "transcript.speaker", segment_id: "s1", speaker: "patient", speaker_source: "ai" });
+    expect(store.segments[0]).toMatchObject({ speaker: "patient", speaker_source: "ai" });
+
+    const spy = vi.spyOn(api, "patchSpeaker").mockResolvedValue({ segment_id: "s1", speaker: "family", speaker_source: "nurse" });
+    await store.setSpeaker("s1", "family");
+    expect(spy).toHaveBeenCalledWith(store.sessionId, "s1", "family");
+    expect(store.segments[0]).toMatchObject({ speaker: "family", speaker_source: "nurse" });
+    spy.mockRestore();
+  });
+});

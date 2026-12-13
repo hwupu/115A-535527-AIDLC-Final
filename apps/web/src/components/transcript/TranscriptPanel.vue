@@ -4,13 +4,25 @@
 // PLACEHOLDER(C5): exact-substring highlight; C5 adds fuzzy matching across segments.
 import { ArrowDown } from "@lucide/vue";
 import { computed, nextTick, ref, watch } from "vue";
-import type { TranscriptSegment } from "@/api";
+import type { Speaker, TranscriptSegment } from "@/api";
 import { timestamp } from "./timestamp";
 
-const props = defineProps<{ segments: TranscriptSegment[]; highlight: string | null }>();
+const props = defineProps<{ segments: TranscriptSegment[]; highlight: string | null; speakerRoles?: boolean }>();
+const emit = defineEmits<{ speaker: [segmentId: string, speaker: Speaker] }>();
 const box = ref<HTMLElement | null>(null);
 
-const label = (s: TranscriptSegment) => (s.speaker === "nurse" ? "護理師" : "病患");
+const NAMES: Record<Speaker, string> = { nurse: "護理師", patient: "病患", family: "家屬", unknown: "未判斷" };
+const pending = (s: TranscriptSegment) => s.speaker_source === "pending";
+const label = (s: TranscriptSegment) => (pending(s) ? "AI 判斷中…" : NAMES[s.speaker] ?? "病患");
+// #102: the nurse picks the speaker directly. A tap-to-cycle button was tried first: reaching 護理師
+// took up to three taps, each one sent and re-drafted, and the label seemed to jump (live test 12/13).
+const CHOICES: Speaker[] = ["nurse", "patient", "family"];
+const optionText = (s: TranscriptSegment, c: Speaker) => NAMES[c] + (c === s.speaker && s.speaker_source === "ai" ? "（AI）" : "");
+function pick(s: TranscriptSegment, e: Event) {
+  const value = (e.target as HTMLSelectElement).value as Speaker;
+  if (CHOICES.includes(value) && value !== s.speaker) emit("speaker", s.segment_id, value);
+}
+const editable = (s: TranscriptSegment) => !!props.speakerRoles && s.source !== "patient_input";
 
 function parts(text: string) {
   const span = props.highlight;
@@ -74,7 +86,20 @@ watch(
           <span v-else class="text-base text-muted-foreground" aria-hidden="true">—</span>
           <span :class="!s.final && 'text-muted-foreground'">
             <!-- Speaker as plain text, not a pill: the patient's lines get the darker colour. -->
-            <span class="mr-1 font-bold" :class="s.speaker === 'nurse' ? 'text-muted-foreground' : 'text-primary'">{{ label(s) }}<span v-if="s.source === 'patient_input'" class="font-normal">（自行輸入）</span>：</span>
+            <select
+              v-if="editable(s)"
+              data-action="speaker"
+              class="mr-1 rounded border border-border bg-card px-1 font-bold hover:bg-muted"
+              :class="s.speaker === 'nurse' || pending(s) ? 'text-muted-foreground' : 'text-primary'"
+              :value="s.speaker"
+              :aria-label="`說話者：${label(s)}${s.speaker_source === 'ai' ? '（AI 判斷）' : ''}，可改`"
+              @change="pick(s, $event)"
+            >
+              <!-- The AI labels every recorded line; the nurse only fixes what it got wrong (or could not tell). -->
+              <option v-if="s.speaker === 'unknown'" value="unknown" disabled>{{ label(s) }}</option>
+              <option v-for="c in CHOICES" :key="c" :value="c">{{ optionText(s, c) }}</option>
+            </select><span v-if="editable(s)" class="mr-1 font-bold">：</span>
+            <span v-else class="mr-1 font-bold" :class="s.speaker === 'nurse' ? 'text-muted-foreground' : 'text-primary'">{{ label(s) }}<span v-if="s.source === 'patient_input'" class="font-normal">（自行輸入）</span>：</span>
             {{ parts(s.text).before }}<mark v-if="parts(s.text).match" class="rounded bg-warning px-1 text-warning-foreground">{{ parts(s.text).match }}</mark>{{ parts(s.text).after }}
             <span v-if="!s.final" class="ml-1 text-base italic" data-test="partial">（辨識中…）</span>
           </span>

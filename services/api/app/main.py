@@ -198,7 +198,7 @@ def list_sessions(
 @app.get("/sessions/{sid}")
 def session(sid: str):
     with Database() as db:
-        return get(db, sid).data
+        return {**get(db, sid).data, "features": {"speaker_roles": SPEAKER_ROLES}}
 
 
 TTAS_INPUTS = ("chief_complaint", "measurement.vitals.spo2", "measurement.vitals.temp_c")
@@ -250,8 +250,34 @@ def claim(sid: str):
         return {"status": d["status"], "visit_no": d["visit_no"]}
 
 
+# #102: speaker roles, behind a switch that is off by default.
+# Off: one transcript line per recording; the speaker is the device (nurse or patient screen).
+# On: one line per Whisper segment; the llm service judges who said it, the nurse can correct it,
+# and the model reads a labelled transcript.
+SPEAKER_ROLES = os.getenv("SPEAKER_ROLES", "off") == "on"
+SPEAKER_CHOICES = ("nurse", "patient", "family", "unknown")
+SPEAKER_LABELS = {"nurse": "護理師", "patient": "病患", "family": "家屬"}
+
+
+def transcript_of(d):
+    """What the extraction model reads; with speaker roles on, known speakers are labelled."""
+    if not SPEAKER_ROLES:
+        return "\n".join(s["text"] for s in d["segments"])
+    return "\n".join(
+        f"{SPEAKER_LABELS[s['speaker']]}：{s['text']}"
+        if s["speaker"] in SPEAKER_LABELS
+        else s["text"]
+        for s in d["segments"]
+    )
+
+
 async def add_input(sid, text, role, start=0, end=0):
     """start/end: seconds into the session's recorded audio; 0/0 for typed text (shown as —)."""
+    return (await add_lines(sid, [(text, start, end)], role))[0]
+
+
+async def add_lines(sid, lines, role, recorded=False):
+    """Append transcript lines [(text, start, end)], label speakers (#102, if on), then re-draft."""
     async with locks.setdefault(sid, asyncio.Lock()):
         with Database.begin() as db:
             row = get(db, sid)
@@ -259,102 +285,228 @@ async def add_input(sid, text, role, start=0, end=0):
             writable(d)
             if role == "patient" and d["status"] != "intake":
                 fail(409, "intake_closed", "病患輸入已完成")
-            segment = {
-                "segment_id": str(uuid4()),
-                "speaker": role,
-                "text": text,
-                "start": start,
-                "end": end,
-                "final": True,
-            }
-            if role == "patient":
-                segment["source"] = "patient_input"
-            d["segments"].append(segment)
-            row.data = d
-            transcript = "\n".join(s["text"] for s in d["segments"])
-        await broadcast(sid, {"type": "transcript.segment", **segment}, nurse_only=True)
-        if role == "patient":
-            for ws, r in list(listeners.get(sid, [])):
-                if r == "patient":
-                    await ws.send_json({"type": "transcript.segment", **segment})
-        try:
-            async with httpx.AsyncClient(timeout=180) as client:
-                response = await client.post(
-                    os.getenv("LLM_URL", "http://127.0.0.1:8002") + "/extract",
-                    json={"transcript": transcript},
-                )
-                response.raise_for_status()
-                result = response.json()
-                # Reject broken envelopes before applying any draft field. A JSON
-                # value can be syntactically valid but still violate our contract.
-                if (
-                    not isinstance(result, dict)
-                    or not isinstance(result.get("fields"), dict)
-                    or not isinstance(result.get("metadata", {}), dict)
-                    or not isinstance(result.get("rejected", []), list)
-                ):
-                    raise ValueError("Invalid extraction response envelope")
-            with Database.begin() as db:
-                row = get(db, sid)
-                d = deepcopy(row.data)
-                if d["status"] == "confirmed":
-                    return segment["segment_id"]
-                changes = []
-                for path, f in result.get("fields", {}).items():
-                    if path not in FIELDS or not isinstance(f, dict):
-                        continue
-                    current = d["fields"][path]
-                    if current["source"] == "nurse_edit" or current["status"] == "護理師已確認":
-                        continue
-                    value, span = f.get("value"), f.get("source_span")
-                    if (
-                        value is None
-                        or not valid_value(path, value)
-                        or not isinstance(span, str)
-                        or not span
-                        or span not in transcript
-                    ):
-                        continue
-                    if re.search(
-                        r"triage_level|檢傷.{0,8}[一二三四五12345].{0,2}級|建議.{0,8}(服用|用藥|治療)",
-                        json.dumps(value, ensure_ascii=False),
-                        re.I,
-                    ):
-                        continue
-                    d["fields"][path] = {
-                        "value": value,
-                        "source_span": span,
-                        "source": "ai",
-                        "status": "AI 草稿",
-                    }
-                    changes.append({"type": "field.update", "path": path, **d["fields"][path]})
-                d["inference"] = {
-                    **result.get("metadata", {}),
-                    "whisper_model": d.get("whisper_model", "not_run"),
+            segments = []
+            for text, start, end in lines:
+                # Speaker roles on: a nurse-screen recording may be anyone; judged below.
+                unknown = SPEAKER_ROLES and recorded and role == "nurse"
+                segment = {
+                    "segment_id": str(uuid4()),
+                    "speaker": "unknown" if unknown else role,
+                    "text": text,
+                    "start": start,
+                    "end": end,
+                    "final": True,
                 }
-                row.data = d
-                audit(
-                    db,
-                    sid,
-                    "ai_extract",
-                    {"metadata": d["inference"], "rejected": result.get("rejected", [])},
-                    "ai",
-                )
-            for event in changes:
-                await broadcast(sid, event, nurse_only=True)
-            await broadcast(sid, {"type": "status", "stt": "ok", "llm": "ok"}, nurse_only=True)
-        except (httpx.HTTPError, ValueError, KeyError):
-            await broadcast(sid, {"type": "status", "stt": "ok", "llm": "down"}, nurse_only=True)
-            await broadcast(
-                sid,
-                {
-                    "type": "error",
-                    "code": "llm_unavailable",
-                    "message": "AI 草稿暫時無法產生，逐字稿已保留，請手動填寫",
-                },
-                nurse_only=True,
+                if role == "patient":
+                    segment["source"] = "patient_input"
+                if unknown:
+                    segment["speaker_source"] = "pending"  # shown as 「AI 判斷中」 until labelled
+                d["segments"].append(segment)
+                segments.append(segment)
+            row.data = d
+        for segment in segments:
+            await broadcast(sid, {"type": "transcript.segment", **segment}, nurse_only=True)
+            if role == "patient":
+                for ws, r in list(listeners.get(sid, [])):
+                    if r == "patient":
+                        await ws.send_json({"type": "transcript.segment", **segment})
+        if SPEAKER_ROLES:
+            await _label_speakers(sid)
+        await _draft(sid)
+    return [segment["segment_id"] for segment in segments]
+
+
+async def _label_speakers(sid):
+    """#102: ask the llm service who said each line; only lines the nurse has not set change."""
+    with Database() as db:
+        d = get(db, sid).data
+    lines = [{"id": s["segment_id"], "text": s["text"]} for s in d["segments"]]
+    if not any(_relabel(s) for s in d["segments"]):
+        return
+    try:
+        async with httpx.AsyncClient(timeout=180) as client:
+            response = await client.post(
+                os.getenv("LLM_URL", "http://127.0.0.1:8002") + "/speakers", json={"lines": lines}
             )
-        return segment["segment_id"]
+            response.raise_for_status()
+            roles = response.json()["speakers"]
+            if not isinstance(roles, dict):
+                raise ValueError("Invalid speakers envelope")
+    except (httpx.HTTPError, ValueError, KeyError):
+        roles = {}  # lines stay unknown; drafting still runs without labels
+    changes = []
+    with Database.begin() as db:
+        row = get(db, sid)
+        d = deepcopy(row.data)
+        for s in d["segments"]:
+            role = roles.get(s["segment_id"])
+            if _relabel(s) and role in SPEAKER_CHOICES and role != s["speaker"]:
+                s["speaker"], s["speaker_source"] = role, "ai"
+                changes.append(s)
+            elif s.get("speaker_source") == "pending":  # the AI could not tell: the nurse picks
+                s["speaker_source"] = None
+                changes.append(s)
+        row.data = d
+    for s in changes:
+        await broadcast(sid, _speaker_event(s), nurse_only=True)
+
+
+# A speaker fix re-drafts once the nurse pauses, so several fixes in a row cost one draft.
+REDRAFT_DELAY = float(os.getenv("REDRAFT_DELAY", "3"))
+redraft_due = {}  # per session: speaker fixes so far
+drafted = {}  # per session: speaker fixes the last draft already read
+background = set()
+
+
+def _redraft_later(sid):
+    due = redraft_due[sid] = redraft_due.get(sid, 0) + 1
+
+    async def run():
+        await asyncio.sleep(REDRAFT_DELAY)
+        if redraft_due.get(sid) != due:
+            return  # a later fix scheduled its own draft
+        async with locks.setdefault(sid, asyncio.Lock()):
+            # A later fix, or a recording's draft that ran while we waited, already covers this one.
+            if redraft_due.get(sid) == due and drafted.get(sid, 0) < due:
+                await _draft(sid)
+
+    task = asyncio.create_task(run())
+    background.add(task)
+    task.add_done_callback(background.discard)
+
+
+def _relabel(segment):
+    """Recorded lines the nurse has not corrected; typed and patient-screen lines keep theirs."""
+    return (
+        segment.get("source") != "patient_input"
+        and segment.get("speaker_source") != "nurse"
+        and (segment["speaker"] == "unknown" or segment.get("speaker_source") == "ai")
+    )
+
+
+def _speaker_event(segment):
+    return {
+        "type": "transcript.speaker",
+        "segment_id": segment["segment_id"],
+        "speaker": segment["speaker"],
+        "speaker_source": segment.get("speaker_source"),
+    }
+
+
+async def _draft(sid):
+    """Re-draft every field the nurse has not touched from the whole transcript."""
+    with Database() as db:
+        transcript = transcript_of(get(db, sid).data)
+    drafted[sid] = redraft_due.get(sid, 0)
+    try:
+        async with httpx.AsyncClient(timeout=180) as client:
+            response = await client.post(
+                os.getenv("LLM_URL", "http://127.0.0.1:8002") + "/extract",
+                json={"transcript": transcript},
+            )
+            response.raise_for_status()
+            result = response.json()
+            # Reject broken envelopes before applying any draft field. A JSON
+            # value can be syntactically valid but still violate our contract.
+            if (
+                not isinstance(result, dict)
+                or not isinstance(result.get("fields"), dict)
+                or not isinstance(result.get("metadata", {}), dict)
+                or not isinstance(result.get("rejected", []), list)
+            ):
+                raise ValueError("Invalid extraction response envelope")
+        with Database.begin() as db:
+            row = get(db, sid)
+            d = deepcopy(row.data)
+            if d["status"] == "confirmed":
+                return
+            changes = []
+            for path, f in result.get("fields", {}).items():
+                if path not in FIELDS or not isinstance(f, dict):
+                    continue
+                current = d["fields"][path]
+                if current["source"] == "nurse_edit" or current["status"] == "護理師已確認":
+                    continue
+                value, span = f.get("value"), f.get("source_span")
+                if (
+                    value is None
+                    or not valid_value(path, value)
+                    or not isinstance(span, str)
+                    or not span
+                    or span not in transcript
+                ):
+                    continue
+                if re.search(
+                    r"triage_level|檢傷.{0,8}[一二三四五12345].{0,2}級|建議.{0,8}(服用|用藥|治療)",
+                    json.dumps(value, ensure_ascii=False),
+                    re.I,
+                ):
+                    continue
+                d["fields"][path] = {
+                    "value": value,
+                    "source_span": span,
+                    "source": "ai",
+                    "status": "AI 草稿",
+                }
+                changes.append({"type": "field.update", "path": path, **d["fields"][path]})
+            d["inference"] = {
+                **result.get("metadata", {}),
+                "whisper_model": d.get("whisper_model", "not_run"),
+            }
+            row.data = d
+            audit(
+                db,
+                sid,
+                "ai_extract",
+                {"metadata": d["inference"], "rejected": result.get("rejected", [])},
+                "ai",
+            )
+        for event in changes:
+            await broadcast(sid, event, nurse_only=True)
+        await broadcast(sid, {"type": "status", "stt": "ok", "llm": "ok"}, nurse_only=True)
+    except (httpx.HTTPError, ValueError, KeyError):
+        await broadcast(sid, {"type": "status", "stt": "ok", "llm": "down"}, nurse_only=True)
+        await broadcast(
+            sid,
+            {
+                "type": "error",
+                "code": "llm_unavailable",
+                "message": "AI 草稿暫時無法產生，逐字稿已保留，請手動填寫",
+            },
+            nurse_only=True,
+        )
+
+
+class SpeakerEdit(Strict):
+    speaker: Literal["nurse", "patient", "family", "unknown"]
+
+
+@app.patch("/sessions/{sid}/segments/{segment_id}")
+async def edit_speaker(sid: str, segment_id: str, body: SpeakerEdit):
+    """#102: the nurse sets who said a line: audited, never relabelled by AI, then re-drafted."""
+    if not SPEAKER_ROLES:
+        fail(409, "speaker_roles_off", "說話者角色功能未開啟")
+    # No session lock: a recording's labelling and drafting can hold it for many seconds, and the
+    # tap must land now. This write has no await inside, and the labeller re-reads before writing.
+    with Database.begin() as db:
+        row = get(db, sid)
+        d = deepcopy(row.data)
+        writable(d)
+        segment = next((x for x in d["segments"] if x["segment_id"] == segment_id), None)
+        if segment is None:
+            fail(404, "segment_not_found", "找不到這一行逐字稿")
+        before = segment["speaker"]
+        segment["speaker"], segment["speaker_source"] = body.speaker, "nurse"
+        row.data = d
+        audit(
+            db,
+            sid,
+            "speaker_edit",
+            {"segment_id": segment_id, "before": before, "after": body.speaker},
+        )
+    await broadcast(sid, _speaker_event(segment), nurse_only=True)
+    _redraft_later(sid)
+    return {"segment_id": segment_id, "speaker": body.speaker, "speaker_source": "nurse"}
 
 
 @app.post("/sessions/{sid}/inputs")
@@ -686,9 +838,23 @@ async def socket(ws: WebSocket, sid: str, role: Literal["patient", "nurse"] = "n
                         length = transcription.get("duration") or heard[1]
                         data["audio_seconds"] = round(offset + length, 2)
                         row.data = data
-                    if text.strip():
+                    if SPEAKER_ROLES:  # #102: one line per Whisper segment, each judged on its own
+                        lines = [
+                            (
+                                part["text"],
+                                round(offset + part.get("start", 0), 2),
+                                round(offset + part.get("end", 0), 2),
+                            )
+                            for part in parts
+                            if part["text"].strip()
+                        ]
+                    elif text.strip():
                         start, end = round(offset + heard[0], 2), round(offset + heard[1], 2)
-                        await add_input(sid, text, role, start, end)
+                        lines = [(text, start, end)]
+                    else:
+                        lines = []
+                    if lines:
+                        await add_lines(sid, lines, role, recorded=True)
                 except (httpx.HTTPError, ValueError):
                     await ws.send_json(
                         {
