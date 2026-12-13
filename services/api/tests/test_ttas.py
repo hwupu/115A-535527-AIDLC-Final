@@ -116,3 +116,27 @@ def test_matched_level_lists_every_stricter_criterion_to_assess():
     assert len(r["to_assess"]) == 7
     assert all(c["level"] < 3 for c in r["to_assess"])
     assert {"休克", "意識程度改變(GCS9-13)"} <= {c["text"] for c in r["to_assess"]}
+
+
+# #143: codes must equal the 編碼 column of the official table, not a numbering of our own.
+def test_codes_match_the_official_table():
+    from app.ttas import COMPLAINTS
+
+    code_of = {
+        (complaint, text): code
+        for complaint, spec in COMPLAINTS.items()
+        for code, text, _, _ in spec["criteria"]
+    }
+    # Spot checks against 急診五級檢傷分類基準修正版（成人非外傷）.
+    assert code_of[("A0101", "無呼吸窘迫徵象")] == "A010116"
+    assert code_of[("A0103", "急性咳嗽，生命徵象正常")] == "A010310"
+    assert code_of[("A0202", "疑似心因性胸痛/胸悶")] == "A020210"
+    assert code_of[("A0202", "急性周邊輕度疼痛(<4)-肋膜性/胸壁")] == "A020220"
+    assert code_of[("A1302", "紫斑或瘀斑，病容明顯")] == "A130210"
+
+
+def test_the_source_names_the_version_and_the_official_page():
+    from app import ttas
+
+    assert "108.6.11" in ttas.__doc__
+    assert "https://dep.mohw.gov.tw/doma/cp-5037-57687-106.html" in ttas.__doc__
