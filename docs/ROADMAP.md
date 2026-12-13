@@ -90,4 +90,4 @@ Protect: B3/B4, C4/C5, E4, D2, and the boundary guard test (B8).
 - [x] GitHub Project, labels, milestones: see `docs/SCRUM.md`
 - [x] Branch protection on `main` (ruleset: PR + 1 approval, no force-push or deletion; TAs can see the repo, it is public)
 - [x] Issues for all items, with owner, sprint, size, epic (GitHub Project is the single source)
-- [ ] CP1 submission, cleaned interview notes (remove `[cite: 1]`)
+- [x] CP1 submission, cleaned interview notes (`[cite: 1]` removed; no further interviews, #48)
