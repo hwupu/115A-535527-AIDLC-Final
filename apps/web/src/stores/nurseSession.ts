@@ -8,6 +8,7 @@ import type {
   ReportFields,
   ServerMessage,
   SessionStatus,
+  Speaker,
   TranscriptSegment,
   TriageLevel,
   TtasReference,
@@ -30,6 +31,8 @@ const message = (e: unknown, fallback: string) => (e instanceof Error ? e.messag
 //  - the report cannot be saved while any field is still an AI 草稿, or while no level has been entered.
 export const useNurseSessionStore = defineStore("nurseSession", () => {
   const sessionId = ref<string | null>(null);
+  // #102: speaker roles switch from the api (off by default); when on, the nurse can correct each line.
+  const speakerRoles = ref(false);
   const visitNo = ref<string | null>(null);
   const status = ref<SessionStatus | null>(null);
   const segments = ref<TranscriptSegment[]>([]);
@@ -63,7 +66,13 @@ export const useNurseSessionStore = defineStore("nurseSession", () => {
 
   function applyServerMessage(m: ServerMessage) {
     switch (m.type) {
+      case "transcript.speaker": {
+        const seg = segments.value.find((x) => x.segment_id === m.segment_id);
+        if (seg) Object.assign(seg, { speaker: m.speaker, speaker_source: m.speaker_source });
+        break;
+      }
       case "transcript.segment": {
+
         const { type: _t, ...seg } = m;
         const i = segments.value.findIndex((s) => s.segment_id === seg.segment_id);
         if (i >= 0) segments.value[i] = seg;
@@ -107,6 +116,7 @@ export const useNurseSessionStore = defineStore("nurseSession", () => {
     selectedPath.value = null;
     confirmedAt.value = null;
     error.value = "";
+    speakerRoles.value = false;
   }
 
   function connect(id: string) {
@@ -129,6 +139,7 @@ export const useNurseSessionStore = defineStore("nurseSession", () => {
     flags.value = s.flags;
     confirmedAt.value = s.confirmed_at ?? null;
     triageLevel.value = s.triage_level ?? null; // only present once the nurse has saved it
+    speakerRoles.value = s.features?.speaker_roles ?? false;
     connect(id);
   }
 
@@ -232,6 +243,21 @@ export const useNurseSessionStore = defineStore("nurseSession", () => {
     await Promise.all(sectionDrafts(fields.value, section).map((def) => confirmField(def.path)));
   }
 
+  // #102: the nurse sets who said a line. Shown at once; restored if the api refuses.
+  async function setSpeaker(segmentId: string, speaker: Speaker) {
+    const id = sessionId.value;
+    const seg = segments.value.find((x) => x.segment_id === segmentId);
+    if (!id || !seg) return;
+    const before = { speaker: seg.speaker, speaker_source: seg.speaker_source };
+    Object.assign(seg, { speaker, speaker_source: "nurse" as const });
+    try {
+      await api.patchSpeaker(id, segmentId, speaker);
+    } catch (e) {
+      Object.assign(seg, before);
+      error.value = e instanceof Error ? e.message : "無法更新說話者";
+    }
+  }
+
   async function addNurseText(text: string): Promise<boolean> {
     const t = text.trim();
     if (!t || !sessionId.value) return false;
@@ -286,6 +312,6 @@ export const useNurseSessionStore = defineStore("nurseSession", () => {
     confirmedAt, busy, error,
     active, confirmed, drafts, blockers, canConfirm, highlight, reportText,
     applyServerMessage, startNew, open, openByVisitNo, leave, setConsent, startRecording, stopRecording, sendAudio, selectField,
-    editField, confirmField, confirmSection, addNurseText, setTriageLevel, confirmSession,
+    editField, confirmField, confirmSection, setSpeaker, speakerRoles, addNurseText, setTriageLevel, confirmSession,
   };
 });

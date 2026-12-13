@@ -282,6 +282,14 @@ export const mockClient: ApiClient = {
     return delay({ status: "no_complaint" as const, level: null, complaint: null, criterion: null, matched_complaints: [], to_assess: [], uses_drafts: false, note: "mock" });
   },
 
+  async patchSpeaker(sessionId, segmentId, speaker) {
+    const segment = get(sessionId).segments.find((x) => x.segment_id === segmentId);
+    if (!segment) throw new ApiError(404, "segment_not_found", "找不到這一行逐字稿");
+    segment.speaker = speaker;
+    segment.speaker_source = "nurse";
+    return delay({ segment_id: segmentId, speaker, speaker_source: "nurse" as const });
+  },
+
   async confirmSession(sessionId, body) {
     const s = get(sessionId);
     if (Object.values(s.fields).some((f) => f.status === "AI 草稿")) {
