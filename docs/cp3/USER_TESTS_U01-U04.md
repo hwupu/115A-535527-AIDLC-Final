@@ -166,6 +166,8 @@ by a measurement on recordings. Say so in the report.
 | Confirming 17–19 fields one by one (D's Q4) | One button per field | Confirm a whole section at once; vital signs, 量測禁忌, the wristband and the BP site stay one by one (PR #138) | Web tests |
 | Who said what is unclear (B's Q4) | One transcript block per recording, all labelled nurse | Speaker labels by content, which the nurse can correct (PR #155, behind a switch) | API and web tests. Live test: 4 of 6 lines right before the fixes in that PR |
 | Concern about several devices (A's Q5) | Not measured before | Load test, 1–4 devices recording at the same moment (PR #159) | 300 recordings, none failed |
+| On paper, A was unsure how to write down the vital signs and found the notation easy to misread; pulse and temperature were missing (baseline run 1) | Free handwriting, no fixed place per value | The tool drafts each vital sign into its own field from the spoken label (血壓, 脈搏, 血氧), and the nurse confirms each one | Tool run 1 (A): pulse and SpO₂ right; systolic BP drafted as 2 and corrected (see the first row). S03 has no temperature, so temperature is not tested |
+| On paper, C paused to convert the date of birth from 民國 to the Western year (baseline run 2) | Mental arithmetic (+1911) | The tool converts the 民國 year in code from the quote, not by the model (`services/llm/app/main.py`, `date_in`); the model had once miscounted 民國87 as 1997 | Unit test (`services/llm/tests/test_stub.py`). Both tool runs: 1958-03-09, right |
 | Paper took 8:05 and 6:51; re-entry was about 40 % of it (baseline) | The paper record is typed in again | The tool drafts from the conversation, so nothing is typed twice | Tool runs: 5:02 and 3:28 (−38 % and −50 %) |
 
 ### Not fixed (say so in the report)

@@ -84,8 +84,12 @@ Checked against the final saved record in the system (`✓` correct, `✗` wrong
 - **Run 1 (U01 + U02)**:
   - **Safety finding (vital signs / contraindications / TOCC omitted or wrong)**: **Yes** — omitted fields #11 (脈搏), #13 (體溫), and #15 (陪同). Both pulse and body temperature are critical vital signs.
   - **Transcription errors (written on paper but lost/mistyped during system entry)**: None (the fields were omitted during the initial interview/paper note-taking).
-  - **General observation**: None.
+  - **General observation** (added by the facilitator on 2026-12-13): U01 hesitated over how to write down the
+    blood pressure, pulse, SpO₂ and the other vital signs on paper, and said the way they are written is easy to
+    misread. Pulse and temperature are the two vital signs missing from this record.
 - **Run 2 (U03 + U04)**:
+  - **General observation** (added by the facilitator on 2026-12-13): U03 hesitated for a moment when converting
+    the date of birth from the 民國 year to the Western year. The final date was right (1998-05-14).
   - **Safety finding (vital signs / contraindications / TOCC omitted or wrong)**: **No** (all 16 fields accurate).
   - **Transcription errors (written on paper but lost/mistyped during system entry)**: None.
   - **Qualitative interview notes (from U04 clinical discussion)**:

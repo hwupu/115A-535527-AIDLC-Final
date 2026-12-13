@@ -52,3 +52,12 @@ facilitator's data from the runs.
 - Recorded in both files. The shared question order is now described as following the list, and the list is a limit
   (the runs measure recording and confirming, not deciding what to ask).
 - Corrected the baseline: the blood-pressure arm was said (「血壓量右手」); the AI did not draft it.
+
+## Follow-up (same day): facilitator observations on paper
+- The PO added two observations from the paper baseline (12-11), recalled on 12-13:
+  - U01 hesitated over how to write the vital signs and said the notation is easy to misread;
+  - U03 paused converting the 民國 year of birth.
+- Recorded in `BASELINE_TEST_FORM_FILLED.md`, marked as added on 12-13.
+- Two rows added to the §4 table, each linked to how the tool handles it, with tests and tool-run results checked:
+  - vitals: one field per value;
+  - date of birth: `date_in` converts the 民國 year in code.
