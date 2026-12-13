@@ -355,3 +355,92 @@ def test_v5_spo2_spoken_as_percent(span, expected):
     from app.main import vital_number
 
     assert vital_number("measurement.vitals.spo2", span) == expected
+
+
+# #102: who said each transcript line, judged from content; unsure means unknown, never a guess.
+def test_speakers_keeps_allowed_roles_and_defaults_to_unknown(monkeypatch):
+    monkeypatch.setattr("app.main.MODEL", "gemma4:e4b")  # a model measured for speakers
+    reply = {
+        "speakers": [
+            {"id": "1", "speaker": "nurse"},
+            {"id": "2", "speaker": "patient"},
+            {"id": "3", "speaker": "doctor"},  # not an allowed role
+            {"id": "9", "speaker": "family"},  # no such line
+        ]
+    }
+    monkeypatch.setattr("app.main.generate_speakers", lambda lines: json.dumps(reply))
+    body = {
+        "lines": [
+            {"id": "1", "text": "哪裡不舒服？"},
+            {"id": "2", "text": "我今天喘到走不動"},
+            {"id": "3", "text": "好"},
+            {"id": "4", "text": "我媽從昨天開始咳嗽"},
+        ]
+    }
+    res = client.post("/speakers", json=body).json()
+    assert res["speakers"] == {"1": "nurse", "2": "patient", "3": "unknown", "4": "unknown"}
+    assert res["metadata"]["prompt_version"] == "speakers-v2"
+
+
+def test_speakers_with_no_lines_skips_the_model(monkeypatch):
+    def boom(lines):
+        raise AssertionError("model called")
+
+    monkeypatch.setattr("app.main.generate_speakers", boom)
+    assert client.post("/speakers", json={"lines": []}).json()["speakers"] == {}
+
+
+def test_speakers_model_down_is_a_503(monkeypatch):
+    monkeypatch.setattr("app.main.MODEL", "gemma4:e4b")  # a model measured for speakers
+
+    def refuse(url, **kwargs):
+        raise httpx.ConnectError("connection refused", request=httpx.Request("POST", url))
+
+    monkeypatch.setattr("app.main.httpx.post", refuse)
+    res = client.post("/speakers", json={"lines": [{"id": "1", "text": "嗯"}]})
+    assert res.status_code == 503
+
+
+def test_speakers_asks_ollama_for_the_role_schema(monkeypatch):
+    from app.main import SPEAKER_SCHEMA, generate_speakers
+
+    sent = fake_ollama(monkeypatch, ["completion"])
+    generate_speakers([{"id": "1", "text": "血壓158"}])
+    assert sent["body"]["format"] == SPEAKER_SCHEMA
+    roles = SPEAKER_SCHEMA["properties"]["speakers"]["items"]["properties"]["speaker"]["enum"]
+    assert roles == ["nurse", "patient", "family", "unknown"]
+    assert "血壓158" in sent["body"]["messages"][1]["content"]
+
+
+# #102, after the first measurement: the model labelled one-word replies ("沒有。", "都可以。")
+# although the prompt said unknown, so a reply that short is unknown in code, whatever the model.
+def test_speakers_very_short_replies_are_unknown_in_code(monkeypatch):
+    monkeypatch.setattr("app.main.MODEL", "gemma4:e4b")  # a model measured for speakers
+    reply = {
+        "speakers": [
+            {"id": "1", "speaker": "patient"},
+            {"id": "2", "speaker": "family"},
+            {"id": "3", "speaker": "patient"},
+        ]
+    }
+    monkeypatch.setattr("app.main.generate_speakers", lambda lines: json.dumps(reply))
+    body = {
+        "lines": [
+            {"id": "1", "text": "沒有。"},
+            {"id": "2", "text": "都可以"},
+            {"id": "3", "text": "沒有，我都在新竹。"},
+        ]
+    }
+    res = client.post("/speakers", json=body).json()
+    assert res["speakers"] == {"1": "unknown", "2": "unknown", "3": "patient"}
+    assert res["metadata"]["prompt_version"] == "speakers-v2"
+
+
+# #102: gemma3:1b labelled a home temperature as the nurse's in the measurement, so only measured
+# models may label speakers; any other model is refused and the api keeps every line unknown.
+def test_speakers_refused_for_a_model_that_was_not_measured(monkeypatch):
+    monkeypatch.setattr("app.main.MODEL", "gemma3:1b")
+    monkeypatch.setattr("app.main.generate_speakers", lambda lines: '{"speakers": []}')
+    res = client.post("/speakers", json={"lines": [{"id": "1", "text": "我在家量體溫39度"}]})
+    assert res.status_code == 409
+    assert "gemma3:1b" in res.json()["detail"]

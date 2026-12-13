@@ -1,0 +1,208 @@
+[
+ {
+  "id": "S01",
+  "note": "flu-like, patient alone",
+  "lines": [
+   {
+    "speaker": "nurse",
+    "text": "今天哪裡不舒服，為什麼來急診？"
+   },
+   {
+    "speaker": "patient",
+    "text": "發燒燒了一天一夜，吃退燒藥退不下來，全身痠痛。"
+   },
+   {
+    "speaker": "patient",
+    "text": "咳嗽有一點痰，喉嚨很痛。"
+   },
+   {
+    "speaker": "nurse",
+    "text": "什麼時候開始的？"
+   },
+   {
+    "speaker": "patient",
+    "text": "昨天晚上開始發燒。"
+   },
+   {
+    "speaker": "patient",
+    "text": "今天早上在家量耳溫三十八度四。"
+   },
+   {
+    "speaker": "nurse",
+    "text": "有沒有喘或胸悶？"
+   },
+   {
+    "speaker": "patient",
+    "text": "沒有。"
+   },
+   {
+    "speaker": "nurse",
+    "text": "最近兩個月有出國或去哪裡玩嗎？"
+   },
+   {
+    "speaker": "patient",
+    "text": "沒有，我都在新竹。"
+   },
+   {
+    "speaker": "nurse",
+    "text": "你做什麼工作？"
+   },
+   {
+    "speaker": "patient",
+    "text": "國小老師，我們班這禮拜有四五個小朋友請病假，聽說是流感。"
+   },
+   {
+    "speaker": "nurse",
+    "text": "兩隻手都可以量血壓嗎？"
+   },
+   {
+    "speaker": "patient",
+    "text": "都可以。"
+   },
+   {
+    "speaker": "nurse",
+    "text": "血壓一百二十二，八十，脈搏九十二，血氧九十七，耳溫三十八點五。"
+   },
+   {
+    "speaker": "nurse",
+    "text": "有家人陪你來嗎？"
+   },
+   {
+    "speaker": "patient",
+    "text": "沒有，我自己來。"
+   }
+  ]
+ },
+ {
+  "id": "S03",
+  "note": "dialysis patient, short of breath",
+  "lines": [
+   {
+    "speaker": "nurse",
+    "text": "哪裡不舒服？"
+   },
+   {
+    "speaker": "patient",
+    "text": "我今天喘到走不動，腳也腫起來。"
+   },
+   {
+    "speaker": "patient",
+    "text": "昨天沒有去洗腎，因為感冒不舒服。"
+   },
+   {
+    "speaker": "nurse",
+    "text": "有沒有發燒咳嗽？"
+   },
+   {
+    "speaker": "patient",
+    "text": "沒有發燒，但是有一點咳嗽，躺著比較喘。"
+   },
+   {
+    "speaker": "nurse",
+    "text": "兩個月內有出國嗎？"
+   },
+   {
+    "speaker": "patient",
+    "text": "沒有。"
+   },
+   {
+    "speaker": "nurse",
+    "text": "兩隻手都可以量血壓嗎？"
+   },
+   {
+    "speaker": "patient",
+    "text": "左手不行，我左手有洗腎的瘻管。"
+   },
+   {
+    "speaker": "nurse",
+    "text": "好，那我們量右手，左手幫你戴禁止治療的手圈。"
+   },
+   {
+    "speaker": "nurse",
+    "text": "血壓一百五十八，九十二，脈搏八十八，血氧九十三。"
+   },
+   {
+    "speaker": "nurse",
+    "text": "出生年月日？"
+   },
+   {
+    "speaker": "patient",
+    "text": "民國四十七年三月九日。"
+   },
+   {
+    "speaker": "nurse",
+    "text": "今天有人陪你來嗎？"
+   },
+   {
+    "speaker": "patient",
+    "text": "兒子在外面停車。"
+   },
+   {
+    "speaker": "patient",
+    "text": "我拿拐杖還可以，但是今天喘，給我輪椅好了。"
+   }
+  ]
+ },
+ {
+  "id": "S04",
+  "note": "older patient, daughter answers for her",
+  "lines": [
+   {
+    "speaker": "nurse",
+    "text": "阿嬤哪裡不舒服？"
+   },
+   {
+    "speaker": "patient",
+    "text": "胸口悶悶的，大概兩個小時了。"
+   },
+   {
+    "speaker": "family",
+    "text": "她還一直冒冷汗，左邊肩膀也說痠痛。"
+   },
+   {
+    "speaker": "nurse",
+    "text": "有沒有發燒或咳嗽？"
+   },
+   {
+    "speaker": "family",
+    "text": "沒有。"
+   },
+   {
+    "speaker": "nurse",
+    "text": "有什麼慢性病嗎？"
+   },
+   {
+    "speaker": "family",
+    "text": "高血壓和糖尿病，有在吃藥。"
+   },
+   {
+    "speaker": "nurse",
+    "text": "兩隻手都可以量血壓嗎？"
+   },
+   {
+    "speaker": "patient",
+    "text": "都可以。"
+   },
+   {
+    "speaker": "nurse",
+    "text": "血壓一百八十五，一百，脈搏一百零二，血氧九十六，體溫三十六點八。"
+   },
+   {
+    "speaker": "nurse",
+    "text": "阿嬤生日是什麼時候？"
+   },
+   {
+    "speaker": "family",
+    "text": "民國三十九年八月二十日。"
+   },
+   {
+    "speaker": "nurse",
+    "text": "是坐輪椅進來的嗎？"
+   },
+   {
+    "speaker": "family",
+    "text": "對，我們用輪椅推進來的。"
+   }
+  ]
+ }
+]

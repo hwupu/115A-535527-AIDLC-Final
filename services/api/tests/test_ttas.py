@@ -85,7 +85,8 @@ def test_confirm_records_reference_beside_the_nurses_level_and_never_sets_it():
     assert client.get(f"/sessions/{sid}/report").json()["triage_level"] == 2
     events = client.get(f"/sessions/{sid}/audit").json()
     level = next(e for e in events if e["type"] == "level_entered")
-    assert level["payload"] == {"triage_level": 2, "ttas_reference_level": 3}
+    assert level["payload"]["triage_level"] == 2
+    assert level["payload"]["ttas_reference_level"] == 3
 
 
 def test_no_level_while_an_input_is_an_unconfirmed_ai_draft():
@@ -140,3 +141,54 @@ def test_the_source_names_the_version_and_the_official_page():
 
     assert "108.6.11" in ttas.__doc__
     assert "https://dep.mohw.gov.tw/doma/cp-5037-57687-106.html" in ttas.__doc__
+
+
+# #141: a complaint the patient denies is not matched ("發燒，沒有喘" is fever only).
+def test_denied_complaints_are_not_matched():
+    def codes(text):
+        return [c["code"] for c in reference(text, {})["matched_complaints"]]
+
+    assert codes("發燒，沒有喘") == ["A1302"]
+    assert codes("喘，無發燒") == ["A0101"]
+    assert codes("不喘，咳嗽") == ["A0103"]
+    assert codes("咳嗽，否認胸痛、發燒") == ["A0103"]  # the denial covers the whole list
+    assert codes("沒有胸痛或胸悶，喘") == ["A0101"]
+    assert reference("沒有發燒", vitals(temp_c=41.5))["status"] == "unknown_complaint"
+
+
+def test_negation_does_not_reach_past_other_words():
+    def codes(text):
+        return [c["code"] for c in reference(text, {})["matched_complaints"]]
+
+    assert codes("沒有發燒很喘") == ["A0101"]  # 喘 is not denied
+    assert codes("胸口不舒服、喘") == ["A0101"]
+    assert codes("吸不到氣") == ["A0101"]  # the synonym itself contains 不
+    assert codes("喘不過氣，咳嗽不止") == ["A0101", "A0103"]
+    assert codes("發燒，沒有喘，但是又喘起來") == ["A0101", "A1302"]  # one plain mention is enough
+
+
+# #142: the audit keeps what the reference rested on.
+def test_level_entered_records_table_version_rule_and_input_status():
+    from app.ttas import TABLE_VERSION
+
+    sid = client.post("/sessions", json={"created_by": "nurse"}).json()["session_id"]
+    client.patch(f"/sessions/{sid}/fields", json={"path": "chief_complaint", "value": "喘"})
+    client.patch(f"/sessions/{sid}/fields", json={"path": "measurement.vitals.spo2", "value": 93})
+    client.post(f"/sessions/{sid}/claim")
+    client.post(f"/sessions/{sid}/confirm", json={"triage_level": 2})
+    events = client.get(f"/sessions/{sid}/audit").json()
+    payload = next(e for e in events if e["type"] == "level_entered")["payload"]
+    assert payload["triage_level"] == 2 and payload["ttas_reference_level"] == 3
+    assert payload["ttas_table_version"] == TABLE_VERSION
+    assert "108.6.11" in TABLE_VERSION
+    assert payload["ttas_status"] == "matched"
+    assert payload["ttas_complaint_code"] == "A0101"
+    assert payload["ttas_criterion_code"] == "A010110"  # 輕度呼吸窘迫(92-94%)
+    assert payload["ttas_inputs"]["chief_complaint"]["value"] == "喘"
+    assert payload["ttas_inputs"]["measurement.vitals.spo2"]["value"] == 93
+    assert payload["ttas_inputs"]["measurement.vitals.spo2"]["status"]
+    assert set(payload["ttas_inputs"]) == {
+        "chief_complaint",
+        "measurement.vitals.spo2",
+        "measurement.vitals.temp_c",
+    }
