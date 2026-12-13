@@ -7,8 +7,11 @@ import io
 import json
 import os
 import re
+import subprocess
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
+from pathlib import Path
 from typing import Literal
 from uuid import uuid4
 
@@ -33,6 +36,30 @@ def now():
 
 def fail(status, code, message):
     raise HTTPException(status, {"code": code, "message": message})
+
+
+@lru_cache
+def git_commit():
+    """The code version for run records (#17): GIT_COMMIT from the image build, else git itself.
+
+    Run from a checkout (tests, eval scripts) it reads git; "+dirty" marks uncommitted changes.
+    Without either it is "uncommitted", so a record never claims a version it did not run.
+    """
+    if os.getenv("GIT_COMMIT"):
+        return os.environ["GIT_COMMIT"]
+    here = Path(__file__).parent
+    try:
+        commit = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"], cwd=here, capture_output=True, text=True
+        )
+        status = subprocess.run(
+            ["git", "status", "--porcelain"], cwd=here, capture_output=True, text=True
+        )
+    except OSError:
+        return "uncommitted"
+    if commit.returncode != 0:
+        return "uncommitted"
+    return commit.stdout.strip() + ("+dirty" if status.stdout.strip() else "")
 
 
 @app.exception_handler(HTTPException)
@@ -174,10 +201,13 @@ def session(sid: str):
         return get(db, sid).data
 
 
+TTAS_INPUTS = ("chief_complaint", "measurement.vitals.spo2", "measurement.vitals.temp_c")
+
+
 def ttas_for(d):
     """TTAS reference from the current fields, flagging whether it rests on AI drafts."""
     fields = d["fields"]
-    used = ["chief_complaint", "measurement.vitals.spo2", "measurement.vitals.temp_c"]
+    used = TTAS_INPUTS
     values = {p: fields.get(p, {}).get("value") for p in used}
     result = ttas_reference(values["chief_complaint"], values)
     result["uses_drafts"] = any(fields.get(p, {}).get("status") == "AI 草稿" for p in used)
@@ -386,11 +416,25 @@ async def confirm(sid: str, body: Confirm):
                 fail(409, "drafts_unconfirmed", "仍有 AI 草稿未確認")
             d.update(status="confirmed", confirmed_at=now(), triage_level=body.triage_level)
             row.data = d
+            ttas = ttas_for(d)
+            # #142: what the reference rested on: table version, rule, and each input's status.
+            inputs = {
+                p: {k: d["fields"].get(p, {}).get(k) for k in ("value", "status")}
+                for p in TTAS_INPUTS
+            }
             audit(
                 db,
                 sid,
                 "level_entered",
-                {"triage_level": body.triage_level, "ttas_reference_level": ttas_for(d)["level"]},
+                {
+                    "triage_level": body.triage_level,
+                    "ttas_reference_level": ttas["level"],
+                    "ttas_status": ttas["status"],
+                    "ttas_table_version": ttas["table_version"],
+                    "ttas_complaint_code": (ttas["complaint"] or {}).get("code"),
+                    "ttas_criterion_code": (ttas["criterion"] or {}).get("code"),
+                    "ttas_inputs": inputs,
+                },
             )
             audit(db, sid, "report_confirmed", {})
             return {"confirmed_at": d["confirmed_at"]}
@@ -562,7 +606,7 @@ def export(rid: str, format: Literal["json", "csv"] = "json"):
             "model": "not_run",
             "prompt_version": "not_run",
             "whisper_model": "not_run",
-            "git_commit": os.getenv("GIT_COMMIT", "uncommitted"),
+            "git_commit": git_commit(),
         }
         metadata.update(s.get("inference", {}))
         if format == "json":
