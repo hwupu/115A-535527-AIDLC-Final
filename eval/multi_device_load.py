@@ -10,7 +10,7 @@ A device keeps its session across rounds, so its transcript grows as in a real i
 Sessions are deleted at the end. Recordings stay local (evidence/stt-audio/, gitignored).
 
 Run against a running stack, from services/api:
-  uv run python ../../eval/load_test.py --api http://127.0.0.1:18000 --devices 1 2 3 4
+  uv run python ../../eval/multi_device_load.py --api http://127.0.0.1:18000 --devices 1 2 3 4
 """
 import argparse
 import asyncio

@@ -1,6 +1,6 @@
 # Several devices recording at the same time (#100)
 
-`eval/load_test.py` on 2026-12-13, against the workstation demo: speaker roles (#102, at 8e17a5f), whisper
+`eval/multi_device_load.py` on 2026-12-13, against the workstation demo: speaker roles (#102, at 8e17a5f), whisper
 medium, gemma4:e4b on Ollama, one RTX 3090 that another user's workload was also using (79 % busy between runs).
 Each simulated device is a nurse session with its own WebSocket, as the browser opens it. In each of 5 rounds,
 every device sends one recording at the same moment, so this is the worst case. A device keeps its session
@@ -14,7 +14,7 @@ Times are from the moment the audio is sent:
 - **draft**: the AI draft has been updated.
 
 p95 is the nearest-rank value; with 5 to 20 recordings per row it is close to the slowest one.
-All rows: `results.jsonl`; all tables: `report.txt` (`eval/load_test.py --out <file> --report`).
+All rows: `results.jsonl`; all tables: `report.txt` (`eval/multi_device_load.py --out <file> --report`).
 
 ## Result: normal setup (STT on the GPU, speaker roles on), three runs
 

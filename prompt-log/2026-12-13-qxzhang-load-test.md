@@ -8,7 +8,7 @@
 「#100 多裝置負載測試幫我做掉」
 
 ## Output summary
-- `eval/load_test.py`: N nurse sessions, each with its own WebSocket, send one recording at the same moment, 5 rounds.
+- `eval/multi_device_load.py`: N nurse sessions, each with its own WebSocket, send one recording at the same moment, 5 rounds.
   It times the transcript, the speaker labels and the draft from the moment the audio is sent. `--report` prints the
   tables from a saved jsonl.
 - Ran it on the workstation demo in five setups: STT on the GPU (three times; the third at the PO's request, after checking no one else was using the GPU), speaker roles off, `OLLAMA_NUM_PARALLEL=4`,

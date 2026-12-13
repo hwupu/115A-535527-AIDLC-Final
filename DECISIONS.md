@@ -8,7 +8,7 @@ Entry format: Status, Context, Decision, Consequences, Decided by. New entries g
 ## 2026-12-13 — Several devices at once: keep the STT lock and one Ollama request at a time (#100)
 - Status: accepted (PO 張棨翔, 2026-12-13)
 - Context: a tester outside the team asked whether several devices at once would overload the system (#101), and
-  the booth will have visitors on more than one device. `eval/load_test.py` sent recordings from 1 to 4 devices at
+  the booth will have visitors on more than one device. `eval/multi_device_load.py` sent recordings from 1 to 4 devices at
   the same moment to the workstation demo (`docs/cp3/evidence/load-test-2026-12-13/`, 300 recordings, none
   failed).
 - Decision: no code change. Keep Whisper's `INFERENCE_LOCK` and Ollama's default of one request at a time. On the
