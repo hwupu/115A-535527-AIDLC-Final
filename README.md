@@ -4,7 +4,7 @@
 
 ## 🚀 快速開始（demo）
 
-需求：Git、Node.js 24 與 pnpm、Python 3.12 與 [uv](https://docs.astral.sh/uv/getting-started/installation/)，以及已啟動的 [Ollama](https://ollama.com/download)。第一次安裝和下載模型需要網路，之後在本機推論，不需要雲端 API 或金鑰。
+需求：Git、Node.js 24 與 pnpm（`corepack enable` 會裝好 repo 指定的版本）、Python 3.12 與 [uv](https://docs.astral.sh/uv/getting-started/installation/)，以及已啟動的 [Ollama](https://ollama.com/download)。第一次安裝和下載模型需要網路，之後在本機推論，不需要雲端 API 或金鑰。
 
 1. Clone 本 repo 並進入目錄。
 2. 啟動 Ollama，執行 `ollama pull gemma3:1b`（預設模型；有 GPU 的工作站正式測試用 `gemma4:e4b`）。
@@ -12,11 +12,11 @@
    - macOS／Linux：`./scripts/start.sh --setup`
    - Windows PowerShell：`./scripts/start.ps1 -Setup`
 
-   之後啟動可省略 `--setup`／`-Setup`。終端保持開啟，Ctrl+C 會停止全部服務。
+   之後啟動可省略 `--setup`／`-Setup`。終端保持開啟，Ctrl+C 會停止全部服務。腳本固定用 5173、8000～8002 埠；被占用時腳本會停下來，請先關掉占用的程式，或改用下面的 Docker（埠號可在 `.env` 改）。
 4. 開啟 http://localhost:5173 。
 
 **主要任務（兩個人一起用，只用虛構案例）：**
-1. 護理師：選「開始新的問診」，同意錄音後說一段話，例如「從昨天開始發燒，咳嗽，沒有旅遊史」，然後停止。錄音停止後才會轉成文字。語音不清楚時，可以直接在逐字稿欄輸入文字。
+1. 護理師：選「開始新的問診」，同意錄音後說一段話，例如「從昨天開始發燒，咳嗽，沒有旅遊史」，然後停止。短的錄音在停止後轉成文字；較長的錄音會在停頓處分段，邊講邊轉。語音不清楚時，可以直接在逐字稿欄輸入文字。
 2. 等 AI 草稿出現，點來源核對每個欄位，錯的就改，逐欄確認。**檢傷級數由護理師自己選。**
 3. 醫師：另一個人用不同的瀏覽器（或無痕視窗）開醫師畫面。護理師確認前看不到報告；確認後看得到同一份報告，而且不能編輯。
 
@@ -24,7 +24,7 @@
 
 ### 其他啟動方式
 
-- **Docker：** 先 `cp .env.example .env`（裡面的 `COMPOSE_PROFILES=dev` 決定啟動哪個前端），再 `docker compose up --build`（會自己啟動 Ollama 並下載模型）。有 NVIDIA GPU 的機器再加上 `docker-compose.gpu.yml`（見 `.env.example`）。`COMPOSE_PROFILES=demo docker compose up --build` 用建置後的前端（nginx）。
+- **Docker：** 先 `cp .env.example .env`（裡面的 `COMPOSE_PROFILES=dev` 決定啟動哪個前端），再 `docker compose up --build`（會自己啟動 Ollama 並下載模型）。埠被占用時，在 `.env` 改 `WEB_PORT`、`API_PORT`、`STT_PORT`、`LLM_PORT`，網頁就開 `http://localhost:<WEB_PORT>`。有 NVIDIA GPU 的機器再加上 `docker-compose.gpu.yml`（見 `.env.example`）。`COMPOSE_PROFILES=demo docker compose up --build` 用建置後的前端（nginx）。
 - **手動逐一啟動：** `pnpm install --frozen-lockfile`；在每個服務目錄執行 `uv sync --locked`；在 `services/api` 執行 `uv run alembic upgrade head`。再分別開終端：在 `services/api`、`services/stt`、`services/llm` 執行 `uv run uvicorn app.main:app --host 127.0.0.1 --port <埠>`（8000、8001、8002；api 要評估工具時設 `EVAL_MODE=1`）。前端：設定 `VITE_API_MOCK=0` 後執行 `pnpm --filter web dev --host 127.0.0.1`。
 - **只開發前端：** `VITE_API_MOCK=1 pnpm dev`，使用記憶體中的假 API，不需要後端。
 
