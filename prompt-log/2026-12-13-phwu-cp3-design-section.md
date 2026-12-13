@@ -33,3 +33,14 @@ improve; make the file ready to copy into the report; leave the pre-PDF checks w
 - Update (same day): after PRs #155 and #159 merged, 2.4 now says speaker roles are built but off by default
   (with the measured models), and states the load-test design result (300 recordings from 1–4 devices, none
   failed; at most 3 devices record at once). Latency numbers are left to the Evaluation section.
+
+## Update (same day): review by 張棨翔 on PR #166
+- Asked: "yes" (apply the review's seven points).
+- Changed in `02-design.md`, checked against `docs/cp3/USER_TESTS_U01-U04.md` and `BASELINE_TEST_FORM_FILLED.md`:
+  - 2.3: the missing field is the BP site, not 量測禁忌, which was right in both runs; why it was missed.
+  - 2.3: the 117 s and 51 s wait is counted from when the transcript appeared.
+  - 2.2, 2.3, 2.5: the disabled record button that gave no reason (#167).
+  - 2.2: the 5/5 rating includes the two who played the patient.
+  - 2.3: the nurse-screen user had a question list; the paper baseline and the 民國 year pause (principle 2).
+  - 2.4: the missing BP site removed from the section-confirm row and listed as a known gap; PR #156 merged as not
+    adopted.
