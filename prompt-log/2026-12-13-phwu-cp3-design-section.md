@@ -2,7 +2,7 @@
 - Date: 2026-12-13
 - Author: 吳普軒 (hwupu)
 - Tool / model: Claude Code / Claude Opus 5.5
-- PR: (pending)
+- PR: #166
 
 ## Prompt
 "Let's do #149": draft the CP3 Design section in `docs/cp3/DESIGN.md` from the repo's sources. Follow-ups: add the
