@@ -6,7 +6,7 @@ Update this line via PR at every handover. Week 9 (劉順松) now has a retrospe
 Entry format: Status, Context, Decision, Consequences, Decided by. New entries go at the top of the 2026-11 block.
 
 ## 2026-12-13 — Several devices at once: keep the STT lock and one Ollama request at a time (#100)
-- Status: proposed; the PO confirms in the PR
+- Status: accepted (PO 張棨翔, 2026-12-13)
 - Context: a tester outside the team asked whether several devices at once would overload the system (#101), and
   the booth will have visitors on more than one device. `eval/load_test.py` sent recordings from 1 to 4 devices at
   the same moment to the workstation demo (`docs/cp3/evidence/load-test-2026-12-13/`, 250 recordings, none
@@ -20,7 +20,7 @@ Entry format: Status, Context, Decision, Consequences, Decided by. New entries g
   p95 with 4 devices: 8.3 s off, 10 to 15 s on), which informs the 12/18 decision on `SPEAKER_ROLES`. Whisper stays
   on the CPU until the stt container restarts. Retrying the GPU, or showing the device in `/health`, would be a
   separate ticket.
-- Decided by: 張棨翔 (PO), to confirm
+- Decided by: 張棨翔 (PO)
 
 ## 2026-12-10 — Long recordings go to STT in parts, cut at pauses (#112)
 - Status: accepted (PO 張棨翔); implemented in the #112 PR
