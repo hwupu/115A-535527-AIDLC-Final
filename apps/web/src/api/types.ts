@@ -30,7 +30,9 @@ export type TriageLevel = 1 | 2 | 3 | 4 | 5;
 // intake: patient entering; ready: intake finished, waiting for the nurse; in_progress: nurse working.
 export type SessionStatus = "intake" | "ready" | "in_progress" | "confirmed";
 
-export type Speaker = "patient" | "nurse";
+// family and unknown appear only with speaker roles on (#102); otherwise the speaker is the device.
+export type Speaker = "patient" | "nurse" | "family" | "unknown";
+export type SpeakerSource = "ai" | "nurse" | "pending" | null; // pending: the AI is still judging
 
 export interface TranscriptSegment {
   segment_id: string;
@@ -40,6 +42,7 @@ export interface TranscriptSegment {
   end: number;
   final: boolean;
   source?: "patient_input"; // set for text/voice the patient entered on their own screen
+  speaker_source?: SpeakerSource; // #102: who set the speaker (the AI, or the nurse who corrected it)
 }
 
 export interface Session {
@@ -51,6 +54,7 @@ export interface Session {
   flags: Flag[];
   confirmed_at?: string;
   triage_level?: TriageLevel; // the nurse's own entry, present once confirmed
+  features?: { speaker_roles: boolean }; // #102 switch, off by default
 }
 
 // What the physician reads: only available after the nurse confirmed. Read-only.
@@ -124,6 +128,7 @@ export type ClientMessage =
 
 export type ServerMessage =
   | ({ type: "transcript.segment" } & TranscriptSegment)
+  | { type: "transcript.speaker"; segment_id: string; speaker: Speaker; speaker_source: SpeakerSource }
   | { type: "field.update"; path: string; value: unknown; status: FieldStatus; source_span: string | null; source: FieldSource }
   | { type: "recording.state"; recording: boolean; by: Role }
   | { type: "flags.update"; flags: Flag[] }

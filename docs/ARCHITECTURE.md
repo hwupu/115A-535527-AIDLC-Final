@@ -1,149 +1,189 @@
-# Architecture Plan (Draft Proposal)
+# Architecture
 
-Status: **proposal for 張棨翔 (backend/LLM lead) and the team to confirm** (FastAPI is decided). Nothing here is
-decided until it appears in `DECISIONS.md`. Items marked TBD depend on spikes A1/B2.
-Item IDs (A1, B2, ...) refer to issues on the GitHub Project board.
-This file is the starting point for F5 (`docs/architecture.md` in S2).
+How the system is built, how to run it and how to debug it. Current as of 2026-12-13: `main` plus the open PRs
+marked "(PR #n)". Remove the marks once they are merged. Why each choice was made: `DECISIONS.md`. What the
+product does and its results: `docs/cp3/report/01-technical.md`. Screens and flows: [`frontend/`](frontend/).
 
-Frontend details (personas, flows, `apps/web` structure, proposed API for patient, physician and admin screens): [`frontend/`](frontend/).
+## 1. Constraints
 
-## 1. Goals and constraints
-
-- Web app only (desktop or tablet browser at the triage station). No native app.
-- Nurse stays hands-free: speech in, editable draft out.
-- Human–AI boundary: the AI never produces a triage level or advice, and never writes to a real HIS. Empty (`未提及`) beats invented.
-- Local inference; simulated data only; audio not stored by default.
-- `docker compose up` starts everything. An offline fallback (recorded audio fixtures) exists for demos.
-- Traceability: every AI field carries a `source_span` the nurse can check.
+- A web app in the browser; there is no native app. The nurse records on the nurse screen after the patient
+  consents.
+- **The AI never decides 檢傷級數** and gives no advice. A rule table in code may show a TTAS reference level next
+  to the picker. The rule table is not the model, and the level is never selected for the nurse
+  (`services/api/app/ttas.py`).
+- Local models only: no patient speech or text leaves the machine. Simulated data only. Audio is decoded in memory
+  and not stored.
+- Every AI field quotes the transcript (`source_span`), and code checks the quote. A value without support stays
+  「未提及」.
 
 ## 2. Components
 
 ```
-┌──────────── Browser (apps/web, Vue 3) ────────────┐
-│ Recorder (MediaRecorder) · Transcript panel       │
-│ Draft form (per-field status) · Physician view    │
-└───────────┬──────────────────────▲────────────────┘
-   audio chunks (WebSocket)        │ transcript + draft events
-┌───────────▼──────────────────────┴────────────────┐
-│ services/api (FastAPI)                       │
-│ session lifecycle · WebSocket hub · orchestration │
-│ schema validation · boundary guard · audit log    │──▶ SQLite (sessions, fields, audit events)
-└───────┬─────────────────────────────┬─────────────┘
-        │ HTTP/gRPC (TBD)             │ HTTP
-┌───────▼────────┐            ┌───────▼─────────────┐
-│ services/stt   │            │ services/llm        │
-│ Whisper        │            │ Ollama (Gemma)      │
-└────────────────┘            └─────────────────────┘
+ browser: apps/web (Vue 3, Vite, Pinia, Tailwind)
+   /patient  /nurse  /doctor  /doctor/:id  /admin
+      │  REST /api/...            ▲ WebSocket /api/sessions/{id}/ws
+      │  audio parts (binary)     │ transcript.segment, field.update, status, error ...
+ ┌────▼───────────────────────────┴───────────────────────────┐
+ │ services/api (FastAPI)                                     │
+ │ sessions · WebSocket hub · checks on AI fields · audit log  │──▶ SQLite: sessions, audit_events, runs
+ │ TTAS reference (rule table)                                │
+ └────────┬─────────────────────────────────┬─────────────────┘
+          │ POST /transcribe (HTTP)         │ POST /extract (HTTP)
+ ┌────────▼──────────────┐       ┌──────────▼─────────────────┐
+ │ services/stt          │       │ services/llm               │──▶ Ollama (gemma3:1b / gemma4:e4b)
+ │ faster-whisper,       │       │ prompt v5 + JSON Schema,   │
+ │ OpenCC s2twp, hints   │       │ value tidy-up, guard       │
+ └───────────────────────┘       └────────────────────────────┘
 ```
 
-| Component | Responsibility | Does not do |
+| Component | Does | Does not |
 |---|---|---|
-| `apps/web` | capture audio, show transcript, editable draft, status per field, confirm/export, physician read-only view, evaluation mode | decide anything clinical; call stt/llm directly |
-| `services/api` | owns sessions and state; routes audio to stt; builds the LLM request; validates and repairs LLM JSON; enforces the boundary guard; writes audit events | inference |
-| `services/stt` | audio chunk → zh-TW text with timestamps | extraction |
-| `services/llm` | transcript → schema JSON with `source_span` | state, persistence |
-| SQLite | sessions, current draft, confirmed report, audit events | audio (not stored by default) |
+| `apps/web` | records (MediaRecorder), shows transcript and drafts, edits and confirms, physician read-only view, evaluation screen | call stt or llm directly; decide anything clinical |
+| `services/api` | owns all state; sends audio to stt and transcripts to llm; drops unsupported fields; never overwrites nurse edits; audit log; TTAS reference | inference |
+| `services/stt` | audio clip → zh-TW text with times; GPU float16 or CPU int8; medical vocabulary hint (`app/hotwords.txt`) | extraction, state |
+| `services/llm` | transcript → `{field: {value, source_span}}`; numbers and dates recomputed from the quote; blocks triage levels and advice | state, persistence |
+| Ollama | runs the model (`LLM_MODEL`) | anything else |
 
-Keeping `stt` and `llm` as thin stateless services means they can be swapped
-(Ollama / vLLM / llama.cpp; faster-whisper or another) without touching the API
-or frontend. Proposed API is the only component that holds state.
+stt and llm are stateless, so the model or runtime can change without touching the api or the web app.
 
-## 3. Data flow (MVP)
+## 3. Data flow
 
-1. Nurse opens a session → `POST /sessions` returns `session_id`; browser opens `WS /sessions/{id}`.
-2. Browser streams audio chunks. API forwards them to `stt`; transcript segments (text, start/end time) return and are pushed to the browser.
-3. **Drafting trigger:** after each pause or at end of conversation (MVP). Incremental drafting while speaking is stretch item B6.
-4. API sends the transcript (and the schema and prompt version) to `llm`; receives JSON.
-5. API validates against the schema, retries or repairs on failure, runs the boundary guard, and pushes field updates (`value`, `status=AI 草稿`, `source_span`).
-6. Nurse edits fields and confirms each. Each edit is an audit event (AI value vs confirmed value). Confirmed fields get `護理師已確認`.
-7. `POST /sessions/{id}/confirm` saves the confirmed report. The physician view (second browser) reads the confirmed report (polling, D4).
-8. Nurse copies or prints the report for manual entry into the HIS. There is no HIS integration.
+1. **Session.** The nurse opens one (`POST /sessions`, status `in_progress`). A patient's own intake starts as
+   `intake` and becomes `ready` with a simulated 就診號 `SIM-######` (`finish-intake`); the nurse then claims it
+   (`claim` → `in_progress`). Unfinished intakes older than 30 minutes are deleted when a new session starts.
+2. **Recording.** The browser sends `recording.start` / `recording.stop` and the audio as binary WebSocket
+   messages. A long recording is cut at a pause after 12 s (at 25 s at the latest), and each part is sent as a
+   complete file (#112). Clips over 16 MiB are refused (`audio_too_large`).
+3. **Speech to text.** The api posts each part to stt and places it after the audio recorded earlier, so times
+   run on. Each line is broadcast as `transcript.segment`. Typed text uses `POST /sessions/{id}/inputs` instead.
+4. **Speaker roles** (PR #155, switch `SPEAKER_ROLES`, off by default). New recorded lines show 「AI 判斷中」. The
+   llm labels them nurse, patient or family by content (`transcript.speaker`), and the nurse can change them.
+5. **Drafting.** The api sends the whole transcript to `llm /extract`. The api keeps a field only if it is
+   allowed, its value is valid, and its quote is in the transcript. It also checks for triage levels and advice,
+   and skips fields the nurse has edited or confirmed. Kept fields go out as `field.update` with status
+   「AI 草稿」. Then a `status` event follows: `llm: ok`, or `llm: down` plus `error llm_unavailable`.
+6. **Confirmation.** `PATCH /sessions/{id}/fields` edits or confirms one field, and every change is an audit event
+   with before and after values. `POST /sessions/{id}/confirm` saves the nurse's 檢傷級數 and is refused while
+   any field is still 「AI 草稿」. `GET /sessions/{id}/ttas-reference` gives the reference level only after its
+   inputs are confirmed.
+7. **Handoff.** The physician screen polls `GET /sessions` every 5 s; the list uses an ETag, so it returns 304
+   when nothing changed. It shows `GET /sessions/{id}/report` once the session is confirmed. The report is
+   read-only and can be printed.
 
-## 4. Data model (draft)
+The WebSocket does not reconnect by itself. The nurse screen then says 「與伺服器的連線中斷…」. The state is on
+the server, so reloading the page resumes the session.
 
-Report schema follows `docs/SCENARIOS.md` §1 (patient, tocc, measurement, chief_complaint, hpi, flags). Changes proposed:
+## 4. Data model
 
-- Every leaf field is `{ value, status, source_span, source }` where `status ∈ 未提及 | AI 草稿 | 護理師已確認` and `source ∈ ai | nurse_edit | patient_input` (patient-entered text or voice, proposed 2026-10-28; see `frontend/API_INTERFACE.md`).
-- `triage_level` is **not part of the LLM output schema**. It exists only as a nurse-entered field in the UI, so the model has nowhere to write it.
-- Vitals are taken from nurse dictation, kept separate from patient-reported values (S01: reported 38.4 vs measured 38.5).
-- Dates stored as ISO, displayed in 民國.
-- Later statements override earlier ones (S08, S10); the field keeps the earlier value in the audit trail.
+SQLite (`data/triage.sqlite` at the repo root, or `DATABASE_URL`; in compose, the `/srv/data` volume), migrated with Alembic
+(`services/api/migrations`). Each row keeps a JSON document:
 
-Tables (SQLite, names TBD): `sessions`, `transcript_segments`, `fields` (current value and status), `audit_events` (who, what, when, ai_value, confirmed_value, event type), `runs` (model, prompt version, whisper model, git commit, for evaluation).
+| Table | Row | Main contents |
+|---|---|---|
+| `sessions` | one encounter | `status` (intake → ready → in_progress → confirmed), `visit_no`, `segments` (text, start, end, speaker), `fields`, `triage_level`, `inference` (model, prompt version, Whisper model) |
+| `audit_events` | one event | `type`, `actor`, `at`, `payload`. Types include `session_created`, `ai_extract` (with rejected fields), `field_edit` (before/after), `level_entered` (with the TTAS reference), `report_confirmed` |
+| `runs` | one evaluation run | scenario, participant code, timings (only with `EVAL_MODE=1`) |
 
-## 5. Safety and boundary enforcement
+Every field is `{value, status, source_span, source}`:
 
-Defence in depth, because a prompt alone is not enough:
+- `status` is one of 未提及, AI 草稿 or 護理師已確認;
+- `source` is one of `ai`, `nurse_edit` or `patient_input`.
 
-1. **Schema:** no triage-level or advice field in the LLM output.
-2. **Prompt:** never instructs the model to infer triage level (tested, not assumed).
-3. **Boundary guard in API:** scans output for triage-level or advice patterns; blocks and logs a violation.
-4. **Fabrication check:** a field with a value must have a `source_span` that exists in the transcript; otherwise reset to `未提及`.
-5. **UI:** AI content visibly labelled until confirmed; flags styled as suggestions; the nurse must confirm before saving.
-6. **Tests (B8, E4):** automated "no triage level" test on all outputs; fabrication, omission and vitals exact-match checks in the harness.
+The allowed fields are the `FIELDS` list in `services/api/app/contracts.py`. The output schema has no triage-level
+field, so the model has nowhere to write one.
 
-## 6. Privacy and audit
+## 5. Safety in code
 
-- No real patient data; synthetic scenarios and consented teammate voices only.
-- Audio is held in memory for transcription and not written to disk by default; `DELETE /sessions/{id}` removes a session (D3).
-- Audit events record edits and timings for metrics (D2, E6). No real names or 身分證字號 anywhere; no personal information is collected. A patient is identified only by a system-generated simulated 就診號 (`SIM-######`), not a real hospital number.
-- Every evaluation run logs model, prompt version, Whisper model and git commit.
+A prompt alone is not enough, so each rule is enforced in code and has tests:
 
-## 7. Deployment
+1. **Schema.** The llm asks Ollama for JSON that follows a schema with known fields only. Anything else is
+   rejected.
+2. **Quotes.** A value whose `source_span` is not in the transcript is dropped. The llm checks this, and the api
+   checks it again.
+3. **Numbers and dates.** These are recomputed from the quote. Impossible vital signs are dropped (#133, #136).
+4. **Boundary.** Triage levels, diagnoses and treatment advice are blocked by pattern in the llm, and again in the
+   api.
+5. **Nurse first.** An AI value never overwrites a field the nurse edited or confirmed. Saving is refused while
+   any draft is unconfirmed.
+6. **TTAS reference.** It comes from a rule table, not the model. Denied complaints (「沒有喘」) do not match
+   (PR #157). The audit log keeps the table version, the rule code and its inputs (PR #157).
 
-- `docker-compose` services: `web`, `api`, `stt`, `llm`. Profiles: `dev` and `demo`. `.env` for configuration (P3).
-- `llm` calls Ollama (`ollama` service in compose, CPU by default, NVIDIA GPU with `docker-compose.gpu.yml`); `gemma3:1b` by default, `gemma4:e4b` on the workstation for official runs. GPU for `stt` is open (A1). A CPU-only or smaller-model path must exist for development laptops.
-- Microphone access needs a secure context: `localhost` works; a second device needs HTTPS via reverse proxy (P4, scope lever: demo from `localhost`).
-- Node.js LTS everywhere (local, CI, Docker images). `n` is optional for local version management. Python services use `uv` (Docker, local, CI).
-- CI (P2): lint, typecheck, test, build, docker build.
+## 6. How to run
 
-## 8. Evaluation harness
+- **Laptop, no Docker:** `./scripts/start.sh --setup` (Windows: `./scripts/start.ps1 -Setup`), then open
+  http://localhost:5173. Needs Ollama running with `gemma3:1b` pulled. The Python services read process
+  environment variables, not `.env`. Details: `README.md` §快速開始.
+- **Docker:** `cp .env.example .env`, then `docker compose up --build`. Compose starts Ollama and pulls
+  `LLM_MODEL`. With an NVIDIA GPU, add `-f docker-compose.yml -f docker-compose.gpu.yml`. `COMPOSE_PROFILES=dev`
+  runs the Vite dev server; `demo` serves the built app through nginx.
+- **Frontend only:** `VITE_API_MOCK=1 pnpm dev` uses an in-memory mock api.
+- **Workstation demo** (the presentation): Docker with the GPU file, `WHISPER_MODEL=medium`, `LLM_MODEL=gemma4:e4b`.
+  Second devices use the HTTPS address of a Cloudflare Tunnel. Its host name goes in `ALLOWED_HOSTS` (PR #160).
+  The address is not in the repo; booth steps are in #153.
 
-Reuses the same stt and llm services outside the UI:
-load scenario audio and reference JSON → STT → LLM → compare to reference. Runs on the gold
-transcript and the Whisper transcript to measure error propagation. Metric functions (E4) and the
-pipeline runner (E5) are separate so metrics are unit-testable. Output is a run log keyed by the `runs` record.
-Layout proposal: `eval/` with `scenarios/` (script, reference JSON, key terms, audio), `metrics/`, `runner/`.
+Settings (`.env.example` lists them all):
 
-## 9. Failure modes and fallbacks
-
-| Failure | Behaviour |
+| Setting | Values |
 |---|---|
-| STT slow or down | UI shows connection status; nurse can type into the form manually |
-| LLM returns invalid JSON | validate, retry once, repair; then leave fields `未提及` and tell the nurse |
-| LLM slow | transcript still shown; draft appears when ready; latency logged |
-| No GPU or network at demo | pre-recorded audio fixtures (P5) |
-| WebSocket drop | session state kept server-side; client reconnects and resumes |
+| `WHISPER_MODEL` | `small` by default; `medium` on the workstation |
+| `WHISPER_DEVICE` | `auto` / `cuda` / `cpu` |
+| `WHISPER_HOTWORDS` | `on` / `off` |
+| `LLM_MODEL` | `gemma3:1b` by default; `gemma4:e4b` on the workstation |
+| `SPEAKER_ROLES` | `on` / `off` (PR #155) |
+| `EVAL_MODE` | `1` turns on the admin evaluation endpoints |
+| `GIT_COMMIT` | stamped into run records (PR #158) |
+| `ALLOWED_HOSTS` | extra host names for the Vite dev server (PR #160) |
 
-## 10. Decisions and spikes needed
+Ports are bound to `127.0.0.1`: web 5173, api 8000, stt 8001, llm 8002 (`*_PORT` changes them).
 
-| # | Question | Resolved by | Default if unresolved |
-|---|---|---|---|
-| 1 | Backend language and framework | decided 2026-10-27 | **FastAPI** |
-| 2 | Gemma-4 runtime (Ollama / vLLM / llama.cpp), model size, GPU, latency | decided 2026-11-21 (#85) | **Ollama**; gemma3:1b default, gemma4:e4b official |
-| 3 | Whisper variant and latency/CER on Taiwan Mandarin | A1 | faster-whisper |
-| 4 | Service-to-service protocol (HTTP vs gRPC) | 張棨翔 | HTTP |
-| 5 | Is speaker separation needed | A4 | skip (scope lever) |
-| 6 | Is RAG needed | B5 | no RAG |
-| 7 | Drafting trigger (pause vs end vs incremental) | B6, team | pause or end |
-| 8 | shadcn means shadcn-vue | team | shadcn-vue |
-| 9 | Physician view sync (polling vs pub/sub) | D4 | polling |
+**Checks:** `./scripts/check.sh` runs lint, typecheck, tests and build for every part, with logs in `evidence/`.
+CI runs the same on every PR, plus a Docker build. The evaluation tools are in `eval/`:
 
-Record each answer in `DECISIONS.md` (spikes: with the measured numbers).
+- `run_prompt_suite.py`: the prompt suite;
+- `stt_benchmark.py`: STT error rate and latency;
+- `multi_device_load.py`: several devices at once (PR #159).
 
-## 11. Repo layout (to create in P1)
+## 7. How to debug
+
+**First look**
+
+- `curl localhost:8000/health`, `:8001/health`, `:8002/health`: is each server up?
+- `curl localhost:8002/ready`: has the model answered once? `/health` alone does not mean the model is loaded.
+- API docs: http://localhost:8000/docs.
+- `GET /sessions/{id}` shows the whole session. `GET /sessions/{id}/audit` shows every event, including the
+  fields the checks rejected and why (`ai_extract`).
+- Logs: `docker compose logs -f api stt llm` (in the demo, add `-p g1demo`).
+- Extraction alone, without audio: `curl -X POST localhost:8002/extract -H 'content-type: application/json'
+  -d '{"transcript": "從昨天開始發燒，咳嗽"}'`. The reply includes `raw_output` and `rejected`.
+
+**Symptoms**
+
+| What you see | Likely cause | What to do |
+|---|---|---|
+| 「草稿功能暫停，請手動填寫欄位」 | llm or Ollama down, model not pulled, or timeout (180 s) | `docker compose logs llm`; `ollama list`; `/ready` |
+| Drafts slow (more than ~5 s on the workstation) | model on the CPU: the container lost the GPU (`Failed to initialize NVML`) or GPU memory was full | `docker exec <ollama> ollama ps` must show `100% GPU`; otherwise `docker restart` the ollama container |
+| Transcript slow (more than ~1 s per part on the workstation) | Whisper fell back to the CPU at its first request and stays there | stt log must say `on cuda float16`; restart stt when the GPU has free memory |
+| 「語音辨識失敗，請改用文字輸入」 | stt down or the audio could not be decoded | `docker compose logs stt` |
+| Said something but the field stays 未提及 | the quote was not in the transcript, the value was invalid, or the guard blocked it | `rejected` in the `ai_extract` audit event; misheard words are visible in the transcript |
+| No microphone prompt on a second device | not a secure context | use `localhost` or the HTTPS address |
+| `Blocked request. This host is not allowed` (403) | the host name is not in `ALLOWED_HOSTS` | add it to the env file, recreate `web` |
+| 「與伺服器的連線中斷…」 | WebSocket closed (api restart, network) | reload the page; the session is on the server |
+| Physician sees no report | the nurse has not confirmed yet | the list refreshes every 5 s |
+| `Port 8000 is already in use` from `start.sh` | an earlier run is still going | stop it first |
+| Several devices recording at once are slow | Ollama runs one request at a time | at most 3 devices recording at once (#100) |
+
+The workstation GPU is shared with other users, so a restart can push a model onto the CPU. On the
+presentation day, check the GPU after the 9:30 restart and do not restart again (#153).
+
+## 8. Repository layout
 
 ```
-apps/web/            Vue 3 + Vite + TypeScript + Tailwind + shadcn-vue
-services/api/        session API, validation, guard, audit
-services/stt/        Whisper wrapper
-services/llm/        Ollama client, prompts (versioned)
-eval/                scenarios, metrics, runner
-docker-compose.yml   web, api, stt, llm
-pnpm-workspace.yaml
+apps/web/            Vue 3 app (views, components, stores, composables, api client and mock)
+services/api/        sessions, WebSocket, checks, audit, TTAS rule table; migrations/ (Alembic)
+services/stt/        Whisper wrapper, hotwords.txt
+services/llm/        Ollama client, prompts/v1–v5.txt (v5 is the default)
+eval/                prompt suite (cases.json), metrics and their tests, STT benchmark, load test
+scripts/             start, check, audio helpers
+docs/                plans, decisions, course submissions (cp2/, cp3/)
+docker-compose.yml   web or web-demo, api, stt, llm, ollama; docker-compose.gpu.yml adds the GPU
 ```
-
-## 12. Build order
-
-Follows `docs/ROADMAP.md` (sprint goals) and the board (items): walking skeleton for scenario S01 first,
-then the validated editable draft with traceability and the harness, then safety, pilot and evaluation.

@@ -108,3 +108,17 @@ def test_hotwords_on_sends_the_vocabulary_without_comments(monkeypatch):
     assert {"胸悶", "瘻管", "血壓"} <= set(words)
     assert not any(w.startswith("#") for w in words)
     assert len(words) <= 30
+
+
+def test_clinician_check_sheet_lists_exactly_the_hotwords():
+    """docs/cp3/STT_TERMS_CHECK.md must show the clinician the list the service uses."""
+    from pathlib import Path
+
+    from app.main import HOTWORDS_FILE
+
+    sheet = Path(__file__).resolve().parents[3] / "docs" / "cp3" / "STT_TERMS_CHECK.md"
+    lines = HOTWORDS_FILE.read_text(encoding="utf-8").splitlines()
+    words = [w.strip() for w in lines if w.strip() and not w.startswith("#")]
+    rows = [r.split("|") for r in sheet.read_text(encoding="utf-8").splitlines()]
+    listed = [r[2].strip() for r in rows if len(r) > 2 and r[1].strip().isdigit()]
+    assert listed == words
