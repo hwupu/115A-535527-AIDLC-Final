@@ -70,3 +70,7 @@ facilitator's data from the runs.
   `USER_TESTS_U01-U04.md`, marked as added on 12-13.
 - The assistant checked the code: the record button is disabled until consent is chosen, and nothing says why
   (`RecorderPanel.vue`). Added as "Not fixed" in §4. C's observation is added to the existing #138 row.
+
+## Follow-up (same day): 瘻管 moved to "Not fixed"
+- The PO chose not to correct 瘻管 automatically (PR #156, option A). In §4 the 瘻管 row moved from "Fixed" to
+  "Not fixed", with the hint's result, the rejected correction and why.

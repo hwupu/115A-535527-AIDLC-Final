@@ -79,7 +79,7 @@ No one needed help, and both reports were confirmed. B and D played the patient 
 | A, C: HIS integration | Not done: the scope excludes writing to a real HIS. Exports are copy, print and JSON. |
 | A: several devices at once | #100 load test (PR #159). On the GPU, 3 devices recording at once see a draft p95 of about 7 s. |
 | B: tell the speakers apart | #102 speaker roles by content, which the nurse can correct (PR #155). Voice separation (#9) not done. |
-| B: summary accuracy | #89 vocabulary hint (merged) and 瘻管 correction (PR #156). Numbers are recomputed from the quote (#133, #136). |
+| B: summary accuracy | #89 vocabulary hint (merged). Automatic 瘻管 correction measured but not adopted (PR #156). Numbers are recomputed from the quote (#133, #136). |
 | C: waiting for speech-to-text | #88 Whisper on the GPU (merged). #112 drafts while talking (merged). |
 | D: confirm one by one | #113 confirm a whole section, except the safety fields (merged, #138). |
 | D: fewer steps | #87 checklist prompts (merged). |
@@ -171,7 +171,6 @@ by a measurement on recordings. Say so in the report.
 | Finding (run) | Cause | Change | Checked by |
 |---|---|---|---|
 | Systolic BP drafted as **2**, confirmed, corrected 10.7 s later (run 1) | STT heard 血壓 as 「斜壓兩」; the number was read from the misheard quote | A vital sign outside wide physical bounds is dropped, e.g. systolic 40–300 (PR #133). Numbers are computed from the quote, not taken from the model (#136) | Unit test with the exact quote 「斜壓兩右手體斜壓158」 → no value (`services/llm/tests`) |
-| 瘻管 misheard as 毆管 or 樓管, kept in the 量測禁忌 quote (both runs) | Whisper does not know the word | Medical vocabulary hint (PR #144). Correction 樓管 → 瘻管, only after 洗腎 or 透析 (PR #156) | 36 recordings: medical-term error rate 0.087 → 0.049, no inserted terms. 144 transcripts: 8 corrected, 0 changed wrongly |
 | AI wait 117 s and 51 s; testers hesitated while waiting (both runs; C's Q4) | Ollama and Whisper ran on the CPU | Both on the GPU, with CPU fallback (#88, #117). Drafts while talking (#112) | A draft takes about 1 s on the GPU. A clip takes 0.3 s in STT. 3 devices at once: draft p95 about 7 s (PR #159) |
 | Confirming 17–19 fields one by one (D's Q4; C hesitated over it, run 2) | One button per field | Confirm a whole section at once; vital signs, 量測禁忌, the wristband and the BP site stay one by one (PR #138) | Web tests |
 | Who said what is unclear (B's Q4) | One transcript block per recording, all labelled nurse | Speaker labels by content, which the nurse can correct (PR #155, behind a switch) | API and web tests. Live test: 4 of 6 lines right before the fixes in that PR |
@@ -186,6 +185,7 @@ by a measurement on recordings. Say so in the report.
 |---|---|---|
 | **The BP site (右手) was missing from the final record in both tool runs** | It was said only as part of 「血壓量右手」, the AI did not draft it, and an empty field has nothing to confirm. The checklist question 「兩隻手都可以量血壓嗎？」 is linked to 量測禁忌, not to the BP site | Link that question to the BP site too, and ask for the site whenever 量測禁忌 names an arm |
 | **The final record was not more complete with the tool** (4 and 2 fields wrong or missing; paper 3 and 0), although all four testers thought it was | Small sample, longer scenario on the tool side, and the errors above | Re-run both conditions on the same scenario, in both orders, after the fixes above |
+| 瘻管 misheard as 毆管 or 樓管, kept in the 量測禁忌 quote (both runs) | The vocabulary hint (PR #144) lowered the medical-term error rate on 36 recordings from 0.087 to 0.049 with no inserted terms, but did not fix 瘻管. An automatic correction after 洗腎 or 透析 fixed 8 of 144 transcripts, but review found it inserting 瘻管 where nobody said it (「洗腎、卵管結紮」 → 「瘻管結紮」), so it was not adopted (PR #156, `DECISIONS.md` 2026-12-13) | The nurse corrects it against the quote, as both testers did. Possible later: keep the heard word and suggest 「瘻管？」 for the nurse to accept |
 | 陪同 lost: 「兒子在外面停車」 heard as 「我是在外面停車」 (run 1) | STT error; the quote check then correctly refused the field | Ask about the companion as a separate question. Measure Whisper medium on the GPU (used now; small was used then) on this sentence |
 | 發作時間 drafted as 昨天 (run 2; the card says today) | 「昨天沒有去洗腎」 is in the same sentence as the onset | Add this sentence to the prompt test suite (`eval/cases.json`) as a known failure |
 | Confirmations during a re-draft waited about 40 s (run 1) | A field confirmation waits for the session lock while a draft runs. Speaker changes no longer wait (#102) | Apply the #102 approach (immediate write, one re-draft later) to field confirmations |
