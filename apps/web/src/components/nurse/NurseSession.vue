@@ -24,7 +24,7 @@ import { fieldDefs } from "@/report/schema";
 import { useNurseSessionStore } from "@/stores/nurseSession";
 
 const store = useNurseSessionStore();
-const { ttasReference, segments, fields, flags, triageLevel, consent, connection, selectedPath, highlight, drafts, blockers, confirmed, busy, error, reportText } = storeToRefs(store);
+const { speakerRoles, ttasReference, segments, fields, flags, triageLevel, consent, connection, selectedPath, highlight, drafts, blockers, confirmed, busy, error, reportText } = storeToRefs(store);
 const recorder = useRecorder();
 const tab = ref<"transcript" | "report">("report");
 const note = ref("");
@@ -152,7 +152,7 @@ function select(path: string) {
           @start="startRecording"
           @stop="stopRecording"
         />
-        <TranscriptPanel :segments="segments" :highlight="highlight" />
+        <TranscriptPanel :segments="segments" :highlight="highlight" :speaker-roles="speakerRoles" @speaker="store.setSpeaker" />
         <form class="flex gap-2" @submit.prevent="sendNote">
           <Input v-model="note" aria-label="補充文字" placeholder="補充文字（例如口述不便時打字）" />
           <Button type="submit" :disabled="!note.trim()">加入</Button>

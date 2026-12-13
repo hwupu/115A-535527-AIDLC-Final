@@ -18,10 +18,12 @@ services:
     ports: ["127.0.0.1:${WEB_PORT:-5173}:80"]
     depends_on: { api: { condition: service_healthy }, llm: { condition: service_healthy } }
   api:
-    build: services/api
+    # GIT_COMMIT: the commit to stamp on run records (#17); see .env.example.
+    build: { context: services/api, args: { GIT_COMMIT: "${GIT_COMMIT:-uncommitted}" } }
     ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
     volumes: ["cp2-api-data:/srv/data"]
     environment:
+      SPEAKER_ROLES: ${SPEAKER_ROLES:-off}
       LLM_URL: http://llm:8000
       STT_URL: http://stt:8000
       EVAL_MODE: ${EVAL_MODE:-0}
@@ -40,9 +42,10 @@ services:
       WHISPER_DEVICE: ${WHISPER_DEVICE:-auto}
       WHISPER_HOTWORDS: ${WHISPER_HOTWORDS:-on}
   llm:
-    build: services/llm
+    build: { context: services/llm, args: { GIT_COMMIT: "${GIT_COMMIT:-uncommitted}" } }
     ports: ["127.0.0.1:${LLM_PORT:-8002}:8000"]
     environment:
+      SPEAKER_MODELS: ${SPEAKER_MODELS:-gemma4:e4b}
       OLLAMA_URL: http://ollama:11434
       LLM_MODEL: ${LLM_MODEL:-gemma3:1b}
     depends_on: { ollama-pull: { condition: service_completed_successfully } }
