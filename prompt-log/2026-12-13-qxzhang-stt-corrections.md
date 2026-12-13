@@ -15,6 +15,8 @@ demo recordings heard 攏管 and 瀧管.
 - eval: `stt_corrections_check.py` applies the dictionary to saved benchmark transcripts.
 - Evidence `docs/cp3/evidence/stt-corrections-2026-12-13/`: 144 transcripts, 8 changed, 8 fixed, 0 wrong.
 - `DECISIONS.md` entry (proposed), compose and `.env.example` switch.
+- `docs/cp3/STT_TERMS_CHECK.md`: a clinician check sheet for both lists, to go with `TTAS_RULE_CHECK.md` (#143);
+  a test keeps its word list equal to `hotwords.txt` (12 → 13).
 
 ## Outcome
 - Kept: the rule needs 洗腎 or 透析 just before the word.

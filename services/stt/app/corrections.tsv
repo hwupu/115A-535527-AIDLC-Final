@@ -6,5 +6,5 @@
 # A rule never fires without its context: 輸卵管 stays 輸卵管.
 # Sources: the 2026-12-10 hotword benchmark (P05: 揉管 螺管 樓管 卵管 儒管), the CP2 user tests (毆管 樓管) and the
 # 2026-12-13 demo recordings (攏管 瀧管).
-# (待確認) The list still needs a nurse's or doctor's check.
+# (待確認) The list still needs a nurse's or doctor's check (docs/cp3/STT_TERMS_CHECK.md).
 洗腎|透析	揉管|螺管|樓管|卵管|儒管|毆管|攏管|瀧管|漏管	瘻管

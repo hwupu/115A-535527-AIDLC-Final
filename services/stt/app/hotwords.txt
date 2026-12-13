@@ -2,7 +2,7 @@
 # One term per line. Sources: eval/stt_sentences.json, docs/SCENARIOS.md, docs/cp2/SCENARIO_CARDS.md, the
 # glossary in docs/references/HANDOFF_scrum_setup.md §6, and terms misheard in the 2026-11/12 user tests
 # (胸悶 → 熊悶/兇悶, 瘻管 → 毆管/樓管, 血壓 → 斜壓).
-# (待確認) The list still needs a nurse's or doctor's check; keep it under 30 terms.
+# (待確認) The list still needs a nurse's or doctor's check (docs/cp3/STT_TERMS_CHECK.md); keep it under 30.
 胸悶
 胸痛
 喘

@@ -161,3 +161,17 @@ def test_transcribe_applies_corrections_and_the_switch_turns_them_off(monkeypatc
     monkeypatch.setattr(main, "CORRECTIONS_ON", False)
     res = client.post("/transcribe", files={"audio": ("a.wav", b"x")})
     assert res.json()["segments"][0]["text"] == "左手有洗腎樓管"
+
+
+def test_clinician_check_sheet_lists_exactly_the_hotwords():
+    """docs/cp3/STT_TERMS_CHECK.md must show the clinician the list the service uses."""
+    from pathlib import Path
+
+    from app.main import HOTWORDS_FILE
+
+    sheet = Path(__file__).resolve().parents[3] / "docs" / "cp3" / "STT_TERMS_CHECK.md"
+    lines = HOTWORDS_FILE.read_text(encoding="utf-8").splitlines()
+    words = [w.strip() for w in lines if w.strip() and not w.startswith("#")]
+    rows = [r.split("|") for r in sheet.read_text(encoding="utf-8").splitlines()]
+    listed = [r[2].strip() for r in rows if len(r) > 2 and r[1].strip().isdigit()]
+    assert listed == words
