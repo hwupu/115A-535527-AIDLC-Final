@@ -61,3 +61,12 @@ facilitator's data from the runs.
 - Two rows added to the §4 table, each linked to how the tool handles it, with tests and tool-run results checked:
   - vitals: one field per value;
   - date of birth: `date_in` converts the 民國 year in code.
+
+## Follow-up (same day): observations from the tool runs
+- The PO added one observation each for A and C (tool runs, 11-23 and 11-24), recalled on 12-13:
+  - A pressed record before giving consent and hesitated until pressing the consent button;
+  - C kept hesitating while confirming the AI drafts one by one.
+- Recorded per person in `USER_TEST_PROTOCOL.md` (U01, U03) and in a new observations table in
+  `USER_TESTS_U01-U04.md`, marked as added on 12-13.
+- The assistant checked the code: the record button is disabled until consent is chosen, and nothing says why
+  (`RecorderPanel.vue`). Added as "Not fixed" in §4. C's observation is added to the existing #138 row.

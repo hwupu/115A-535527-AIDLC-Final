@@ -61,6 +61,16 @@ D is a physician, but no Q6 answer was recorded. D played the patient and did no
 
 **Additional comment from D:** 「建議可以依照『急診五級檢傷分類基準』當中聽到的主訴內容來自動填寫檢傷級數，因為護理師填寫主訴的選項之後，就會自動帶入檢傷級數，大差不差，除非可能因為有很多病發症的話，才會多調嚴重一點級數」
 
+### Facilitator observations (nurse-screen users)
+
+| Tester | Where they hesitated |
+|---|---|
+| A, C | When the transcript and the 量測禁忌 draft showed the STT error for 瘻管; while waiting for the AI draft |
+| A | Pressed the record button before choosing 「同意，可以錄音」. The button would not press, and A hesitated until pressing the consent button. The disabled button does not say why. *(added 2026-12-13)* |
+| C | Kept hesitating while pressing 確認 on the AI drafts one by one *(added 2026-12-13)* |
+
+No one needed help, and both reports were confirmed. B and D played the patient and did not use the screen.
+
 ### What each answer led to
 
 | Feedback | Outcome |
@@ -163,7 +173,7 @@ by a measurement on recordings. Say so in the report.
 | Systolic BP drafted as **2**, confirmed, corrected 10.7 s later (run 1) | STT heard 血壓 as 「斜壓兩」; the number was read from the misheard quote | A vital sign outside wide physical bounds is dropped, e.g. systolic 40–300 (PR #133). Numbers are computed from the quote, not taken from the model (#136) | Unit test with the exact quote 「斜壓兩右手體斜壓158」 → no value (`services/llm/tests`) |
 | 瘻管 misheard as 毆管 or 樓管, kept in the 量測禁忌 quote (both runs) | Whisper does not know the word | Medical vocabulary hint (PR #144). Correction 樓管 → 瘻管, only after 洗腎 or 透析 (PR #156) | 36 recordings: medical-term error rate 0.087 → 0.049, no inserted terms. 144 transcripts: 8 corrected, 0 changed wrongly |
 | AI wait 117 s and 51 s; testers hesitated while waiting (both runs; C's Q4) | Ollama and Whisper ran on the CPU | Both on the GPU, with CPU fallback (#88, #117). Drafts while talking (#112) | A draft takes about 1 s on the GPU. A clip takes 0.3 s in STT. 3 devices at once: draft p95 about 7 s (PR #159) |
-| Confirming 17–19 fields one by one (D's Q4) | One button per field | Confirm a whole section at once; vital signs, 量測禁忌, the wristband and the BP site stay one by one (PR #138) | Web tests |
+| Confirming 17–19 fields one by one (D's Q4; C hesitated over it, run 2) | One button per field | Confirm a whole section at once; vital signs, 量測禁忌, the wristband and the BP site stay one by one (PR #138) | Web tests |
 | Who said what is unclear (B's Q4) | One transcript block per recording, all labelled nurse | Speaker labels by content, which the nurse can correct (PR #155, behind a switch) | API and web tests. Live test: 4 of 6 lines right before the fixes in that PR |
 | Concern about several devices (A's Q5) | Not measured before | Load test, 1–4 devices recording at the same moment (PR #159) | 300 recordings, none failed |
 | On paper, A was unsure how to write down the vital signs and found the notation easy to misread; pulse and temperature were missing (baseline run 1) | Free handwriting, no fixed place per value | The tool drafts each vital sign into its own field from the spoken label (血壓, 脈搏, 血氧), and the nurse confirms each one | Tool run 1 (A): pulse and SpO₂ right; systolic BP drafted as 2 and corrected (see the first row). S03 has no temperature, so temperature is not tested |
@@ -179,6 +189,7 @@ by a measurement on recordings. Say so in the report.
 | 陪同 lost: 「兒子在外面停車」 heard as 「我是在外面停車」 (run 1) | STT error; the quote check then correctly refused the field | Ask about the companion as a separate question. Measure Whisper medium on the GPU (used now; small was used then) on this sentence |
 | 發作時間 drafted as 昨天 (run 2; the card says today) | 「昨天沒有去洗腎」 is in the same sentence as the onset | Add this sentence to the prompt test suite (`eval/cases.json`) as a known failure |
 | Confirmations during a re-draft waited about 40 s (run 1) | A field confirmation waits for the session lock while a draft runs. Speaker changes no longer wait (#102) | Apply the #102 approach (immediate write, one re-draft later) to field confirmations |
+| A pressed record before giving consent and hesitated (run 1) | The record button is disabled until 「同意，可以錄音」 is chosen, but shows no reason (`RecorderPanel.vue`) | Show 「請先選擇病患是否同意錄音」 next to the disabled button, or point to the consent question |
 | HIS integration (A, C, D) | Out of scope: the AI never writes to a real HIS | Exports are copy, print and JSON; a hospital would need its own integration |
 
 ### What we would test next
