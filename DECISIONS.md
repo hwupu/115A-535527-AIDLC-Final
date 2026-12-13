@@ -5,6 +5,20 @@ Update this line via PR at every handover. Week 9 (劉順松) now has a retrospe
 
 Entry format: Status, Context, Decision, Consequences, Decided by. New entries go at the top of the 2026-11 block.
 
+## 2026-12-13 — STT post-correction for 瘻管, on by default, only after 洗腎 or 透析 (#89)
+- Status: proposed; the PO confirms in the PR
+- Context: the 2026-12-10 hint fixed 盤尼西林 and 胸悶 but not 瘻管 (still 卵管, 螺管, 樓管); the 12/13 demo heard
+  攏管 and 瀧管. #89 asks for a post-correction dictionary that does not change correct words.
+- Decision: `services/stt/app/corrections.tsv`, applied to each Whisper line after the Traditional Chinese
+  conversion. A rule fires only right after its context words (here 洗腎 or 透析, up to two of 的, comma or space
+  between), so 輸卵管 or a building's 樓管 never change. `STT_CORRECTIONS=on` by default, `off` turns it off.
+- Evidence (`docs/cp3/evidence/stt-corrections-2026-12-13/`): on the 144 saved transcripts of the 12/10 benchmark,
+  8 changed, all 8 a fixed 瘻管, 0 changed wrongly; 0 瘻管 left wrong.
+- Rejected: replacing 樓管 or 卵管 anywhere (輸卵管 is a real term); more hotwords (did not fix 瘻管).
+- Consequences: one fictional sentence and one speaker; the list still needs a nurse's or doctor's check
+  (marked 待確認) and 林均澔's review, as #89 asks.
+- Decided by: 張棨翔 (PO), drafted with Claude Code
+
 ## 2026-12-10 — Long recordings go to STT in parts, cut at pauses (#112)
 - Status: accepted (PO 張棨翔); implemented in the #112 PR
 - Context: the design so far transcribed the whole clip after the nurse pressed stop, for a thin, reliable path
