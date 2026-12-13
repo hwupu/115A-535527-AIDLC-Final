@@ -49,6 +49,26 @@ describe("nurse screen and the microphone", () => {
     expect(store.recording).toBe(true);
   });
 
+  it("before consent, says why recording cannot start; consent removes it; refusal keeps the manual-entry note (#167)", async () => {
+    const store = useNurseSessionStore();
+    await store.startNew();
+    const wrapper = mount(NurseSession);
+    const record = () => wrapper.findAll("button").find((b) => b.text().includes("開始錄音"))!;
+    const reason = () => wrapper.find('[data-test="disabled-reason"]');
+    expect(record().attributes("disabled")).toBeDefined();
+    expect(reason().text()).toContain("請先在上方選擇病患是否同意錄音");
+
+    await wrapper.findAll("button").find((b) => b.text().includes("同意，可以錄音"))!.trigger("click");
+    expect(record().attributes("disabled")).toBeUndefined();
+    expect(reason().exists()).toBe(false);
+
+    store.setConsent("no");
+    await flushPromises();
+    expect(record().attributes("disabled")).toBeDefined();
+    expect(reason().exists()).toBe(false);
+    expect(wrapper.text()).toContain("病患不同意錄音：請手動填寫報告");
+  });
+
   it("cancelling the permission prompt stops the recorder but tells the server nothing", async () => {
     const store = useNurseSessionStore();
     await store.startNew();

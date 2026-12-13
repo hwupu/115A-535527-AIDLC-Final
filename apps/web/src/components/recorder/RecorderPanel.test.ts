@@ -25,6 +25,22 @@ describe("RecorderPanel", () => {
     expect(w.find("button").attributes("disabled")).toBeDefined();
   });
 
+  it("says why it cannot start, linked to the button for screen readers (#167)", async () => {
+    const reason = "請先選擇病患是否同意錄音";
+    const w = mount(RecorderPanel, { props: { ...base, disabled: true, disabledReason: reason } });
+    const hint = w.find('[data-test="disabled-reason"]');
+    expect(hint.text()).toBe(reason);
+    expect(w.find("button").attributes("aria-describedby")).toBe(hint.attributes("id"));
+    await w.setProps({ disabled: false });
+    expect(w.find('[data-test="disabled-reason"]').exists()).toBe(false);
+    expect(w.find("button").attributes("aria-describedby")).toBeUndefined();
+  });
+
+  it("shows no reason when none is given", () => {
+    const w = mount(RecorderPanel, { props: { ...base, disabled: true } });
+    expect(w.find('[data-test="disabled-reason"]').exists()).toBe(false);
+  });
+
   it("shows the recording state in words with an elapsed timer", async () => {
     const w = mount(RecorderPanel, { props: base });
     expect(w.find('[role="status"]').text()).toBe("未錄音");
