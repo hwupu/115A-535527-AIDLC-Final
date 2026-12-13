@@ -25,6 +25,46 @@ Entry format: Status, Context, Decision, Consequences, Decided by. New entries g
 - Consequences: turned on for the demo only if it works on the workstation by 12/18; otherwise the report says
   "built and measured, off in the demo". Voice-based separation (#9, pyannote) is not pursued in this course:
   #9 closed as not planned on 2026-12-13, as content-based labels answer the U02 request.
+
+## 2026-12-13 — Several devices at once: keep the STT lock and one Ollama request at a time (#100)
+- Status: accepted (PO 張棨翔, 2026-12-13)
+- Context: a tester outside the team asked whether several devices at once would overload the system (#101), and
+  the booth will have visitors on more than one device. `eval/multi_device_load.py` sent recordings from 1 to 4 devices at
+  the same moment to the workstation demo (`docs/cp3/evidence/load-test-2026-12-13/`, 300 recordings, none
+  failed).
+- Decision: no code change. Keep Whisper's `INFERENCE_LOCK` and Ollama's default of one request at a time. On the
+  GPU a clip takes about 0.3 s in STT, so with 4 devices the last transcript arrives within 2 s. The draft p95 is
+  7.6 s with 3 devices and about 10 s with 4 (10.2, 15.0 and 10.2 s in three runs). Four parallel Ollama requests made the p95 worse (18 s with 4
+  devices), not better. At the booth, the GPU check in #153 must pass before opening: if Whisper has fallen back to
+  the CPU, the transcript p95 with 4 devices is 24 s.
+- Consequences: let at most 3 devices record at once at the booth. Speaker roles add about 1.3 s per clip (draft
+  p95 with 4 devices: 8.3 s off, about 10 s on), which informs the 12/18 decision on `SPEAKER_ROLES`. Whisper stays
+  on the CPU until the stt container restarts. Retrying the GPU, or showing the device in `/health`, would be a
+  separate ticket.
+
+## 2026-12-13 — TTAS reference: denied complaints do not match; the audit keeps what the level rested on (#141, #142)
+- Status: proposed; the PO confirms in the PR
+- Context: follow-ups from the #140 review of the 2026-11-24 decision. Substring matching let 「發燒，沒有喘」 match
+  呼吸短促 as well; the decision also asks the audit to keep the table version, the input sources and the rule code.
+- Decision: a complaint word does not count when a denial (沒有, 沒, 無, 不, 否認, 未) comes just before it in the
+  same clause, with only other complaint words, list joiners (、或和及) or fillers (有, 再, 會…) between, so
+  「否認胸痛、發燒」 denies both and 「沒有發燒很喘」 still matches 喘. One plain mention is enough to match.
+  `level_entered` now also stores the reference status, table version (108.6.11), complaint and rule codes, and the
+  value and status (AI 草稿 or 護理師已確認) of the three inputs. The reference response carries the table version.
+- Consequences: a fixed word list, not language understanding: a denial phrased another way (「喘的情形已經改善」)
+  still matches, and the nurse decides. The rule is added to `docs/cp3/TTAS_RULE_CHECK.md` for the clinician's check
+  (#143).
+- Decided by: 張棨翔 (PO), drafted with Claude Code
+
+## 2026-12-13 — Danger-sign flags not built; #18 closed with its safety tests done
+- Status: accepted (PO 張棨翔)
+- Context: #18 asked for danger-sign flags shown as suggestions, with thresholds from a nurse, plus tests that the
+  AI never outputs a triage level. The tests and the suggestion styling were done (2026-11-24), but no nurse gave
+  thresholds, so the backend never sends a flag; only the mock data has them.
+- Decision: close #18 without flags rather than invent thresholds a week before the Final Presentation. The TTAS
+  reference level (#115) already shows what SpO₂ and temperature mean, from the official table.
+- Consequences: the report lists flags as not built (`docs/cp3/report/01-technical.md` §1.1). The flag display stays
+  in the UI, unused.
 - Decided by: 張棨翔 (PO)
 
 ## 2026-12-10 — Long recordings go to STT in parts, cut at pauses (#112)

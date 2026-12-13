@@ -1,0 +1,300 @@
+{"devices": 1, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.36, "speakers": 0.92, "draft": 1.46, "error": null}
+{"devices": 1, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.34, "speakers": 1.32, "draft": 2.32, "error": null}
+{"devices": 1, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.33, "speakers": 1.7, "draft": 3.04, "error": null}
+{"devices": 1, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.3, "speakers": 1.73, "draft": 3.19, "error": null}
+{"devices": 1, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.34, "speakers": 1.91, "draft": 3.32, "error": null}
+{"devices": 2, "round": 1, "device": 2, "clip": "N01_P06_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.37, "speakers": 1.12, "draft": 2.21, "error": null}
+{"devices": 2, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.93, "speakers": 1.54, "draft": 2.68, "error": null}
+{"devices": 2, "round": 2, "device": 2, "clip": "N01_P07_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.26, "speakers": 0.96, "draft": 2.48, "error": null}
+{"devices": 2, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.7, "speakers": 1.85, "draft": 3.36, "error": null}
+{"devices": 2, "round": 3, "device": 2, "clip": "N01_P08_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.36, "speakers": 1.56, "draft": 3.68, "error": null}
+{"devices": 2, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.93, "speakers": 2.71, "draft": 4.7, "error": null}
+{"devices": 2, "round": 4, "device": 2, "clip": "N01_P09_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.35, "speakers": 1.75, "draft": 4.34, "error": null}
+{"devices": 2, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.78, "speakers": 3.11, "draft": 5.69, "error": null}
+{"devices": 2, "round": 5, "device": 2, "clip": "N01_P10_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.34, "speakers": 2.12, "draft": 4.93, "error": null}
+{"devices": 2, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.85, "speakers": 3.56, "draft": 6.07, "error": null}
+{"devices": 3, "round": 1, "device": 2, "clip": "N01_P06_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.31, "speakers": 1.09, "draft": 2.09, "error": null}
+{"devices": 3, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.88, "speakers": 1.59, "draft": 3.1, "error": null}
+{"devices": 3, "round": 1, "device": 3, "clip": "N01_P11_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 1.22, "speakers": 2.41, "draft": 3.37, "error": null}
+{"devices": 3, "round": 2, "device": 2, "clip": "N01_P07_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.31, "speakers": 1.14, "draft": 2.86, "error": null}
+{"devices": 3, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.75, "speakers": 2.06, "draft": 4.28, "error": null}
+{"devices": 3, "round": 2, "device": 3, "clip": "N01_P12_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 1.22, "speakers": 3.27, "draft": 4.63, "error": null}
+{"devices": 3, "round": 3, "device": 2, "clip": "N01_P08_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.33, "speakers": 1.71, "draft": 4.39, "error": null}
+{"devices": 3, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.93, "speakers": 2.84, "draft": 5.38, "error": null}
+{"devices": 3, "round": 3, "device": 3, "clip": "N01_P13_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 1.34, "speakers": 3.43, "draft": 5.88, "error": null}
+{"devices": 3, "round": 4, "device": 2, "clip": "N01_P09_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.38, "speakers": 1.91, "draft": 5.19, "error": null}
+{"devices": 3, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.84, "speakers": 3.22, "draft": 6.38, "error": null}
+{"devices": 3, "round": 4, "device": 3, "clip": "N01_P14_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 1.2, "speakers": 3.95, "draft": 7.12, "error": null}
+{"devices": 3, "round": 5, "device": 2, "clip": "N01_P10_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.37, "speakers": 2.3, "draft": 6.15, "error": null}
+{"devices": 3, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.79, "speakers": 3.8, "draft": 7.57, "error": null}
+{"devices": 3, "round": 5, "device": 3, "clip": "N01_P15_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 1.29, "speakers": 4.75, "draft": 8.47, "error": null}
+{"devices": 4, "round": 1, "device": 3, "clip": "N01_P11_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.31, "speakers": 1.02, "draft": 2.04, "error": null}
+{"devices": 4, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.85, "speakers": 1.69, "draft": 3.13, "error": null}
+{"devices": 4, "round": 1, "device": 2, "clip": "N01_P06_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 1.32, "speakers": 2.44, "draft": 4.21, "error": null}
+{"devices": 4, "round": 1, "device": 4, "clip": "N01_P16_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 1.78, "speakers": 3.54, "draft": 4.58, "error": null}
+{"devices": 4, "round": 2, "device": 3, "clip": "N01_P12_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.32, "speakers": 1.2, "draft": 3.11, "error": null}
+{"devices": 4, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.76, "speakers": 2.24, "draft": 4.44, "error": null}
+{"devices": 4, "round": 2, "device": 2, "clip": "N01_P07_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 1.09, "speakers": 2.6, "draft": 5.2, "error": null}
+{"devices": 4, "round": 2, "device": 4, "clip": "N01_P17_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 1.62, "speakers": 3.66, "draft": 5.94, "error": null}
+{"devices": 4, "round": 3, "device": 3, "clip": "N01_P13_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.36, "speakers": 1.6, "draft": 4.22, "error": null}
+{"devices": 4, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.93, "speakers": 2.88, "draft": 5.98, "error": null}
+{"devices": 4, "round": 3, "device": 2, "clip": "N01_P08_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 1.42, "speakers": 3.62, "draft": 6.91, "error": null}
+{"devices": 4, "round": 3, "device": 4, "clip": "N01_P18_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 1.93, "speakers": 4.94, "draft": 7.78, "error": null}
+{"devices": 4, "round": 4, "device": 3, "clip": "N01_P14_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.3, "speakers": 1.77, "draft": 6.2, "error": null}
+{"devices": 4, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.73, "speakers": 3.21, "draft": 7.4, "error": null}
+{"devices": 4, "round": 4, "device": 2, "clip": "N01_P09_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 1.2, "speakers": 4.37, "draft": 8.62, "error": null}
+{"devices": 4, "round": 4, "device": 4, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 1.65, "speakers": 5.44, "draft": 10.16, "error": null}
+{"devices": 4, "round": 5, "device": 3, "clip": "N01_P15_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.38, "speakers": 2.12, "draft": 7.41, "error": null}
+{"devices": 4, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 0.92, "speakers": 3.53, "draft": 8.55, "error": null}
+{"devices": 4, "round": 5, "device": 2, "clip": "N01_P10_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 1.39, "speakers": 4.96, "draft": 9.86, "error": null}
+{"devices": 4, "round": 5, "device": 4, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=on", "transcript": 1.82, "speakers": 6.38, "draft": 11.17, "error": null}
+{"devices": 1, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.35, "speakers": 0.95, "draft": 1.67, "error": null}
+{"devices": 1, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.33, "speakers": 1.23, "draft": 2.19, "error": null}
+{"devices": 1, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.34, "speakers": 1.62, "draft": 2.85, "error": null}
+{"devices": 1, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.34, "speakers": 1.76, "draft": 5.63, "error": null}
+{"devices": 1, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.32, "speakers": 1.91, "draft": 3.18, "error": null}
+{"devices": 2, "round": 1, "device": 2, "clip": "N01_P06_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.33, "speakers": 1.05, "draft": 2.13, "error": null}
+{"devices": 2, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.88, "speakers": 1.46, "draft": 2.59, "error": null}
+{"devices": 2, "round": 2, "device": 2, "clip": "N01_P07_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.26, "speakers": 0.91, "draft": 2.44, "error": null}
+{"devices": 2, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.69, "speakers": 1.8, "draft": 3.38, "error": null}
+{"devices": 2, "round": 3, "device": 2, "clip": "N01_P08_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.32, "speakers": 1.42, "draft": 3.52, "error": null}
+{"devices": 2, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.89, "speakers": 2.54, "draft": 4.5, "error": null}
+{"devices": 2, "round": 4, "device": 2, "clip": "N01_P09_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.35, "speakers": 1.73, "draft": 4.14, "error": null}
+{"devices": 2, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.8, "speakers": 3.1, "draft": 5.5, "error": null}
+{"devices": 2, "round": 5, "device": 2, "clip": "N01_P10_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.32, "speakers": 2.13, "draft": 4.93, "error": null}
+{"devices": 2, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.81, "speakers": 3.54, "draft": 6.07, "error": null}
+{"devices": 3, "round": 1, "device": 2, "clip": "N01_P06_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.33, "speakers": 0.99, "draft": 1.87, "error": null}
+{"devices": 3, "round": 1, "device": 3, "clip": "N01_P11_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.75, "speakers": 1.37, "draft": 2.82, "error": null}
+{"devices": 3, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 1.22, "speakers": 2.33, "draft": 3.3, "error": null}
+{"devices": 3, "round": 2, "device": 2, "clip": "N01_P07_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.28, "speakers": 1.07, "draft": 2.45, "error": null}
+{"devices": 3, "round": 2, "device": 3, "clip": "N01_P12_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.72, "speakers": 1.61, "draft": 4.0, "error": null}
+{"devices": 3, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 1.18, "speakers": 3.24, "draft": 4.77, "error": null}
+{"devices": 3, "round": 3, "device": 2, "clip": "N01_P08_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.33, "speakers": 1.68, "draft": 4.41, "error": null}
+{"devices": 3, "round": 3, "device": 3, "clip": "N01_P13_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.83, "speakers": 2.26, "draft": 4.98, "error": null}
+{"devices": 3, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 1.32, "speakers": 3.4, "draft": 5.98, "error": null}
+{"devices": 3, "round": 4, "device": 2, "clip": "N01_P09_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.37, "speakers": 1.95, "draft": 5.27, "error": null}
+{"devices": 3, "round": 4, "device": 3, "clip": "N01_P14_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.8, "speakers": 2.72, "draft": 6.01, "error": null}
+{"devices": 3, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 1.19, "speakers": 3.99, "draft": 7.21, "error": null}
+{"devices": 3, "round": 5, "device": 2, "clip": "N01_P10_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.32, "speakers": 2.16, "draft": 6.01, "error": null}
+{"devices": 3, "round": 5, "device": 3, "clip": "N01_P15_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.85, "speakers": 3.17, "draft": 7.01, "error": null}
+{"devices": 3, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 1.29, "speakers": 4.61, "draft": 8.14, "error": null}
+{"devices": 4, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.35, "speakers": 1.21, "draft": 2.68, "error": null}
+{"devices": 4, "round": 1, "device": 2, "clip": "N01_P06_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.79, "speakers": 1.84, "draft": 12.42, "error": null}
+{"devices": 4, "round": 1, "device": 3, "clip": "N01_P11_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 1.16, "speakers": 2.14, "draft": 15.03, "error": null}
+{"devices": 4, "round": 1, "device": 4, "clip": "N01_P16_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 1.71, "speakers": 3.09, "draft": 15.4, "error": null}
+{"devices": 4, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.34, "speakers": 1.7, "draft": 3.82, "error": null}
+{"devices": 4, "round": 2, "device": 2, "clip": "N01_P07_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.69, "speakers": 2.23, "draft": 4.59, "error": null}
+{"devices": 4, "round": 2, "device": 3, "clip": "N01_P12_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 1.18, "speakers": 2.63, "draft": 5.04, "error": null}
+{"devices": 4, "round": 2, "device": 4, "clip": "N01_P17_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 1.59, "speakers": 3.03, "draft": 5.77, "error": null}
+{"devices": 4, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.34, "speakers": 2.16, "draft": 5.26, "error": null}
+{"devices": 4, "round": 3, "device": 2, "clip": "N01_P08_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.83, "speakers": 3.08, "draft": 6.2, "error": null}
+{"devices": 4, "round": 3, "device": 3, "clip": "N01_P13_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 1.26, "speakers": 3.68, "draft": 6.73, "error": null}
+{"devices": 4, "round": 3, "device": 4, "clip": "N01_P18_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 1.76, "speakers": 4.22, "draft": 7.6, "error": null}
+{"devices": 4, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.31, "speakers": 2.3, "draft": 6.32, "error": null}
+{"devices": 4, "round": 4, "device": 2, "clip": "N01_P09_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.88, "speakers": 3.38, "draft": 7.53, "error": null}
+{"devices": 4, "round": 4, "device": 3, "clip": "N01_P14_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 1.26, "speakers": 4.17, "draft": 8.29, "error": null}
+{"devices": 4, "round": 4, "device": 4, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 1.77, "speakers": 5.04, "draft": 9.78, "error": null}
+{"devices": 4, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.35, "speakers": 2.51, "draft": 7.56, "error": null}
+{"devices": 4, "round": 5, "device": 2, "clip": "N01_P10_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 0.85, "speakers": 4.11, "draft": 8.9, "error": null}
+{"devices": 4, "round": 5, "device": 3, "clip": "N01_P15_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 1.32, "speakers": 5.06, "draft": 9.88, "error": null}
+{"devices": 4, "round": 5, "device": 4, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=on (repeat)", "transcript": 1.8, "speakers": 6.32, "draft": 11.2, "error": null}
+{"devices": 1, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.49, "speakers": null, "draft": 1.32, "error": null}
+{"devices": 1, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.31, "speakers": null, "draft": 3.5, "error": null}
+{"devices": 1, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.36, "speakers": null, "draft": 3.88, "error": null}
+{"devices": 1, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.34, "speakers": null, "draft": 4.58, "error": null}
+{"devices": 1, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.33, "speakers": null, "draft": 1.24, "error": null}
+{"devices": 2, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.37, "speakers": null, "draft": 1.38, "error": null}
+{"devices": 2, "round": 1, "device": 2, "clip": "N01_P06_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.81, "speakers": null, "draft": 1.85, "error": null}
+{"devices": 2, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.38, "speakers": null, "draft": 1.38, "error": null}
+{"devices": 2, "round": 2, "device": 2, "clip": "N01_P07_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.72, "speakers": null, "draft": 2.02, "error": null}
+{"devices": 2, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.6, "speakers": null, "draft": 1.55, "error": null}
+{"devices": 2, "round": 3, "device": 2, "clip": "N01_P08_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.98, "speakers": null, "draft": 2.49, "error": null}
+{"devices": 2, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.35, "speakers": null, "draft": 2.41, "error": null}
+{"devices": 2, "round": 4, "device": 2, "clip": "N01_P09_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.86, "speakers": null, "draft": 3.56, "error": null}
+{"devices": 2, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.36, "speakers": null, "draft": 1.52, "error": null}
+{"devices": 2, "round": 5, "device": 2, "clip": "N01_P10_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.85, "speakers": null, "draft": 2.66, "error": null}
+{"devices": 3, "round": 1, "device": 2, "clip": "N01_P06_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.36, "speakers": null, "draft": 1.29, "error": null}
+{"devices": 3, "round": 1, "device": 3, "clip": "N01_P11_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.74, "speakers": null, "draft": 4.6, "error": null}
+{"devices": 3, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 1.25, "speakers": null, "draft": 5.45, "error": null}
+{"devices": 3, "round": 2, "device": 2, "clip": "N01_P07_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.32, "speakers": null, "draft": 1.42, "error": null}
+{"devices": 3, "round": 2, "device": 3, "clip": "N01_P12_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.82, "speakers": null, "draft": 1.77, "error": null}
+{"devices": 3, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 1.34, "speakers": null, "draft": 2.54, "error": null}
+{"devices": 3, "round": 3, "device": 2, "clip": "N01_P08_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.46, "speakers": null, "draft": 1.77, "error": null}
+{"devices": 3, "round": 3, "device": 3, "clip": "N01_P13_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.88, "speakers": null, "draft": 2.33, "error": null}
+{"devices": 3, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 1.38, "speakers": null, "draft": 3.11, "error": null}
+{"devices": 3, "round": 4, "device": 2, "clip": "N01_P09_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.48, "speakers": null, "draft": 2.13, "error": null}
+{"devices": 3, "round": 4, "device": 3, "clip": "N01_P14_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.93, "speakers": null, "draft": 3.27, "error": null}
+{"devices": 3, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 1.37, "speakers": null, "draft": 5.93, "error": null}
+{"devices": 3, "round": 5, "device": 2, "clip": "N01_P10_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.55, "speakers": null, "draft": 2.75, "error": null}
+{"devices": 3, "round": 5, "device": 3, "clip": "N01_P15_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 1.25, "speakers": null, "draft": 4.22, "error": null}
+{"devices": 3, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 1.85, "speakers": null, "draft": 5.55, "error": null}
+{"devices": 4, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.56, "speakers": null, "draft": 2.43, "error": null}
+{"devices": 4, "round": 1, "device": 3, "clip": "N01_P11_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 1.07, "speakers": null, "draft": 2.88, "error": null}
+{"devices": 4, "round": 1, "device": 2, "clip": "N01_P06_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 1.65, "speakers": null, "draft": 3.6, "error": null}
+{"devices": 4, "round": 1, "device": 4, "clip": "N01_P16_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 2.33, "speakers": null, "draft": 4.23, "error": null}
+{"devices": 4, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.42, "speakers": null, "draft": 2.32, "error": null}
+{"devices": 4, "round": 2, "device": 3, "clip": "N01_P12_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 1.07, "speakers": null, "draft": 2.74, "error": null}
+{"devices": 4, "round": 2, "device": 2, "clip": "N01_P07_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 1.58, "speakers": null, "draft": 3.82, "error": null}
+{"devices": 4, "round": 2, "device": 4, "clip": "N01_P17_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 2.12, "speakers": null, "draft": 5.02, "error": null}
+{"devices": 4, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.5, "speakers": null, "draft": 2.38, "error": null}
+{"devices": 4, "round": 3, "device": 3, "clip": "N01_P13_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 1.19, "speakers": null, "draft": 3.33, "error": null}
+{"devices": 4, "round": 3, "device": 2, "clip": "N01_P08_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 1.77, "speakers": null, "draft": 4.63, "error": null}
+{"devices": 4, "round": 3, "device": 4, "clip": "N01_P18_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 2.36, "speakers": null, "draft": 6.6, "error": null}
+{"devices": 4, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.55, "speakers": null, "draft": 4.03, "error": null}
+{"devices": 4, "round": 4, "device": 3, "clip": "N01_P14_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 1.01, "speakers": null, "draft": 5.21, "error": null}
+{"devices": 4, "round": 4, "device": 2, "clip": "N01_P09_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 1.66, "speakers": null, "draft": 7.02, "error": null}
+{"devices": 4, "round": 4, "device": 4, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 2.37, "speakers": null, "draft": 9.36, "error": null}
+{"devices": 4, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 0.43, "speakers": null, "draft": 2.5, "error": null}
+{"devices": 4, "round": 5, "device": 3, "clip": "N01_P15_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 1.11, "speakers": null, "draft": 3.92, "error": null}
+{"devices": 4, "round": 5, "device": 4, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 1.85, "speakers": null, "draft": 6.47, "error": null}
+{"devices": 4, "round": 5, "device": 2, "clip": "N01_P10_plain.webm", "label": "stt=cuda-float16, roles=off", "transcript": 2.42, "speakers": null, "draft": 8.33, "error": null}
+{"devices": 1, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.33, "speakers": 0.92, "draft": 1.47, "error": null}
+{"devices": 1, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.36, "speakers": 1.15, "draft": 1.97, "error": null}
+{"devices": 1, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.33, "speakers": 1.48, "draft": 2.68, "error": null}
+{"devices": 1, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.29, "speakers": 1.6, "draft": 5.35, "error": null}
+{"devices": 1, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.29, "speakers": 1.8, "draft": 2.92, "error": null}
+{"devices": 2, "round": 1, "device": 2, "clip": "N01_P06_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.33, "speakers": 1.16, "draft": 14.7, "error": null}
+{"devices": 2, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.86, "speakers": 3.59, "draft": 15.03, "error": null}
+{"devices": 2, "round": 2, "device": 2, "clip": "N01_P07_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.28, "speakers": 1.2, "draft": 4.52, "error": null}
+{"devices": 2, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.69, "speakers": 4.37, "draft": 5.34, "error": null}
+{"devices": 2, "round": 3, "device": 2, "clip": "N01_P08_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.32, "speakers": 1.91, "draft": 3.4, "error": null}
+{"devices": 2, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.78, "speakers": 2.88, "draft": 4.3, "error": null}
+{"devices": 2, "round": 4, "device": 2, "clip": "N01_P09_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.37, "speakers": 2.69, "draft": 5.12, "error": null}
+{"devices": 2, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.78, "speakers": 3.32, "draft": 5.65, "error": null}
+{"devices": 2, "round": 5, "device": 2, "clip": "N01_P10_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.33, "speakers": 3.46, "draft": 6.01, "error": null}
+{"devices": 2, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.72, "speakers": 3.81, "draft": 6.16, "error": null}
+{"devices": 3, "round": 1, "device": 3, "clip": "N01_P11_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.26, "speakers": 1.19, "draft": 5.88, "error": null}
+{"devices": 3, "round": 1, "device": 2, "clip": "N01_P06_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.71, "speakers": 1.69, "draft": 6.62, "error": null}
+{"devices": 3, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 1.2, "speakers": 6.2, "draft": 6.94, "error": null}
+{"devices": 3, "round": 2, "device": 3, "clip": "N01_P12_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.34, "speakers": 1.42, "draft": 2.58, "error": null}
+{"devices": 3, "round": 2, "device": 2, "clip": "N01_P07_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.66, "speakers": 2.02, "draft": 3.36, "error": null}
+{"devices": 3, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 1.11, "speakers": 2.97, "draft": 3.92, "error": null}
+{"devices": 3, "round": 3, "device": 3, "clip": "N01_P13_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.34, "speakers": 1.78, "draft": 3.3, "error": null}
+{"devices": 3, "round": 3, "device": 2, "clip": "N01_P08_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.84, "speakers": 2.9, "draft": 4.52, "error": null}
+{"devices": 3, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 1.34, "speakers": 3.88, "draft": 5.38, "error": null}
+{"devices": 3, "round": 4, "device": 3, "clip": "N01_P14_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.28, "speakers": 2.03, "draft": 4.09, "error": null}
+{"devices": 3, "round": 4, "device": 2, "clip": "N01_P09_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.83, "speakers": 3.73, "draft": 5.82, "error": null}
+{"devices": 3, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 1.3, "speakers": 4.34, "draft": 6.21, "error": null}
+{"devices": 3, "round": 5, "device": 3, "clip": "N01_P15_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.34, "speakers": 2.29, "draft": 5.04, "error": null}
+{"devices": 3, "round": 5, "device": 2, "clip": "N01_P10_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.85, "speakers": 4.32, "draft": 7.27, "error": null}
+{"devices": 3, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 1.31, "speakers": 5.0, "draft": 7.49, "error": null}
+{"devices": 4, "round": 1, "device": 2, "clip": "N01_P06_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.32, "speakers": 0.93, "draft": 7.31, "error": null}
+{"devices": 4, "round": 1, "device": 3, "clip": "N01_P11_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 1.25, "speakers": 6.93, "draft": 7.73, "error": null}
+{"devices": 4, "round": 1, "device": 4, "clip": "N01_P16_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.87, "speakers": 1.75, "draft": 7.76, "error": null}
+{"devices": 4, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 1.72, "speakers": 7.85, "draft": 8.52, "error": null}
+{"devices": 4, "round": 2, "device": 2, "clip": "N01_P07_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.27, "speakers": 10.13, "draft": 16.47, "error": null}
+{"devices": 4, "round": 2, "device": 3, "clip": "N01_P12_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.72, "speakers": 13.53, "draft": 17.12, "error": null}
+{"devices": 4, "round": 2, "device": 4, "clip": "N01_P17_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 1.02, "speakers": 13.47, "draft": 17.91, "error": null}
+{"devices": 4, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 1.33, "speakers": 16.85, "draft": 18.26, "error": null}
+{"devices": 4, "round": 3, "device": 3, "clip": "N01_P13_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.75, "speakers": 2.83, "draft": 4.15, "error": null}
+{"devices": 4, "round": 3, "device": 2, "clip": "N01_P08_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.34, "speakers": 2.67, "draft": 4.87, "error": null}
+{"devices": 4, "round": 3, "device": 4, "clip": "N01_P18_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 1.23, "speakers": 3.3, "draft": 5.47, "error": null}
+{"devices": 4, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 1.72, "speakers": 4.93, "draft": 6.27, "error": null}
+{"devices": 4, "round": 4, "device": 3, "clip": "N01_P14_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.31, "speakers": 2.56, "draft": 4.25, "error": null}
+{"devices": 4, "round": 4, "device": 2, "clip": "N01_P09_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.82, "speakers": 3.78, "draft": 6.96, "error": null}
+{"devices": 4, "round": 4, "device": 4, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 1.4, "speakers": 4.1, "draft": 8.32, "error": null}
+{"devices": 4, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 1.83, "speakers": 5.51, "draft": 8.6, "error": null}
+{"devices": 4, "round": 5, "device": 3, "clip": "N01_P15_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.33, "speakers": 2.93, "draft": 5.29, "error": null}
+{"devices": 4, "round": 5, "device": 2, "clip": "N01_P10_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 0.76, "speakers": 4.21, "draft": 7.51, "error": null}
+{"devices": 4, "round": 5, "device": 4, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 1.22, "speakers": 4.44, "draft": 7.92, "error": null}
+{"devices": 4, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cuda-float16, roles=on, OLLAMA_NUM_PARALLEL=4", "transcript": 1.71, "speakers": 4.93, "draft": 7.95, "error": null}
+{"devices": 1, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 5.75, "speakers": 6.33, "draft": 6.86, "error": null}
+{"devices": 1, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 5.64, "speakers": 6.59, "draft": 7.53, "error": null}
+{"devices": 1, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 5.51, "speakers": 6.78, "draft": 8.11, "error": null}
+{"devices": 1, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 5.06, "speakers": 6.44, "draft": 7.88, "error": null}
+{"devices": 1, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 5.24, "speakers": 6.9, "draft": 8.17, "error": null}
+{"devices": 2, "round": 1, "device": 2, "clip": "N01_P06_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 5.33, "speakers": 5.93, "draft": 6.74, "error": null}
+{"devices": 2, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 11.22, "speakers": 11.79, "draft": 12.49, "error": null}
+{"devices": 2, "round": 2, "device": 2, "clip": "N01_P07_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 4.8, "speakers": 5.56, "draft": 6.51, "error": null}
+{"devices": 2, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 10.62, "speakers": 11.56, "draft": 12.53, "error": null}
+{"devices": 2, "round": 3, "device": 2, "clip": "N01_P08_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 5.91, "speakers": 6.93, "draft": 8.17, "error": null}
+{"devices": 2, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 11.95, "speakers": 13.24, "draft": 14.62, "error": null}
+{"devices": 2, "round": 4, "device": 2, "clip": "N01_P09_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 5.48, "speakers": 6.7, "draft": 8.37, "error": null}
+{"devices": 2, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 11.63, "speakers": 13.07, "draft": 14.49, "error": null}
+{"devices": 2, "round": 5, "device": 2, "clip": "N01_P10_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 5.28, "speakers": 6.72, "draft": 8.87, "error": null}
+{"devices": 2, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 11.56, "speakers": 13.13, "draft": 14.55, "error": null}
+{"devices": 3, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 5.49, "speakers": 6.13, "draft": 6.95, "error": null}
+{"devices": 3, "round": 1, "device": 3, "clip": "N01_P11_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 10.97, "speakers": 11.5, "draft": 12.04, "error": null}
+{"devices": 3, "round": 1, "device": 2, "clip": "N01_P06_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 17.37, "speakers": 17.75, "draft": 18.42, "error": null}
+{"devices": 3, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 5.37, "speakers": 6.48, "draft": 7.54, "error": null}
+{"devices": 3, "round": 2, "device": 3, "clip": "N01_P12_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 11.36, "speakers": 12.04, "draft": 12.72, "error": null}
+{"devices": 3, "round": 2, "device": 2, "clip": "N01_P07_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 16.54, "speakers": 17.11, "draft": 17.92, "error": null}
+{"devices": 3, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 5.48, "speakers": 7.02, "draft": 8.48, "error": null}
+{"devices": 3, "round": 3, "device": 3, "clip": "N01_P13_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 11.74, "speakers": 12.69, "draft": 13.56, "error": null}
+{"devices": 3, "round": 3, "device": 2, "clip": "N01_P08_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 17.57, "speakers": 18.37, "draft": 19.33, "error": null}
+{"devices": 3, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 5.11, "speakers": 6.77, "draft": 8.46, "error": null}
+{"devices": 3, "round": 4, "device": 3, "clip": "N01_P14_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 10.93, "speakers": 11.93, "draft": 13.03, "error": null}
+{"devices": 3, "round": 4, "device": 2, "clip": "N01_P09_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 17.57, "speakers": 18.66, "draft": 20.11, "error": null}
+{"devices": 3, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 5.27, "speakers": 7.24, "draft": 9.16, "error": null}
+{"devices": 3, "round": 5, "device": 3, "clip": "N01_P15_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 11.82, "speakers": 13.06, "draft": 14.34, "error": null}
+{"devices": 3, "round": 5, "device": 2, "clip": "N01_P10_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 17.9, "speakers": 19.11, "draft": 21.05, "error": null}
+{"devices": 4, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 5.62, "speakers": 6.31, "draft": 7.1, "error": null}
+{"devices": 4, "round": 1, "device": 3, "clip": "N01_P11_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 11.13, "speakers": 11.68, "draft": 12.25, "error": null}
+{"devices": 4, "round": 1, "device": 2, "clip": "N01_P06_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 17.2, "speakers": 17.7, "draft": 18.44, "error": null}
+{"devices": 4, "round": 1, "device": 4, "clip": "N01_P16_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 23.31, "speakers": 23.77, "draft": 24.35, "error": null}
+{"devices": 4, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 5.21, "speakers": 6.3, "draft": 7.51, "error": null}
+{"devices": 4, "round": 2, "device": 3, "clip": "N01_P12_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 11.67, "speakers": 12.37, "draft": 13.2, "error": null}
+{"devices": 4, "round": 2, "device": 2, "clip": "N01_P07_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 17.06, "speakers": 17.77, "draft": 18.67, "error": null}
+{"devices": 4, "round": 2, "device": 4, "clip": "N01_P17_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 23.03, "speakers": 23.79, "draft": 24.74, "error": null}
+{"devices": 4, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 5.35, "speakers": 6.9, "draft": 8.44, "error": null}
+{"devices": 4, "round": 3, "device": 3, "clip": "N01_P13_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 11.45, "speakers": 12.32, "draft": 13.26, "error": null}
+{"devices": 4, "round": 3, "device": 2, "clip": "N01_P08_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 17.36, "speakers": 18.27, "draft": 19.4, "error": null}
+{"devices": 4, "round": 3, "device": 4, "clip": "N01_P18_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 23.77, "speakers": 24.72, "draft": 25.79, "error": null}
+{"devices": 4, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 5.17, "speakers": 6.86, "draft": 8.57, "error": null}
+{"devices": 4, "round": 4, "device": 3, "clip": "N01_P14_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 11.06, "speakers": 12.13, "draft": 13.2, "error": null}
+{"devices": 4, "round": 4, "device": 2, "clip": "N01_P09_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 17.61, "speakers": 18.88, "draft": 20.51, "error": null}
+{"devices": 4, "round": 4, "device": 4, "clip": "N01_P01_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 24.09, "speakers": 25.37, "draft": 27.27, "error": null}
+{"devices": 4, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 5.17, "speakers": 7.19, "draft": 8.8, "error": null}
+{"devices": 4, "round": 5, "device": 3, "clip": "N01_P15_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 11.59, "speakers": 12.92, "draft": 14.24, "error": null}
+{"devices": 4, "round": 5, "device": 2, "clip": "N01_P10_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 17.61, "speakers": 19.06, "draft": 21.1, "error": null}
+{"devices": 4, "round": 5, "device": 4, "clip": "N01_P02_plain.webm", "label": "stt=cpu-int8 (fallback), roles=on", "transcript": 23.91, "speakers": 25.46, "draft": 27.2, "error": null}
+{"devices": 1, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.55, "speakers": 1.09, "draft": 1.62, "error": null}
+{"devices": 1, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.34, "speakers": 1.16, "draft": 2.0, "error": null}
+{"devices": 1, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.33, "speakers": 1.5, "draft": 2.55, "error": null}
+{"devices": 1, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.3, "speakers": 1.57, "draft": 2.86, "error": null}
+{"devices": 1, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.37, "speakers": 1.9, "draft": 3.12, "error": null}
+{"devices": 2, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.35, "speakers": 1.03, "draft": 1.97, "error": null}
+{"devices": 2, "round": 1, "device": 2, "clip": "N01_P06_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.83, "speakers": 1.44, "draft": 2.59, "error": null}
+{"devices": 2, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.32, "speakers": 1.38, "draft": 2.8, "error": null}
+{"devices": 2, "round": 2, "device": 2, "clip": "N01_P07_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.72, "speakers": 1.82, "draft": 3.4, "error": null}
+{"devices": 2, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.35, "speakers": 1.84, "draft": 3.62, "error": null}
+{"devices": 2, "round": 3, "device": 2, "clip": "N01_P08_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.89, "speakers": 2.57, "draft": 4.55, "error": null}
+{"devices": 2, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.29, "speakers": 1.86, "draft": 4.56, "error": null}
+{"devices": 2, "round": 4, "device": 2, "clip": "N01_P09_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.8, "speakers": 3.1, "draft": 5.58, "error": null}
+{"devices": 2, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.36, "speakers": 2.19, "draft": 4.97, "error": null}
+{"devices": 2, "round": 5, "device": 2, "clip": "N01_P10_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.85, "speakers": 3.76, "draft": 6.3, "error": null}
+{"devices": 3, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.37, "speakers": 1.23, "draft": 2.65, "error": null}
+{"devices": 3, "round": 1, "device": 3, "clip": "N01_P11_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.72, "speakers": 1.64, "draft": 2.91, "error": null}
+{"devices": 3, "round": 1, "device": 2, "clip": "N01_P06_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 1.17, "speakers": 1.95, "draft": 3.37, "error": null}
+{"devices": 3, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.34, "speakers": 1.55, "draft": 3.25, "error": null}
+{"devices": 3, "round": 2, "device": 3, "clip": "N01_P12_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.83, "speakers": 2.05, "draft": 3.79, "error": null}
+{"devices": 3, "round": 2, "device": 2, "clip": "N01_P07_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 1.19, "speakers": 2.44, "draft": 4.56, "error": null}
+{"devices": 3, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.36, "speakers": 2.01, "draft": 4.7, "error": null}
+{"devices": 3, "round": 3, "device": 3, "clip": "N01_P13_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.89, "speakers": 2.6, "draft": 5.23, "error": null}
+{"devices": 3, "round": 3, "device": 2, "clip": "N01_P08_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 1.32, "speakers": 3.35, "draft": 5.98, "error": null}
+{"devices": 3, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.31, "speakers": 2.06, "draft": 5.15, "error": null}
+{"devices": 3, "round": 4, "device": 3, "clip": "N01_P14_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.74, "speakers": 2.83, "draft": 5.87, "error": null}
+{"devices": 3, "round": 4, "device": 2, "clip": "N01_P09_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 1.23, "speakers": 3.9, "draft": 7.07, "error": null}
+{"devices": 3, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.34, "speakers": 2.35, "draft": 6.21, "error": null}
+{"devices": 3, "round": 5, "device": 3, "clip": "N01_P15_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.89, "speakers": 3.37, "draft": 7.12, "error": null}
+{"devices": 3, "round": 5, "device": 2, "clip": "N01_P10_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 1.36, "speakers": 4.79, "draft": 8.29, "error": null}
+{"devices": 4, "round": 1, "device": 4, "clip": "N01_P16_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.34, "speakers": 1.01, "draft": 2.12, "error": null}
+{"devices": 4, "round": 1, "device": 1, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.85, "speakers": 1.71, "draft": 3.37, "error": null}
+{"devices": 4, "round": 1, "device": 2, "clip": "N01_P06_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 1.31, "speakers": 2.45, "draft": 4.0, "error": null}
+{"devices": 4, "round": 1, "device": 3, "clip": "N01_P11_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 1.68, "speakers": 2.84, "draft": 4.27, "error": null}
+{"devices": 4, "round": 2, "device": 4, "clip": "N01_P17_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.3, "speakers": 1.1, "draft": 3.45, "error": null}
+{"devices": 4, "round": 2, "device": 1, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.73, "speakers": 2.17, "draft": 4.77, "error": null}
+{"devices": 4, "round": 2, "device": 2, "clip": "N01_P07_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 1.08, "speakers": 2.65, "draft": 5.55, "error": null}
+{"devices": 4, "round": 2, "device": 3, "clip": "N01_P12_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 1.57, "speakers": 3.97, "draft": 6.02, "error": null}
+{"devices": 4, "round": 3, "device": 4, "clip": "N01_P18_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.36, "speakers": 1.4, "draft": 4.55, "error": null}
+{"devices": 4, "round": 3, "device": 1, "clip": "N01_P03_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.83, "speakers": 2.71, "draft": 6.31, "error": null}
+{"devices": 4, "round": 3, "device": 2, "clip": "N01_P08_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 1.27, "speakers": 3.62, "draft": 7.25, "error": null}
+{"devices": 4, "round": 3, "device": 3, "clip": "N01_P13_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 1.77, "speakers": 5.27, "draft": 7.78, "error": null}
+{"devices": 4, "round": 4, "device": 4, "clip": "N01_P01_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.36, "speakers": 1.91, "draft": 6.85, "error": null}
+{"devices": 4, "round": 4, "device": 2, "clip": "N01_P09_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.88, "speakers": 3.07, "draft": 8.07, "error": null}
+{"devices": 4, "round": 4, "device": 1, "clip": "N01_P04_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 1.26, "speakers": 4.41, "draft": 9.29, "error": null}
+{"devices": 4, "round": 4, "device": 3, "clip": "N01_P14_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 1.63, "speakers": 5.31, "draft": 10.02, "error": null}
+{"devices": 4, "round": 5, "device": 4, "clip": "N01_P02_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.33, "speakers": 2.27, "draft": 7.68, "error": null}
+{"devices": 4, "round": 5, "device": 2, "clip": "N01_P10_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 0.84, "speakers": 3.71, "draft": 9.08, "error": null}
+{"devices": 4, "round": 5, "device": 1, "clip": "N01_P05_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 1.26, "speakers": 5.16, "draft": 10.22, "error": null}
+{"devices": 4, "round": 5, "device": 3, "clip": "N01_P15_plain.webm", "label": "stt=cuda-float16, roles=on (run 3, GPU otherwise idle)", "transcript": 1.71, "speakers": 6.28, "draft": 11.05, "error": null}
