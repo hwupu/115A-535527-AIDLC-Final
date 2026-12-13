@@ -4,7 +4,7 @@
 //   emits: select(path)  - nurse tapped the field/source, so the transcript highlights the source sentence
 //          edit(path, value) - nurse saved a value (null clears it back to 未提及)
 //          confirm(path) - nurse accepts the AI draft as it is
-import { Check, Pencil, Quote } from "@lucide/vue";
+import { Check, Info, Pencil, Quote } from "@lucide/vue";
 import { computed, nextTick, ref } from "vue";
 import FieldStatusBadge from "./FieldStatusBadge.vue";
 import { Button } from "@/components/ui/button";
@@ -21,6 +21,19 @@ const emit = defineEmits<{
 }>();
 
 const display = computed(() => formatValue(props.def, props.field.value));
+// C5 (#24): a value with no transcript quote says so, instead of silently showing no 來源 line.
+// The nurse's own entries are expected to have none; any other source without a quote should be checked.
+const hasValue = computed(() => {
+  const v = props.field.value;
+  return v !== null && v !== "" && !(Array.isArray(v) && v.length === 0);
+});
+const noSource = computed(() =>
+  !hasValue.value || props.field.source_span
+    ? null
+    : props.field.source === "nurse_edit"
+      ? { text: "護理師填寫，沒有逐字稿來源", check: false }
+      : { text: "沒有逐字稿來源，請核對", check: true },
+);
 const editing = ref(false);
 const draft = ref("");
 const invalid = ref(false);
@@ -82,6 +95,15 @@ function save(raw: string) {
         <Quote class="size-4 shrink-0" aria-hidden="true" />
         <span>來源：「{{ field.source_span }}」</span>
       </button>
+      <p
+        v-else-if="noSource && !editing"
+        data-test="no-source"
+        class="flex min-h-8 items-center gap-1.5 text-base"
+        :class="noSource.check ? 'font-semibold text-foreground' : 'text-muted-foreground'"
+      >
+        <Info class="size-4 shrink-0" aria-hidden="true" />
+        <span>{{ noSource.text }}</span>
+      </p>
     </div>
 
     <div class="flex flex-wrap items-center justify-end gap-2">

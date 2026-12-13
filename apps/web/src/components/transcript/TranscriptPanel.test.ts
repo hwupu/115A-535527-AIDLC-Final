@@ -69,6 +69,13 @@ describe("TranscriptPanel", () => {
   it("highlights the source sentence of the selected field", () => {
     const w = mount(TranscriptPanel, { props: { segments: [seg("a", "從昨天開始發燒到三十九度", 0)], highlight: "發燒到三十九度" } });
     expect(w.find("mark").text()).toBe("發燒到三十九度");
+    expect(w.find('[data-test="highlight-missing"]').exists()).toBe(false);
+  });
+
+  it("says so when the selected source is not in the transcript (#24)", () => {
+    const w = mount(TranscriptPanel, { props: { segments: [seg("a", "從昨天開始發燒", 0)], highlight: "左手有洗腎的瘻管" } });
+    expect(w.find("mark").exists()).toBe(false);
+    expect(w.find('[data-test="highlight-missing"]').text()).toContain("找不到這句來源：「左手有洗腎的瘻管」");
   });
 
   it("follows new lines at the bottom, but offers a button after scrolling up", async () => {
