@@ -316,6 +316,27 @@ async def _label_speakers(sid):
         await broadcast(sid, _speaker_event(s), nurse_only=True)
 
 
+# A speaker fix re-drafts once the nurse pauses, so several fixes in a row cost one draft.
+REDRAFT_DELAY = float(os.getenv("REDRAFT_DELAY", "3"))
+redraft_due = {}
+background = set()
+
+
+def _redraft_later(sid):
+    due = redraft_due[sid] = redraft_due.get(sid, 0) + 1
+
+    async def run():
+        await asyncio.sleep(REDRAFT_DELAY)
+        if redraft_due.get(sid) != due:
+            return  # a later fix scheduled its own draft
+        async with locks.setdefault(sid, asyncio.Lock()):
+            await _draft(sid)
+
+    task = asyncio.create_task(run())
+    background.add(task)
+    task.add_done_callback(background.discard)
+
+
 def _relabel(segment):
     """Recorded lines the nurse has not corrected; typed and patient-screen lines keep theirs."""
     return (
@@ -426,25 +447,26 @@ async def edit_speaker(sid: str, segment_id: str, body: SpeakerEdit):
     """#102: the nurse sets who said a line: audited, never relabelled by AI, then re-drafted."""
     if not SPEAKER_ROLES:
         fail(409, "speaker_roles_off", "說話者角色功能未開啟")
-    async with locks.setdefault(sid, asyncio.Lock()):
-        with Database.begin() as db:
-            row = get(db, sid)
-            d = deepcopy(row.data)
-            writable(d)
-            segment = next((x for x in d["segments"] if x["segment_id"] == segment_id), None)
-            if segment is None:
-                fail(404, "segment_not_found", "找不到這一行逐字稿")
-            before = segment["speaker"]
-            segment["speaker"], segment["speaker_source"] = body.speaker, "nurse"
-            row.data = d
-            audit(
-                db,
-                sid,
-                "speaker_edit",
-                {"segment_id": segment_id, "before": before, "after": body.speaker},
-            )
-        await broadcast(sid, _speaker_event(segment), nurse_only=True)
-        await _draft(sid)
+    # No session lock: a recording's labelling and drafting can hold it for many seconds, and the
+    # tap must land now. This write has no await inside, and the labeller re-reads before writing.
+    with Database.begin() as db:
+        row = get(db, sid)
+        d = deepcopy(row.data)
+        writable(d)
+        segment = next((x for x in d["segments"] if x["segment_id"] == segment_id), None)
+        if segment is None:
+            fail(404, "segment_not_found", "找不到這一行逐字稿")
+        before = segment["speaker"]
+        segment["speaker"], segment["speaker_source"] = body.speaker, "nurse"
+        row.data = d
+        audit(
+            db,
+            sid,
+            "speaker_edit",
+            {"segment_id": segment_id, "before": before, "after": body.speaker},
+        )
+    await broadcast(sid, _speaker_event(segment), nurse_only=True)
+    _redraft_later(sid)
     return {"segment_id": segment_id, "speaker": body.speaker, "speaker_source": "nurse"}
 
 

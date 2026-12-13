@@ -13,11 +13,15 @@ Entry format: Status, Context, Decision, Consequences, Decided by. New entries g
 - Decision: `SPEAKER_ROLES` (api), **off by default**: off keeps one transcript line per recording, speaker from the
   device. On: one line per Whisper segment; the llm service labels each line nurse, patient, family or unknown with
   its own prompt (`speakers-v2`, v5 untouched); a reply of three characters or fewer is unknown in code; the nurse
-  taps a line to change it (audited, never relabelled by the AI, triggers a re-draft); the model reads a labelled
-  transcript. Only models in `SPEAKER_MODELS` (default `gemma4:e4b`) may label; others are refused and lines stay
+  picks a line's speaker from a list (audited, never relabelled by the AI; one re-draft once the nurse pauses
+  3 s); the model reads a labelled transcript. Only models in `SPEAKER_MODELS` (default `gemma4:e4b`) may label; others are refused and lines stay
   unknown.
 - Evidence (`docs/cp3/evidence/speakers-2026-12-13/`, 47 scripted lines): v1 on gemma4:e4b 43 correct, 4 wrong;
   v2 41 correct, 1 wrong, 5 unknown. gemma3:1b: 7 wrong, one a home temperature labelled as the nurse's.
+  Live test on the demo (12/13, SIM-000039, 6 recorded lines): 4 right; a nurse's question and a short patient
+  reply were wrong. The first UI cycled the label one tap at a time and each tap waited for the session lock and
+  its own re-draft, so taps queued and late replies flipped labels back. Changed to a list and a delayed shared
+  re-draft.
 - Consequences: turned on for the demo only if it works on the workstation by 12/18; otherwise the report says
   "built and measured, off in the demo". Not yet measured on recorded speech; voice-based separation (#9) stays
   open.

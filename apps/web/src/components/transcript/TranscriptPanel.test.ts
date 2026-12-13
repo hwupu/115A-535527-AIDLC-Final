@@ -100,26 +100,29 @@ describe("TranscriptPanel", () => {
   });
 });
 
-// #102: with speaker roles on, the nurse taps a line's speaker to change it; patient-screen lines keep theirs.
+// #102: with speaker roles on, the nurse picks a line's speaker from a list; patient-screen lines keep theirs.
 describe("TranscriptPanel speaker roles (#102)", () => {
-  it("shows no speaker buttons while the feature is off", () => {
+  it("shows no speaker choice while the feature is off", () => {
     const w = mount(TranscriptPanel, { props: { segments: [seg("a", "我喘", 0, { speaker: "nurse" })], highlight: null } });
-    expect(w.find('button[data-action="speaker"]').exists()).toBe(false);
+    expect(w.find('[data-action="speaker"]').exists()).toBe(false);
   });
 
-  it("labels each line and lets the nurse cycle its speaker", async () => {
+  it("shows each line's speaker and sends the one the nurse picks, in one step", async () => {
     const segments = [
-      seg("a", "哪裡不舒服？", 0, { speaker: "nurse", speaker_source: "ai" }),
+      seg("a", "哪裡不舒服？", 0, { speaker: "patient", speaker_source: "ai" }),
       seg("b", "嗯", 2, { speaker: "unknown" }),
       seg("c", "我媽從昨天開始咳嗽", 4, { speaker: "family", speaker_source: "nurse" }),
       seg("d", "我有糖尿病", 0, { speaker: "patient", source: "patient_input" }),
     ];
     const w = mount(TranscriptPanel, { props: { segments, highlight: null, speakerRoles: true } });
-    const buttons = w.findAll('button[data-action="speaker"]');
-    expect(buttons.map((b) => b.text())).toEqual(["護理師（AI）", "未判斷", "家屬"]); // the patient's own line is not editable
-    await buttons[0].trigger("click");
-    await buttons[1].trigger("click");
-    await buttons[2].trigger("click");
-    expect(w.emitted("speaker")).toEqual([["a", "patient"], ["b", "patient"], ["c", "nurse"]]);
+    const pickers = w.findAll("select");
+    expect(pickers).toHaveLength(3); // the patient's own line is not editable
+    expect(pickers.map((p) => (p.element as HTMLSelectElement).selectedOptions[0].text)).toEqual(["病患（AI）", "未判斷", "家屬"]);
+    // 未判斷 is shown but cannot be picked.
+    expect(pickers[1].find('option[value="unknown"]').attributes("disabled")).toBeDefined();
+    await pickers[0].setValue("nurse"); // straight to 護理師, no cycling through 家屬
+    await pickers[1].setValue("patient");
+    await pickers[2].setValue("family"); // unchanged: nothing sent
+    expect(w.emitted("speaker")).toEqual([["a", "nurse"], ["b", "patient"]]);
   });
 });
