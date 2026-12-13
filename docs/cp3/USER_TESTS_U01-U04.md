@@ -10,6 +10,7 @@ Sources:
 - Interview, timeline and edits: the workstation demo database (sessions SIM-000008 and SIM-000010, audit log),
   read on 2026-12-13.
 - Final record against the answer key: `docs/cp3/TOOL_RUNS_FINAL_RECORD.md`.
+- The same four people on paper (before): `docs/cp3/BASELINE_TEST_FORM_FILLED.md`.
 
 | Run | Date | Nurse screen | Patient (S03 card) | Session |
 |---|---|---|---|---|
@@ -143,7 +144,7 @@ Waiting for the AI was about 39 % of run 1 and 25 % of run 2. The nurse's own ch
 
 - Two runs, four people, one scenario (S03). No statistical claim is possible.
 - The tool ran first in both pairs.
-- A paper baseline (#151) is needed before any "faster than paper" claim.
+- The paper baseline (before) with the same four people is in `BASELINE_TEST_FORM_FILLED.md` (#151): 8:05 and 6:51 on paper, against 5:02 and 3:28 with the tool.
 - The answer-key scoring, and the split of the transcript into questions and answers, were done by the coding
   assistant. A nurse should check both (#143).
 - The AI wait times are from when Ollama ran on the CPU. On the GPU a draft takes about 1 s; a new timed run is

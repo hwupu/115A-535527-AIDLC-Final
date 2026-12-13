@@ -22,3 +22,16 @@ facilitator's data from the runs.
 - Rejected (and why):
   - a Q6 answer for D: none was recorded, so the file says so instead of inferring one;
   - a current wait time: it would need a new timed run.
+
+## Follow-up (same day): the paper baseline added
+- The PO wrote `docs/cp3/BASELINE_TEST_FORM_FILLED.md` from the paper forms and the stopwatch (#151).
+- The assistant checked it.
+  - The demo database has no S01 sessions from 12-11: the PO ran the system entry on another computer. Times are
+    therefore from the stopwatch, and the file says so.
+  - Arithmetic: run 2 is −49.5 %, not −49.4 %.
+- Added at the assistant's suggestion and kept by the PO:
+  - The final records were **not more complete** with the AI tool (4 and 2 fields wrong or missing, against 3 and
+    0 on paper), although all four testers thought they were.
+  - S03 is the longer scenario.
+  - Times cannot be checked against an audit log.
+- `USER_TESTS_U01-U04.md` now points to the baseline.
