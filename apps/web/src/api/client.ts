@@ -13,6 +13,7 @@ import type {
   Session,
   SessionStatus,
   SessionSummary,
+  Speaker,
   TriageLevel,
   TtasReference,
 } from "./types";
@@ -44,6 +45,8 @@ export interface ApiClient extends EvaluationApi {
   /** Save the report. `triage_level` is the nurse's own entry. Fails with 409 `drafts_unconfirmed` while any AI 草稿 remains. */
   confirmSession(sessionId: string, body: { triage_level: TriageLevel }): Promise<{ confirmed_at: string }>;
   getTtasReference(sessionId: string): Promise<TtasReference>;
+  // #102: the nurse sets who said a transcript line (only with speaker roles on).
+  patchSpeaker(sessionId: string, segmentId: string, speaker: Speaker): Promise<{ segment_id: string; speaker: Speaker; speaker_source: "nurse" }>;
   connect(sessionId: string, role: Role, handlers: RealtimeHandlers): RealtimeConnection;
 }
 
