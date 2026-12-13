@@ -29,7 +29,7 @@ facilitator's data from the runs.
   - The demo database has no S01 sessions from 12-11: the PO ran the system entry on another computer. Times are
     therefore from the stopwatch, and the file says so.
   - Arithmetic: run 2 is −49.5 %, not −49.4 %.
-- Added at the assistant's suggestion and kept by the PO:
+- Added at the assistant's suggestion (the PO confirms in the PR):
   - The final records were **not more complete** with the AI tool (4 and 2 fields wrong or missing, against 3 and
     0 on paper), although all four testers thought they were.
   - S03 is the longer scenario.
