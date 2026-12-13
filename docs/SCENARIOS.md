@@ -228,6 +228,10 @@ Demo checklist: HTTPS/mic permission tested on the demo machine; GPU/models warm
 
 ## 6. Scenario Review Log
 
+The clinician check covers only the three scenarios used in testing and the demo: S01 (paper baseline), S03
+(user tests) and S04 (demo). Sheet: `docs/cp3/SCENARIO_CHECK.md` (#143). The other eight stay unreviewed, and the
+report says so.
+
 | ID | Nurse reviewer | Date | Changes requested | Status |
 |---|---|---|---|---|
 | S01–S11 | — | — | — | DRAFT (unreviewed) |
