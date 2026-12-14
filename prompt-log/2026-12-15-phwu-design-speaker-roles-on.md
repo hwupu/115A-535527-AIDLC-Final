@@ -3,7 +3,7 @@
 - Date: 2026-12-15
 - Tool / model: Claude Code / Claude Opus 5.5
 - Who: 吳普軒
-- PR: (this PR)
+- PR: #180
 
 ## Asked
 While reviewing PR #179 (PO keeps speaker roles on for the demo and the booth), update the Design section sentence
