@@ -1,7 +1,7 @@
 # Decisions Log
 
 **Current code steward: 張棨翔 (Week 15, Dec 14 – 20), per the confirmed rotation.** Rotation schedule: `README.md`.
-Update this line via PR at every handover. Week 9 (劉順松) now has a retrospective evidence record below; a completed handover or formal review during that week is not verified. Week 10 (林均澔) was also recorded late. Week 13 (林均澔, Nov 30 – Dec 6) has no record yet, and neither the Week 12 → 13 nor the Week 13 → 14 handover was recorded. The Week 14 → 15 handover is recorded below (2026-12-13). Retrospective documentation must distinguish evidenced implementation from steward actions.
+Update this line via PR at every handover. Week 9 (劉順松) now has a retrospective evidence record below; a completed handover or formal review during that week is not verified. Week 10 (林均澔) was also recorded late. Week 13 (林均澔, Nov 30 – Dec 6) was also recorded late (entry below); neither the Week 12 → 13 nor the Week 13 → 14 handover was recorded. The Week 14 → 15 handover is recorded below (2026-12-13). Retrospective documentation must distinguish evidenced implementation from steward actions.
 
 Entry format: Status, Context, Decision, Consequences, Decided by. New entries go at the top of the 2026-11 block.
 
@@ -24,6 +24,16 @@ Entry format: Status, Context, Decision, Consequences, Decided by. New entries g
   - Nothing is known to be broken on `main`; CI was green before each merge on 12/13.
 - Next: Week 16 (Dec 21 – 27, the presentation week) is 吳普軒 again; 張棨翔 hands over by PR on 12/20 or 12/21.
 - Decided by: the rotation in `README.md`; recorded by 吳普軒, with Claude Code drafting
+
+## 2026-12-06 — Week 13 steward (林均澔): no pull requests that week
+- Status: recorded late (2026-12-14)
+- Context: 林均澔 was the code steward for Week 13 (Nov 30 – Dec 6) under the confirmed rotation, the week after
+  CP2 was resubmitted.
+- What happened: no pull requests were opened or merged and no commits were pushed to any branch that week
+  (checked on GitHub; #132 was the last merge before it, on Nov 29). There was nothing to review or approve.
+- Handover: neither the Week 12 → 13 nor the Week 13 → 14 handover was recorded at the time.
+- Consequences: no steward approvals in Week 13. 林均澔's CP3 code work is #171 (C5, #24).
+- Recorded by: 林均澔
 
 ## 2026-12-13 — No automatic STT correction; 瘻管 stays a known limitation the nurse corrects (#89)
 - Status: accepted (PO 張棨翔, 2026-12-13, PR #156)
