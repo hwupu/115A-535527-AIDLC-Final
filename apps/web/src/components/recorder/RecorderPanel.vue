@@ -1,8 +1,9 @@
 <script setup lang="ts">
 // C2 contract: props (state, level, error, disabled) and emits (start, stop). Keep them; restyle or extend freely.
 // `connection` is optional: without it the panel does not show the server link.
+// `disabledReason` is optional: while `disabled`, it is shown under the button and read with it (#167).
 import { Mic, Square, Wifi, WifiOff } from "@lucide/vue";
-import { computed, onUnmounted, ref, watch } from "vue";
+import { computed, onUnmounted, ref, useId, watch } from "vue";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { RECORDER_MESSAGES, type RecorderState } from "@/composables/useRecorder";
@@ -13,6 +14,7 @@ const props = defineProps<{
   error: string;
   disabled?: boolean;
   connection?: "idle" | "open" | "closed";
+  disabledReason?: string;
 }>();
 defineEmits<{ start: []; stop: [] }>();
 
@@ -22,6 +24,10 @@ const percent = computed(() => Math.round(Math.min(1, Math.max(0, props.level)) 
 // Between the click and the browser's answer the permission prompt may be open (or never shown):
 // say so, and let the nurse cancel instead of staring at a button that seems dead.
 const waiting = computed(() => props.state === "requesting");
+
+// A greyed-out button alone does not say why it will not press (user test U01, #167).
+const reasonId = useId();
+const reason = computed(() => (props.disabled && !recording.value && !waiting.value ? props.disabledReason ?? "" : ""));
 
 // Elapsed time while recording, so the nurse can tell the microphone is really running.
 const seconds = ref(0);
@@ -61,7 +67,13 @@ const link = computed(() =>
         <Square class="size-6" aria-hidden="true" />
         取消
       </Button>
-      <Button v-else-if="!recording" class="min-w-40 text-lg" :disabled="disabled" @click="$emit('start')">
+      <Button
+        v-else-if="!recording"
+        class="min-w-40 text-lg"
+        :disabled="disabled"
+        :aria-describedby="reason ? reasonId : undefined"
+        @click="$emit('start')"
+      >
         <Mic class="size-6" aria-hidden="true" />
         {{ state === "denied" || state === "error" ? "重試錄音" : "開始錄音" }}
       </Button>
@@ -89,6 +101,7 @@ const link = computed(() =>
         {{ link.text }}
       </span>
     </div>
+    <p v-if="reason" :id="reasonId" class="mt-2 text-lg font-semibold" data-test="disabled-reason">{{ reason }}</p>
     <p v-if="waiting" class="mt-2 text-lg">請在瀏覽器跳出的提示中按「允許」使用麥克風。沒有看到提示？按「取消」後改用手動輸入。</p>
     <p v-else-if="message" class="mt-2 text-lg font-semibold text-destructive" role="alert">{{ message }}</p>
     <p v-else-if="recording && connection === 'closed'" class="mt-2 text-lg font-semibold text-destructive" role="alert">
