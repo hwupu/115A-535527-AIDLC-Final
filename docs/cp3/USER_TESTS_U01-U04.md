@@ -178,6 +178,7 @@ by a measurement on recordings. Say so in the report.
 | On paper, A was unsure how to write down the vital signs and found the notation easy to misread; pulse and temperature were missing (baseline run 1) | Free handwriting, no fixed place per value | The tool drafts each vital sign into its own field from the spoken label (血壓, 脈搏, 血氧), and the nurse confirms each one | Tool run 1 (A): pulse and SpO₂ right; systolic BP drafted as 2 and corrected (see the first row). S03 has no temperature, so temperature is not tested |
 | On paper, C paused to convert the date of birth from 民國 to the Western year (baseline run 2) | Mental arithmetic (+1911) | The tool converts the 民國 year in code from the quote, not by the model (`services/llm/app/main.py`, `date_in`); the model had once miscounted 民國87 as 1997 | Unit test (`services/llm/tests/test_stub.py`). Both tool runs: 1958-03-09, right |
 | Paper took 8:05 and 6:51; re-entry was about 40 % of it (baseline) | The paper record is typed in again | The tool drafts from the conversation, so nothing is typed twice | Tool runs: 5:02 and 3:28 (−38 % and −50 %) |
+| A pressed record before giving consent and hesitated (run 1) | The record button is disabled until 「同意，可以錄音」 is chosen, but showed no reason | While consent is not chosen, the panel says 「請先在上方選擇病患是否同意錄音。」 under the button, linked with `aria-describedby`; it disappears after consent, and a refusal keeps 「請手動填寫報告」 (#167) | Web tests (`RecorderPanel.test.ts`, `NurseSession.recorder.test.ts`). Not re-tested with users |
 
 ### Not fixed (say so in the report)
 
@@ -189,7 +190,6 @@ by a measurement on recordings. Say so in the report.
 | 陪同 lost: 「兒子在外面停車」 heard as 「我是在外面停車」 (run 1) | STT error; the quote check then correctly refused the field | Ask about the companion as a separate question. Measure Whisper medium on the GPU (used now; small was used then) on this sentence |
 | 發作時間 drafted as 昨天 (run 2; the card says today) | 「昨天沒有去洗腎」 is in the same sentence as the onset | Add this sentence to the prompt test suite (`eval/cases.json`) as a known failure |
 | Confirmations during a re-draft waited about 40 s (run 1) | A field confirmation waits for the session lock while a draft runs. Speaker changes no longer wait (#102) | Apply the #102 approach (immediate write, one re-draft later) to field confirmations |
-| A pressed record before giving consent and hesitated (run 1) | The record button is disabled until 「同意，可以錄音」 is chosen, but shows no reason (`RecorderPanel.vue`) | Show 「請先選擇病患是否同意錄音」 next to the disabled button, or point to the consent question (#167) |
 | HIS integration (A, C, D) | Out of scope: the AI never writes to a real HIS | Exports are copy, print and JSON; a hospital would need its own integration |
 
 ### What we would test next

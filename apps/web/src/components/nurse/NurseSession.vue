@@ -148,6 +148,7 @@ function select(path: string) {
           :level="recorder.level.value"
           :error="recorder.error.value"
           :disabled="consent !== 'yes'"
+          :disabled-reason="consent === 'unknown' ? '請先在上方選擇病患是否同意錄音。' : ''"
           :connection="connection.ws"
           @start="startRecording"
           @stop="stopRecording"
