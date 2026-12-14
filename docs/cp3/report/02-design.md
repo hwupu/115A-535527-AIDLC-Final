@@ -1,8 +1,7 @@
 <!--
 NOTE FOR EDITORS AND AI AGENTS (not part of the report; HTML comments do not render or print).
 Before the CP3 PDF is built (12/24), check these items and update the report text, then delete this note:
-1. Speaker roles (#102, merged in PR #155): 2.4 "Telling speakers apart" says the switch is off. The PO decides on
-   12/18 whether to turn it on for the demo (DECISIONS.md 2026-12-13). If it is on, change that sentence.
+1. Speaker roles (#102): done. The PO kept them on for the demo and the booth (DECISIONS.md 2026-12-14); 2.4 says so.
 2. PR #156 (瘻管 post-correction): merged as "not adopted"; the 2.4 vocabulary row says so. Nothing left to do.
 3. Load test (#100, merged in PR #159): done. 2.4 gives the design result only; the latency numbers belong in
    the Evaluation section.
@@ -132,12 +131,14 @@ Every change traces to a finding above. The issue and PR numbers refer to the re
 - **Sending the report into the HIS** (U01, U03; U03 and U04 ranked it above the printout). Not doing: the project
   excludes writing to a real HIS and uses simulated data only, so we kept copy text, print and JSON download.
   Re-typing into the HIS remains **the main gap for real use**.
-- **Telling speakers apart** (U02). Built, but off by default (#102, PR #155). The AI labels each line as nurse,
-  patient or family from what is said, and says "unknown" when unsure. A reply of three characters or fewer is
-  always "unknown", and the nurse picks the speaker from a list to correct a line. Only a model we measured may
-  label: gemma4:e4b got 1 of 47 scripted lines wrong, while gemma3:1b labelled a home temperature as the nurse's
-  measurement, so it is refused. We keep the switch off because it was built a week before the presentation. We
-  did not pursue separating speakers by voice (#9), because labels from content answer U02's request.
+- **Telling speakers apart** (U02). Built, and on in the demo and at the booth, but off by default in the code
+  (#102, PR #155). The AI labels each line as nurse, patient or family from what is said, and says "unknown" when
+  unsure. A reply of three characters or fewer is always "unknown", and the nurse picks the speaker from a list to
+  correct a line. Only a model we measured may label: gemma4:e4b got 1 of 47 scripted lines wrong, while gemma3:1b
+  labelled a home temperature as the nurse's measurement, so it is refused. The code default stays off because it
+  was built a week before the presentation; the PO turned it on for the demo after it ran there without failures, at
+  about 1.3 s more per recording (`DECISIONS.md` 2026-12-14). We did not pursue separating speakers by voice (#9),
+  because labels from content answer U02's request.
 - **Several devices at once** (U01). We measured it instead of redesigning it (#100, PR #159). On the workstation,
   1 to 4 devices sent 300 recordings at the same moment and none failed. Drafts slowed as devices were added, so
   we kept the design unchanged and limited the booth to 3 devices recording at once.
