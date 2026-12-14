@@ -15,7 +15,14 @@ export const nurseChecklist: ChecklistItem[] = [
   { id: "fever", question: "目前有發燒、咳嗽或感冒症狀嗎？", fields: ["tocc.fever_cough_cold"] },
   { id: "travel", question: "過去兩個月內有去過國內或國外旅遊嗎？", fields: ["tocc.travel"] },
   { id: "occ", question: "職業？接觸史？群聚？", fields: ["tocc.occupation", "tocc.contact", "tocc.cluster"] },
-  { id: "arms", question: "兩隻手都可以量血壓嗎？", fields: ["measurement.restrictions"], note: "不能碰處戴「禁止治療」手圈" },
+  // The BP site counts too (#177): both tool runs saved a record without it, and a nurse confirmed it is always
+  // recorded when one arm cannot be used.
+  {
+    id: "arms",
+    question: "兩隻手都可以量血壓嗎？",
+    fields: ["measurement.restrictions", "measurement.vitals.bp_site"],
+    note: "不能碰處戴「禁止治療」手圈；記下血壓量哪一手",
+  },
   { id: "cc", question: "這次是哪裡不舒服來掛急診？", fields: ["chief_complaint"], note: "再深入詢問（現在病史）" },
   { id: "dob", question: "出生年月日？", fields: ["patient.dob"] },
   { id: "with", question: "今天有家屬陪同嗎？", fields: ["patient.accompanied_by"] },
