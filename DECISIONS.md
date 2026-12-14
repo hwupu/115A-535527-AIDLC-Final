@@ -30,8 +30,8 @@ Entry format: Status, Context, Decision, Consequences, Decided by. New entries g
   - allergy history and pain score (NRS 0–10) fields, shown as warnings;
   - a 「瘻管？」 suggestion next to the heard word, never a replacement (judged very helpful);
   - marking what a family member reported (家屬代訴).
-- Open for the PO: link the checklist question 「兩隻手都可以量血壓嗎？」 to the BP site as well. This is a safety bug
-  fix, so it fits Week 15 if done before 12/20.
+- Done in Week 15 (PO decision, 2026-12-14): the checklist question 「兩隻手都可以量血壓嗎？」 now needs the BP site as
+  well (#177, PR #178), as a safety bug fix. The AI prompt is unchanged, so the nurse still enters the site.
 - Consequences: the "not checked by a clinician" limit no longer applies to the TTAS rules, the hint words, or the
   answer keys of S01, S03 and S04. It still applies to the other eight scenarios and to the assistant's question
   and answer split of the transcripts. This is one nurse's view.
