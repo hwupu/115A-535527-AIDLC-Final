@@ -234,4 +234,5 @@ report says so.
 
 | ID | Nurse reviewer | Date | Changes requested | Status |
 |---|---|---|---|---|
-| S01–S11 | — | — | — | DRAFT (unreviewed) |
+| S01, S03, S04 | 護理師 (role only) | 2026-12-14 | None; suggested adding allergy history and pain score (NRS), and marking family-reported content | REVIEWED (`docs/cp3/evidence/clinician-check-2026-12-14/`) |
+| S02, S05–S11 | — | — | — | DRAFT (unreviewed) |

@@ -206,8 +206,8 @@ by a measurement on recordings. Say so in the report.
 - The nurse-screen users read from a question list (questions only). The runs measure recording and confirming,
   not how a nurse decides what to ask. The same list was used on paper, so the comparison is fair on this point.
 - The paper baseline (before) with the same four people is in `BASELINE_TEST_FORM_FILLED.md` (#151): 8:05 and 6:51 on paper, against 5:02 and 3:28 with the tool.
-- The answer-key scoring, and the split of the transcript into questions and answers, were done by the coding
-  assistant. A nurse should check both (#143).
+- A nurse confirmed the S03 and S01 answer keys on 2026-12-14 (#143). The scoring against them, and the split of the
+  transcript into questions and answers, were done by the coding assistant.
 - The AI wait times are from when Ollama ran on the CPU. On the GPU a draft takes about 1 s; a new timed run is
   needed before reporting a current figure.
 - The facilitator also reported the observations, and no one else watched the runs.
