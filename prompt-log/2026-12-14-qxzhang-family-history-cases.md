@@ -18,7 +18,7 @@ and open an issue.
 
 ## Outcome
 - Kept: the cases as known failures; the prompt is not changed here.
-- Corrected: T18 first looked like it dropped 氣喘 in 5 of 6 runs. Those were identical requests sent back to back;
-  after a different request it passes every time. The README records this, and repeats are now counted only when
-  each follows a different request.
+- Corrected twice: T18 first looked like it dropped 氣喘 in 5 of 6 runs (identical requests back to back), then like
+  it passed whenever a different request came first. A later run showed neither holds: 氣喘 was found in 12 of 44
+  calls that day, depending on what Ollama had processed before. The README records T18 as unstable.
 - Left for later: prompt v6, and whether 相關病史 should be confirmed one by one (#113).

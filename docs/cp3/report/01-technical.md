@@ -96,7 +96,8 @@ retrieval: the model is not allowed to use outside knowledge ([`DECISIONS.md`][d
   Docker build on every PR.
 - Prompt test suite ([`eval/cases.json`][cases], 18 cases): prompt v5 on gemma4:e4b passes 10/12 whole cases and
   36/43 fields on T01–T14, the same on 2026-11-22, 2026-12-10 and 2026-12-14 ([evidence][ps]). T15–T18, added from
-  the Week 15 ethics review, pass 1/4: a relative's illness is filed as the patient's history ([#174], [evidence][ps14]). `TODO(12/21)`: re-run on the demo commit.
+  the Week 15 ethics review, pass 1/4: a relative's illness is filed as the patient's history ([#174], [evidence][ps14]).
+  T18's pass is unstable: at temperature 0 its answer still depended on earlier requests (氣喘 found in 12 of 44 calls). `TODO(12/21)`: re-run on the demo commit.
 - STT on the workstation GPU (18 sentences, plain and masked): Whisper medium 0.3 s per clip; medical-term
   character error 0.087 without and 0.049 with the vocabulary hint, and no inserted terms ([evidence][stt]).
 - Version demoed at the Final Presentation: `TODO(12/21)` commit on `main`; fixes after 12/21 are listed here.
