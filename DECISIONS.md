@@ -1,9 +1,29 @@
 # Decisions Log
 
-**Current code steward: 吳普軒 (Week 14, Dec 7 – 13), per the confirmed rotation.** Rotation schedule: `README.md`.
-Update this line via PR at every handover. Week 9 (劉順松) now has a retrospective evidence record below; a completed handover or formal review during that week is not verified. Week 10 (林均澔) was also recorded late. Week 13 (林均澔, Nov 30 – Dec 6) was also recorded late (entry below); neither the Week 12 → 13 nor the Week 13 → 14 handover was recorded. Retrospective documentation must distinguish evidenced implementation from steward actions.
+**Current code steward: 張棨翔 (Week 15, Dec 14 – 20), per the confirmed rotation.** Rotation schedule: `README.md`.
+Update this line via PR at every handover. Week 9 (劉順松) now has a retrospective evidence record below; a completed handover or formal review during that week is not verified. Week 10 (林均澔) was also recorded late. Week 13 (林均澔, Nov 30 – Dec 6) was also recorded late (entry below); neither the Week 12 → 13 nor the Week 13 → 14 handover was recorded. The Week 14 → 15 handover is recorded below (2026-12-13). Retrospective documentation must distinguish evidenced implementation from steward actions.
 
 Entry format: Status, Context, Decision, Consequences, Decided by. New entries go at the top of the 2026-11 block.
+
+## 2026-12-13 — Week 14 → 15 handover: 吳普軒 to 張棨翔
+- Status: proposed by 吳普軒; 張棨翔 confirms by approving this PR. The 15-minute checklist walkthrough (PR template,
+  CI green, `DECISIONS.md`, no real data or keys) is still to be done on 12/14.
+- Context: Week 15 (Dec 14 – 20) is the Buffer sprint (`docs/ROADMAP.md`): feature freeze, poster printed Dec 17,
+  `main` frozen Dec 20. From Week 15 only bug fixes and changes the demo needs are merged (`README.md`).
+- Open PRs at handover, both by 吳普軒, each waiting for 張棨翔's review:
+  - #166 (#149, CP3 Design section): 張棨翔 requested changes on 12/13; all seven points were addressed the same
+    day.
+  - #169 (#167, the record button says why it cannot start before consent): a user-test fix, so it fits the
+    Week 15 rule.
+- Risks and dates for Week 15:
+  - The PO decides on 12/18 whether speaker roles (#102) are on for the demo; the switch is off by default.
+  - The poster (#147) is done; the team confirms names and numbers on 12/16 and it is printed on 12/17. Its QR code
+    holds the demo URL, so the PDF is kept out of the repo.
+  - 張棨翔 is the author of most open work. The steward cannot be the only approver of an own PR, so 吳普軒,
+    劉順松 or 林均澔 reviews 張棨翔's PRs this week.
+  - Nothing is known to be broken on `main`; CI was green before each merge on 12/13.
+- Next: Week 16 (Dec 21 – 27, the presentation week) is 吳普軒 again; 張棨翔 hands over by PR on 12/20 or 12/21.
+- Decided by: the rotation in `README.md`; recorded by 吳普軒, with Claude Code drafting
 
 ## 2026-12-06 — Week 13 steward (林均澔): no pull requests that week
 - Status: recorded late (2026-12-14)
@@ -127,8 +147,8 @@ Entry format: Status, Context, Decision, Consequences, Decided by. New entries g
   limit cuts. Supersedes "whole clip after stop" for long recordings; a short recording is still one clip.
 - Decided by: 張棨翔 (PO)
 
-## 2026-12-10 — Week 14 steward (吳普軒): reviews so far
-- Status: in progress; completed at the handover to 張棨翔 (Week 15) on 2026-12-14
+## 2026-12-10 — Week 14 steward (吳普軒): record of the week
+- Status: completed 2026-12-13 (handover entry above)
 - Context: 吳普軒 is the code steward for Week 14 (Dec 7 – 13). The course page shows CP3 due 2026-12-14. 吳普軒
   heard in class that it moves to 12/20; the class date is not recorded and 張棨翔 did not hear it, so the plan
   keeps 12/14 until E3 or the course page changes (agreed in the #139 review). The CP3 rubric and submission template
@@ -153,7 +173,19 @@ Entry format: Status, Context, Decision, Consequences, Decided by. New entries g
     (`cc156fd`) and #140 (`c4a7653`). Each approval names what was checked and asks one question.
   - #144 (#89, Whisper vocabulary hint, 張棨翔) approved and merged 2026-12-10 (`00b5cc3`). Checked: 9 stt tests and
     ruff passed; the hint can be turned off. Asked who confirms the 待確認 term list with a clinician.
-- Open at the time of writing: #138, #139.
+- Dec 11 – 13:
+  - 吳普軒's #138 (#113) and #139 (this record) were approved by 張棨翔 after changes requested, and merged on 12/10.
+  - #145 (#112, recording in parts) approved; 張棨翔 merged it on 12/13.
+  - #146 (#143, TTAS version and clinician sheet) approved and merged 12/10.
+  - #154 (#148, Technical section) approved; 張棨翔 merged it on 12/13.
+  - #156 (#89, 瘻管): the review found the post-correction inserting 瘻管 where nobody said it; the code was removed
+    and the PR merged as "not adopted" (entry above, 2026-12-13).
+  - Approved and merged on 12/13 after merging `main` into each branch and a green CI: #155, #157, #158, #159,
+    #160, #161, #164, then #162, #165, #168. Only `DECISIONS.md` conflicted, except #155 (`.env.example` and
+    `services/llm/app/main.py`, both sides kept, llm and api tests passed before the push).
+  - #163 (#24) was closed by PO decision; 林均澔 opens their own PR, with the branch kept for reference.
+  - 吳普軒 finished the poster (#147) and opened #166 (#149) and #169 (#167).
+- Open at handover: #166, #169 (handover entry above).
 - Consequences: 張棨翔 has completed a CP3 revision cycle (changes requested → updated → approved), on #136, #137 and
   #140. Reviewers still request changes only for real problems, never to meet the count.
 - Recorded by: 吳普軒, with Claude Code drafting
