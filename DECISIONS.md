@@ -5,6 +5,21 @@ Update this line via PR at every handover. Week 9 (劉順松) now has a retrospe
 
 Entry format: Status, Context, Decision, Consequences, Decided by. New entries go at the top of the 2026-11 block.
 
+## 2026-12-14 — Speaker roles on for the demo and the 12/21 booth (#102)
+- Status: accepted (PO 張棨翔, 2026-12-14)
+- Context: the 2026-12-13 entry built speaker roles behind `SPEAKER_ROLES`, off by default, and turned them on for
+  the demo "only if it works on the workstation by 12/18". The demo has run with them on since 12/13, including
+  after the 12/13 redeploy from `main`. A 1-device smoke test there had no failures.
+- Decision: keep `SPEAKER_ROLES=on` in the demo environment for the 12/21 booth and the demo video (#152). The code
+  default stays off, so a fresh clone behaves as before.
+- Consequences:
+  - About 1.3 s more per clip (#100). The booth still limits recording to 3 devices at once.
+  - The report says speaker roles are on in the demo. The Design section's "we keep the switch off" sentence (2.4)
+    needs updating by its owner.
+  - If labels go wrong at the booth, the nurse corrects them from the list. Turning the switch off needs only an
+    env change and an api restart.
+- Decided by: 張棨翔 (PO), drafted with Claude Code
+
 ## 2026-12-13 — Week 14 → 15 handover: 吳普軒 to 張棨翔
 - Status: proposed by 吳普軒; 張棨翔 confirms by approving this PR. The 15-minute checklist walkthrough (PR template,
   CI green, `DECISIONS.md`, no real data or keys) is still to be done on 12/14.
