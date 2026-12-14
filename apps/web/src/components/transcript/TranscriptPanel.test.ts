@@ -78,6 +78,22 @@ describe("TranscriptPanel", () => {
     expect(w.find('[data-test="highlight-missing"]').text()).toContain("找不到這句來源：「左手有洗腎的瘻管」");
   });
 
+  // The api accepts quotes against transcript_of(): lines joined with "\n", speakers labelled when roles are on.
+  it.each([
+    ["a quote with a speaker label", "病患：左手不行", true],
+    ["a quote across two lines", "左手不行\n有洗腎", false],
+    ["a labelled quote across two lines", "左手不行\n家屬：有洗腎", true],
+  ])("does not report %s as missing", (_name, highlight, speakerRoles) => {
+    const segments = [seg("a", "左手不行", 0), seg("b", "有洗腎", 3, { speaker: "family" })];
+    const w = mount(TranscriptPanel, { props: { segments, highlight, speakerRoles } });
+    expect(w.find('[data-test="highlight-missing"]').exists()).toBe(false);
+  });
+
+  it("still reports a labelled quote as missing while speaker roles are off", () => {
+    const w = mount(TranscriptPanel, { props: { segments: [seg("a", "左手不行", 0)], highlight: "病患：左手不行" } });
+    expect(w.find('[data-test="highlight-missing"]').exists()).toBe(true);
+  });
+
   it("follows new lines at the bottom, but offers a button after scrolling up", async () => {
     const lines = [seg("a", "一", 0), seg("b", "二", 4)];
     const w = mount(TranscriptPanel, { props: { segments: lines, highlight: null }, attachTo: document.body });

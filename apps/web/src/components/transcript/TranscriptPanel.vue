@@ -1,8 +1,8 @@
 <script setup lang="ts">
 // C3 / C5 contract: props (segments, highlight) only. `highlight` is the source sentence of the field the nurse tapped.
 // C3: segments appear as they arrive, with a timestamp; partial (not final) results are marked in words.
-// C5: exact-substring highlight (the api only keeps quotes found in the transcript). If the quote is no longer
-// in any line, say so instead of silently highlighting nothing (#24).
+// C5: exact-substring highlight per line (the api only keeps quotes found in the transcript). If the quote is
+// not in the transcript at all, say so instead of silently highlighting nothing (#24).
 import { ArrowDown } from "@lucide/vue";
 import { computed, nextTick, ref, watch } from "vue";
 import type { Speaker, TranscriptSegment } from "@/api";
@@ -31,7 +31,17 @@ function parts(text: string) {
   return i < 0 || !span ? { before: text, match: "", after: "" } : { before: text.slice(0, i), match: span, after: text.slice(i + span.length) };
 }
 
-const missing = computed(() => !!props.highlight && !props.segments.some((s) => s.text.includes(props.highlight!)));
+// "Not found" uses the same text the api checks quotes against (transcript_of in services/api/app/main.py):
+// lines joined with "\n", and with speaker roles on, known speakers labelled "病患：…". A quote that carries a
+// label or spans two lines is still in the transcript, so it must not be reported missing (#171 review).
+const LABELS: Partial<Record<Speaker, string>> = { nurse: "護理師", patient: "病患", family: "家屬" };
+const joined = (labelled: boolean) =>
+  props.segments.map((s) => (labelled && LABELS[s.speaker] ? `${LABELS[s.speaker]}：${s.text}` : s.text)).join("\n");
+const missing = computed(() => {
+  const span = props.highlight;
+  if (!span) return false;
+  return !joined(false).includes(span) && !(props.speakerRoles && joined(true).includes(span));
+});
 
 // Follow new lines only while the list is at the bottom; after scrolling up to read, offer a button instead.
 const following = ref(true);
