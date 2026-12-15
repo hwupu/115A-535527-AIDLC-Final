@@ -37,6 +37,16 @@ describe("nurse checklist (#87)", () => {
     expect(occ).toMatchObject({ status: "AI 草稿", jumpTo: "tocc.contact" });
   });
 
+  it("the arms question also needs the BP site: a restricted arm with no site is only partly asked (#177)", () => {
+    const arms = (set: Record<string, FieldStatus>) => checklistRows(withFields(set)).find((r) => r.id === "arms")!;
+    expect(arms({ "measurement.restrictions": "AI 草稿" })).toMatchObject({
+      status: "部分",
+      missing: ["血壓量測部位"],
+      jumpTo: "measurement.vitals.bp_site",
+    });
+    expect(arms({ "measurement.restrictions": "護理師已確認", "measurement.vitals.bp_site": "護理師已確認" }).status).toBe("護理師已確認");
+  });
+
   it("jumps to the field when a question is tapped, and can be collapsed", async () => {
     const wrapper = mount(ChecklistPanel, { props: { fields: withFields({ "tocc.travel": "AI 草稿" }) } });
     expect(wrapper.text()).toContain("已回答 1 / 8");
