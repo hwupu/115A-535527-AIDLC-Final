@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // C3 / C5 contract: props (segments, highlight) only. `highlight` is the source sentence of the field the nurse tapped.
 // C3: segments appear as they arrive, with a timestamp; partial (not final) results are marked in words.
-// PLACEHOLDER(C5): exact-substring highlight; C5 adds fuzzy matching across segments.
+// C5: exact-substring highlight per line (the api only keeps quotes found in the transcript). If the quote is
+// not in the transcript at all, say so instead of silently highlighting nothing (#24).
 import { ArrowDown } from "@lucide/vue";
 import { computed, nextTick, ref, watch } from "vue";
 import type { Speaker, TranscriptSegment } from "@/api";
@@ -29,6 +30,18 @@ function parts(text: string) {
   const i = span ? text.indexOf(span) : -1;
   return i < 0 || !span ? { before: text, match: "", after: "" } : { before: text.slice(0, i), match: span, after: text.slice(i + span.length) };
 }
+
+// "Not found" uses the same text the api checks quotes against (transcript_of in services/api/app/main.py):
+// lines joined with "\n", and with speaker roles on, known speakers labelled "病患：…". A quote that carries a
+// label or spans two lines is still in the transcript, so it must not be reported missing (#171 review).
+const LABELS: Partial<Record<Speaker, string>> = { nurse: "護理師", patient: "病患", family: "家屬" };
+const joined = (labelled: boolean) =>
+  props.segments.map((s) => (labelled && LABELS[s.speaker] ? `${LABELS[s.speaker]}：${s.text}` : s.text)).join("\n");
+const missing = computed(() => {
+  const span = props.highlight;
+  if (!span) return false;
+  return !joined(false).includes(span) && !(props.speakerRoles && joined(true).includes(span));
+});
 
 // Follow new lines only while the list is at the bottom; after scrolling up to read, offer a button instead.
 const following = ref(true);
@@ -68,6 +81,9 @@ watch(
 <template>
   <section class="relative flex min-h-0 flex-1 flex-col rounded-lg border border-border bg-card" aria-label="逐字稿">
     <h2 class="px-3 pt-2 text-lg font-bold">逐字稿</h2>
+    <p v-if="missing" class="mx-3 mt-1 rounded-md bg-muted px-2 py-1 text-base" role="status" data-test="highlight-missing">
+      逐字稿中找不到這句來源：「{{ highlight }}」，請直接核對欄位內容。
+    </p>
     <div ref="box" class="min-h-48 flex-1 overflow-y-auto px-3 pt-1 pb-2" aria-live="polite" @scroll="onScroll">
       <p v-if="!segments.length" class="text-lg text-muted-foreground">尚無內容。開始錄音後，對話會顯示在這裡。</p>
       <ul class="grid gap-1.5">
