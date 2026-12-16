@@ -27,7 +27,7 @@ to ask (questions only, no answers) in both conditions ([tool runs][ut-list], [p
 - Both final records were scored against the scenario's 16-field answer key. A nurse checked the answer keys of
   S01 and S03 on 2026-12-14 and marked every row correct ([clinician check][clin]).
 
-## 3.2 Outcome: the record is finished about 40 % faster
+## 3.2 Outcome: the record took 38–50 % less time in two paired runs
 
 | Run | Paper + re-entry | of which re-entry | With the tool | Difference |
 |---|---:|---:|---:|---:|
@@ -87,7 +87,8 @@ The scenarios differ (S03 is longer, with a fistula, a wristband and two BP valu
 
 What the nurse sees when the AI is wrong: every drafted value carries its quote, a value without a quote in the
 transcript is dropped, and nothing reaches the physician until the nurse confirms it (Technical section 1.4). In
-the two user runs the nurses confirmed 17 and 18 drafts and changed 1 value each ([user tests §3][ut-time]).
+the two user runs, during the checking interval logged in the audit trail, the nurses confirmed 17 and 18 drafts
+and changed 1 value each ([user tests §3][ut-time]).
 
 ## 3.5 What did not work
 
