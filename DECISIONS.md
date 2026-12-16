@@ -33,18 +33,40 @@ Entry format: Status, Context, Decision, Consequences, Decided by. New entries g
     and draft all worked) and turned the route off. On 12/15 the workstation rebooted; the demo containers have no
     restart policy, so the demo stayed down until it was started again on `main` (`de107d5`), with Whisper and
     gemma4 back on the GPU.
+  - 12/16: 劉順松 opened #181 (#41, audit analyzer). 林均澔 requested changes the same evening for three points:
+    the confirmation time started at `session_created`, so a visit where the patient answers on the tablet first
+    also counted the patient's answering and waiting time (start at `session_claimed` when present); the synthetic
+    SQLite tests were not in the repo; the PR description lacked parts of the template. 劉順松 updated all three the
+    same day (`session_claimed` start, `eval/test_audit_metrics.py` with both flows) and asked for a second review.
+  - 12/16: 林均澔 opened #182 (#51, Evaluation section draft, with `TODO(#41)` for 劉順松's numbers) and #183 (#53,
+    Final Presentation talk, visitor script and Q&A). 林均澔 approved 張棨翔's #175 and #176. 劉順松 reviewed #175
+    (T15–T18 cases and expected answers are sound; one non-blocking suggestion on wording).
+  - 12/16: the PO asked by LINE that 劉順松 and 林均澔 review each other's work (劉順松: #182, #183, #175; 林均澔: a
+    second review of #181, #176, then #150) and offered 林均澔 two parts of #50: the appendix (`05-appendix.md`) and
+    the steps to join the sections into `Group01_CP3_report.pdf`. So that 劉順松 can run #181 without the
+    workstation, the PO gives him a copy of the demo database (simulated visits only; not committed).
+  - 12/16: demo video (#152) done. The 5-minute version is on YouTube, unlisted (https://youtu.be/3dpFVylpZUc, 4:19);
+    the 1–3 minute backup for the booth is an mp4 that is played offline. All three other members watched it (LINE).
+    Both acceptance boxes were ticked and #152 was closed as completed.
+  - The poster for the Final Presentation is printed (due 12/17).
+  - The CP3 page lists three outcomes per student: one more merged PR with substantive code since CP2, one PR with a
+    full revision cycle, and code steward at least twice, recorded in this file. On 12/16: 吳普軒 and 林均澔 meet
+    all three (steward W8 and W14; W10 and W13). 張棨翔 meets the first two; the second steward week (W15) counts
+    once this entry is merged (W11 is already recorded). 劉順松 was steward in W9 and W12; the code PR and the
+    revision cycle both depend on #181.
   - Reviews, issue comments and board changes were posted by Claude Code under 張棨翔's account on 張棨翔's explicit
     instruction (`AI_USAGE_GUIDELINES.md` v0.3). 張棨翔 pressed every merge and is accountable for them.
 - Open on 12/16:
-  - 張棨翔's #175 (#174) and #176 (#143, #34), each waiting for 吳普軒's approval.
-  - 劉順松: #41 and #150. 林均澔: #51 (with 劉順松's numbers) and #53.
+  - 張棨翔's #175 (#174) and #176 (#143, #34): approved by 林均澔; waiting for the other reviews the PO asked for.
+  - 劉順松: #181 (#41, second review by 林均澔), the numbers for `TODO(#41)`, and #150 (not started).
+  - 林均澔: #182 (#51) and #183 (#53), waiting for 劉順松's review; the appendix and PDF steps for #50.
+  - 張棨翔: `TODO(12/21)` in `01-technical.md` (demo commit, prompt-suite re-run) and the E3 submission (#50).
 - Risks for the rest of the week:
-  - 劉順松 has no code PR merged since CP2. #41 has to merge before `main` freezes on 12/20 to meet the CP3
-    individual requirement.
-  - The Evaluation (#51) and Team process (#150) report sections are not started.
-  - The demo video (#152) is not recorded yet.
+  - 劉順松 has no code PR merged since CP2. #181 has to merge before `main` freezes on 12/20 to meet the CP3
+    per-student outcomes.
+  - The Team process section (#150, 12 points) is not started.
 - Consequences: 林均澔 completed a CP3 revision cycle on #171 (changes requested → updated → approved). Changes were
-  requested only for real problems.
+  requested only for real problems. Once 林均澔 approves the update, #181 is 劉順松's revision cycle as well.
 - Recorded by: 張棨翔, with Claude Code drafting
 
 ## 2026-12-14 — Speaker roles on for the demo and the 12/21 booth (#102)
