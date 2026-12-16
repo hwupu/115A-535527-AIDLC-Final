@@ -5,6 +5,48 @@ Update this line via PR at every handover. Week 9 (劉順松) now has a retrospe
 
 Entry format: Status, Context, Decision, Consequences, Decided by. New entries go at the top of the 2026-11 block.
 
+## 2026-12-16 — Week 15 steward (張棨翔): record of the week
+- Status: in progress; completed by the Week 15 → 16 handover PR to 吳普軒 (12/20 or 12/21)
+- Context: 張棨翔 is the code steward for Week 15 (Dec 14 – 20), the Buffer sprint: feature freeze, `main` frozen
+  Dec 20. 張棨翔 also wrote most of the open work, so another member approves 張棨翔's PRs (handover entry below).
+- Handover from Week 14: 張棨翔 approved #170 on 12/14. The 15-minute checklist walkthrough with 吳普軒 was done.
+- What happened (Taiwan time):
+  - 12/14: the PRs open at handover were approved and merged: #166 (#149, Design section; the seven points of the
+    12/13 change request were all addressed; `5c676f6`) and #169 (#167, consent hint on the record button;
+    `6339cf0`). Also #170 (`f97ba5a`) and 林均澔's #172 (Week 13 record; `f6eb1d2`), after resolving its
+    `DECISIONS.md` conflict by keeping both entries.
+  - 12/14: "Request changes" on 林均澔's #171 (#24, C5), for a real problem: 「找不到這句來源」 was shown for quotes
+    the api accepts (with a speaker label, or across two lines), because the panel checked each line alone. The PR
+    description also lacked the AI-assistance section, the "I read every line" box and a prompt-log. 林均澔 fixed
+    both the same day, with tests. 吳普軒 approved on 12/14; 張棨翔 approved on 12/16 after checking each point
+    against the api's `transcript_of`. Merged 12/16 (`7994b9d`).
+  - 張棨翔's own PRs, each approved by 吳普軒 before the merge: #173 (#152, demo video script; `f23a423`), #178 (#177,
+    the checklist asks for the BP site, a safety fix from the clinician check; `088473f`) and #179 (#102, speaker
+    roles stay on in the demo; `2147f8b`). 張棨翔 approved 吳普軒's #180 (Design 2.4 follows #179; `de107d5`), merged
+    after #179 because it cites that entry.
+  - 12/15: #176 (#143) conflicted with #179 in `DECISIONS.md`; resolved by keeping both entries.
+  - Board: after the clinician check, #42 and #43 were closed as completed and #45 and #46 as not planned (12/14).
+    By PO decision on 12/16, #27 (physician sees the full transcript and the first AI draft) was closed as not
+    planned (feature freeze; it needs a new API), and #41 was narrowed (the error-injection tool is dropped).
+  - Demo (#153): on 12/14 the ollama container had lost the GPU (NVML error) and was restarted once another user's
+    job had finished. 張棨翔 then tested the HTTPS address with a phone and a second laptop (microphone, transcript
+    and draft all worked) and turned the route off. On 12/15 the workstation rebooted; the demo containers have no
+    restart policy, so the demo stayed down until it was started again on `main` (`de107d5`), with Whisper and
+    gemma4 back on the GPU.
+  - Reviews, issue comments and board changes were posted by Claude Code under 張棨翔's account on 張棨翔's explicit
+    instruction (`AI_USAGE_GUIDELINES.md` v0.3). 張棨翔 pressed every merge and is accountable for them.
+- Open on 12/16:
+  - 張棨翔's #175 (#174) and #176 (#143, #34), each waiting for 吳普軒's approval.
+  - 劉順松: #41 and #150. 林均澔: #51 (with 劉順松's numbers) and #53.
+- Risks for the rest of the week:
+  - 劉順松 has no code PR merged since CP2. #41 has to merge before `main` freezes on 12/20 to meet the CP3
+    individual requirement.
+  - The Evaluation (#51) and Team process (#150) report sections are not started.
+  - The demo video (#152) is not recorded yet.
+- Consequences: 林均澔 completed a CP3 revision cycle on #171 (changes requested → updated → approved). Changes were
+  requested only for real problems.
+- Recorded by: 張棨翔, with Claude Code drafting
+
 ## 2026-12-14 — Speaker roles on for the demo and the 12/21 booth (#102)
 - Status: accepted (PO 張棨翔, 2026-12-14)
 - Context: the 2026-12-13 entry built speaker roles behind `SPEAKER_ROLES`, off by default, and turned them on for
@@ -21,8 +63,8 @@ Entry format: Status, Context, Decision, Consequences, Decided by. New entries g
 - Decided by: 張棨翔 (PO), drafted with Claude Code
 
 ## 2026-12-13 — Week 14 → 15 handover: 吳普軒 to 張棨翔
-- Status: proposed by 吳普軒; 張棨翔 confirms by approving this PR. The 15-minute checklist walkthrough (PR template,
-  CI green, `DECISIONS.md`, no real data or keys) is still to be done on 12/14.
+- Status: accepted. 張棨翔 approved #170 on 2026-12-14. The 15-minute checklist walkthrough (PR template, CI
+  green, `DECISIONS.md`, no real data or keys) was done with 吳普軒 in Week 15 (Week 15 record above).
 - Context: Week 15 (Dec 14 – 20) is the Buffer sprint (`docs/ROADMAP.md`): feature freeze, poster printed Dec 17,
   `main` frozen Dec 20. From Week 15 only bug fixes and changes the demo needs are merged (`README.md`).
 - Open PRs at handover, both by 吳普軒, each waiting for 張棨翔's review:
