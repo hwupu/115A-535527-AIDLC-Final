@@ -120,4 +120,4 @@ Checked against the final saved record in the system (`✓` correct, `✗` wrong
   - The field lists differ by scenario (see `TOOL_RUNS_FINAL_RECORD.md`), so compare "fields wrong or missing out of 16", not field by field.
   - No counterbalancing (all participants completed the AI tool run in November before the paper baseline in December).
   - Times come from the stopwatch. The system entry ran on another computer whose database was not kept, so they cannot be checked against an audit log. The handwritten totals differ from the computed ones by 1–5 s (3:21 vs 3:22; 6:56 vs 6:51); the computed values are used.
-  - The answer-key scoring needs a nurse's check (#143).
+  - A nurse confirmed the S01 answer key on 2026-12-14 (#143); the scoring against it was done by the coding assistant.

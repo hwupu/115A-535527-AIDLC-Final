@@ -5,6 +5,38 @@ Update this line via PR at every handover. Week 9 (劉順松) now has a retrospe
 
 Entry format: Status, Context, Decision, Consequences, Decided by. New entries go at the top of the 2026-11 block.
 
+## 2026-12-14 — Clinician check: a nurse confirmed the TTAS rules, the hint words and the answer keys (#143, #34, #89)
+- Status: proposed; the PO confirms in the PR
+- Context: the 2026-11-24 TTAS decision required a clinician to check the rules. The #89 word list and the
+  scenarios were marked 待確認 or DRAFT. The three sheets were given to one nurse together (#143).
+- Result (one nurse, 2026-12-14, role only; `docs/cp3/evidence/clinician-check-2026-12-14/`):
+  - TTAS: all 61 criteria and the 4 synonym lists ✓. The thresholds match the official table. "Reference only, never
+    selected, hidden while inputs are drafts" was judged clinically acceptable.
+  - STT: all 27 hint words ✓, none to remove. Not correcting automatically was judged safe. 瘻管 is the standard
+    spelling.
+  - Scenarios: every answer-key row for S01, S03 and S04 ✓.
+- What it settles:
+  - The scoring of the user tests and the paper baseline stands. In S03 the onset is 今天, so the AI's 昨天 was
+    wrong.
+  - The BP site is always recorded when one arm has a fistula ("病人安全與醫院評鑑稽核重點"). This confirms the
+    missing BP site as the most important open finding (`docs/cp3/USER_TESTS_U01-U04.md` §4).
+- Suggestions already in place: a denied complaint does not match (#141, PR #157); with several complaints the most
+  severe level wins (`ttas.py`, `reference()`); 「會喘」 already matches 喘.
+- Suggestions not done before the 12/20 freeze (Week 15 merges only bug fixes and demo needs); listed as next
+  steps in the report:
+  - more complaint words, e.g. 呼吸費力, 有痰, 心口痛, 胸口緊緊的, 壓迫感, 寒顫, 燒不退;
+  - more hint words: 心悸, 血便／黑便, 意識不清, 嗜睡, 畏寒. These need the 36-clip benchmark re-run, to check that
+    they insert no terms;
+  - allergy history and pain score (NRS 0–10) fields, shown as warnings;
+  - a 「瘻管？」 suggestion next to the heard word, never a replacement (judged very helpful);
+  - marking what a family member reported (家屬代訴).
+- Done in Week 15 (PO decision, 2026-12-14): the checklist question 「兩隻手都可以量血壓嗎？」 now needs the BP site as
+  well (#177, PR #178), as a safety bug fix. The AI prompt is unchanged, so the nurse still enters the site.
+- Consequences: the "not checked by a clinician" limit no longer applies to the TTAS rules, the hint words, or the
+  answer keys of S01, S03 and S04. It still applies to the other eight scenarios and to the assistant's question
+  and answer split of the transcripts. This is one nurse's view.
+- Decided by: 張棨翔 (PO), drafted with Claude Code
+
 ## 2026-12-14 — Speaker roles on for the demo and the 12/21 booth (#102)
 - Status: accepted (PO 張棨翔, 2026-12-14)
 - Context: the 2026-12-13 entry built speaker roles behind `SPEAKER_ROLES`, off by default, and turned them on for
