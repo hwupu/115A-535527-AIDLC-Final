@@ -3,7 +3,7 @@
 - Date: 2026-12-17
 - Tool / model: Claude Code / Claude Opus 5.5
 - Who: 吳普軒
-- PR: (this PR)
+- PR: #187
 
 ## Asked
 Can the CP3 demo video (https://www.youtube.com/watch?v=3dpFVylpZUc) go in the README? Then: we don't need the
