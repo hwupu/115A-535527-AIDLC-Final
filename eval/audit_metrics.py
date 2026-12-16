@@ -47,7 +47,9 @@ def analyze(db, visits):
             )
         ]
         counts = Counter(event["type"] for event in events)
-        start = next((event for event in events if event["type"] == "session_created"), None)
+        start = next((event for event in events if event["type"] == "session_claimed"), None)
+        if start is None:
+            start = next((event for event in events if event["type"] == "session_created"), None)
         confirmation = next((event for event in events if event["type"] == "report_confirmed"), None)
         seconds = None
         if start and confirmation:
@@ -80,6 +82,7 @@ def analyze(db, visits):
 
         output.append({
             "visit": visit if visits else len(output) + 1,
+            "confirmation_start_event": start["type"] if start else None,
             "confirmation_seconds": seconds,
             "value_edit_actions": edit_actions,
             "distinct_fields_changed": len(changed_fields),
