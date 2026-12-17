@@ -16,3 +16,10 @@
 - Kept: structure following the course's Evaluation criteria (outcome evidence, method, what didn't work, limitations).
 - Changed: the GPU latency sentence, after checking it against the load-test table (one device 2.6–3.0 s median, not "about 1 s").
 - Rejected (and why): counting the testers' ratings as outcome evidence; the scoring contradicts their completeness answer.
+
+## 2026-12-17 — Audit rerun by 劉順松 (@414551016)
+
+- Tool / model: OpenAI Codex (GPT-6).
+- Instruction: Run the #181 analyzer on a demo SQLite copy and fill TODO(#41) using the two official simulated visits.
+- Output: Read-only rerun of SIM-000008 and SIM-000010, cross-check of the three individual LLM latencies, and the audit table in §3.2.
+- Kept the original paired comparison and linked the exact rerun results, including the three-sample interpolated p95, in [#41](https://github.com/hwupu/115A-535527-AIDLC-Final/issues/41#issuecomment-7809028829).
