@@ -44,8 +44,20 @@ Sources: paper times and re-entry share, [baseline §2 and §4][base-time]; tool
   on, a draft arrived after a median of 2.6–3.0 s for one device and a p95 of 7.1–7.6 s with three devices
   recording at once ([load test][load]). We have not re-timed a
   full run since, so we report the slower November times.
-- 劉順松's audit analyzer ([#181]) reads the same two sessions from the demo database. `TODO(#41)`: its confirmation
-  time and LLM latency for SIM-000008 and SIM-000010, once it is re-run on the workstation database.
+
+**Audit rerun ([#41], [#181], [run output][audit-rerun]).** We ran the merged analyzer read-only against a copy of
+the December 16 demo SQLite snapshot and selected the two simulated visits from the tool runs.
+
+| Simulated visit | Confirmation interval (s) | Start event | Value edits / distinct fields changed | Draft acceptances | Individual LLM extraction latencies (s) |
+|---|---:|---|---:|---:|---|
+| SIM-000008 | 302.135 | `session_created` | 1 / 1 | 17 | 117.113, 39.962 |
+| SIM-000010 | 207.638 | `session_created` | 1 / 1 | 18 | 50.772 |
+
+Neither visit logged `session_claimed`, so the analyzer measured from `session_created` through the first
+`report_confirmed`. The first rerun interval is about 0.065 s shorter than the value in the original user-test
+timeline. The paired comparison above retains the published timeline values. A value edit changed a stored
+field value. Accepting a draft was counted separately. All three successful extractions had valid timing
+values (median 50.772 s). The run output records the interpolated p95 for reproducibility.
 
 ## 3.3 Outcome: the record was not more complete
 
@@ -151,3 +163,4 @@ and changed 1 value each ([user tests §3][ut-time]).
 [corr]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/docs/cp3/evidence/stt-corrections-2026-12-13
 [spk]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/docs/cp3/evidence/speakers-2026-12-13
 [load]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/docs/cp3/evidence/load-test-2026-12-13
+[audit-rerun]: https://github.com/hwupu/115A-535527-AIDLC-Final/issues/41#issuecomment-7809028829
