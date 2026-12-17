@@ -75,8 +75,8 @@ opinions as outcome evidence. The errors had three causes:
 1. **A field the AI never drafted.** Both tool runs left the arm used for blood pressure empty. It was said only
    inside 「血壓量右手」, the AI did not draft it, and an empty field gives the nurse nothing to confirm. For a
    patient with a dialysis fistula this is a safety field: the nurse who checked our scenarios said it must always
-   be recorded ([clinician check][clin-dec]). The checklist now asks for it when 量測禁忌 is filled ([#177]); this
-   has not been re-tested with users.
+   be recorded ([clinician check][clin-dec]). The checklist question about both arms now also needs the BP site ([#177], PR
+   [#178]); this has not been re-tested with users.
 2. **Speech recognition.** 「血壓」 was heard as 「斜壓兩」 and the AI read the systolic BP as 2. The nurse confirmed
    it and corrected it 10.7 s later ([user tests §2][ut-run1]). Values outside physical bounds are now dropped and
    numbers are computed from the quote in code ([#133], [#136]).
@@ -91,7 +91,7 @@ The scenarios differ (S03 is longer, with a fistula, a wristband and two BP valu
 
 | Test | Result | Source |
 |---|---|---|
-| Prompt suite, prompt v5 on gemma4:e4b, temperature 0 (18 synthetic cases) | T01–T12 whole cases 10/12 and T01–T14 fields 36/43, the same on 2026-11-22, 12-10 and 12-14. T15–T18 (relatives' illnesses, denied history), added after the Week 15 ethics review: 1/4. `TODO(12/21)`: re-run on the demo commit | [12-10][ps10], [12-14][ps14] |
+| Prompt suite, prompt v5 on gemma4:e4b, temperature 0 (18 synthetic cases) | T01–T12 whole cases 10/12 and T01–T14 fields 36/43, the same on 2026-11-22, 12-10 and 12-14. T15–T18 (relatives' illnesses, denied history), added after the Week 15 ethics lab: 1/4. `TODO(12/21)`: re-run on the demo commit | [12-10][ps10], [12-14][ps14] |
 | Speech recognition, Whisper medium on the GPU, 36 clips | Medical-term character error 0.087 without and 0.049 with the vocabulary hint; no inserted terms; 瘻管 still misheard | [STT benchmark][stt] |
 | Automatic 瘻管 correction | Fixed 8 of 144 transcripts, but review found it inserting 瘻管 where nobody said it, so it was not adopted | [corrections][corr] |
 | Speaker labels, 47 scripted lines | 41 right, 1 wrong, 5 left for the nurse (prompt v2) | [speakers][spk] |
@@ -142,6 +142,7 @@ and changed 1 value each ([user tests §3][ut-time]).
 [#136]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/136
 [#174]: https://github.com/hwupu/115A-535527-AIDLC-Final/issues/174
 [#177]: https://github.com/hwupu/115A-535527-AIDLC-Final/issues/177
+[#178]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/178
 [#181]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/181
 [base]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/docs/cp3/BASELINE_TEST_FORM_FILLED.md
 [base-q1]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/docs/cp3/BASELINE_TEST_FORM_FILLED.md#ratings--choices
@@ -156,7 +157,7 @@ and changed 1 value each ([user tests §3][ut-time]).
 [ut-time]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/docs/cp3/USER_TESTS_U01-U04.md#3-timeline-seconds-from-opening-the-session-audit-log
 [final]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/docs/cp3/TOOL_RUNS_FINAL_RECORD.md
 [clin]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/docs/cp3/evidence/clinician-check-2026-12-14
-[clin-dec]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/DECISIONS.md
+[clin-dec]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/DECISIONS.md#2026-12-14--clinician-check-a-nurse-confirmed-the-ttas-rules-the-hint-words-and-the-answer-keys-143-34-89
 [ps10]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/docs/cp3/evidence/prompt-v5-2026-12-10
 [ps14]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/docs/cp3/evidence/prompt-v5-2026-12-14
 [stt]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/docs/cp3/evidence/stt-hotwords-2026-12-10
