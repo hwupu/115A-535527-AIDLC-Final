@@ -1,34 +1,83 @@
 # 4. Team process and retrospective
 
-Draft for team review. The three proposed changes below require agreement from all four members.
+Draft for team review. The three retrospective proposals follow the demo script and await confirmation from all four members.
 
 ## How we worked
 
-We used a shared main branch, review through pull requests, a rotating code steward, and a shared decision log. The walking-skeleton session brought the workflow together early. Merge day provided a separate integration checkpoint. The steward rotation distributed responsibility for reviewing code and protecting main. The decision log records the Week 9 assignment retrospectively and leaves its formal handover and review activity unverified. The Week 14 to 15 handover lists open PRs, the incoming reviewer, and the remaining work before the demo freeze.
+We used two-week sprints, GitHub issues and milestones, and the [GitHub Project board][board] to track work. Each member owned an area. 張棨翔, the Product Owner, prioritized the backlog and accepted work. Claude Code acted as Scrum Master and helped plan sprints, draft code and documentation, and prepare check-ins. Team members reviewed and corrected AI output and took responsibility for what they merged. The [README][readme] describes the daily three-line LINE update (done, next, blocked) and the weekly code-steward rotation. The walking-skeleton session exercised the workflow early, and merge day gave us a separate integration checkpoint.
 
-For an example of review changing the work, PR #166 records review feedback on the Design section and the author's revisions. The stacked-PR incident in #123 is a case to discuss during the retrospective, especially the need to verify the final diff on main.
+The steward checked PRs and CI and handed open work to the next steward. The [Week 14 → 15 handover][handover] identifies the incoming steward and open reviews. Two review cycles show how feedback changed the work:
 
-In [PR #181](https://github.com/hwupu/115A-535527-AIDLC-Final/pull/181), Jun Lin requested changes after comparing the audit analyzer with the API event writers. The review identified that starting the measurement at session creation could include patient intake and waiting in the nurse's work time. The proposed revision uses the nurse's claim event where available, reports the chosen start event, and adds separate regression cases for direct and patient-first intake. Verify the final revision, approval and merge links before treating this PR as completed collaboration evidence.
+- In [#171][171-review], 張棨翔 found that quotes spanning transcript segments or including speaker labels could be flagged as missing. 林均澔 aligned the lookup with the API and added regression cases. 張棨翔 [approved the revision][171-approved], and [the PR merged][171].
+- In [#181][181-review], 林均澔 found that starting at session creation could include patient intake and waiting in the nurse's measured work time. 劉順松 changed the analyzer to use the first nurse claim when available, record the chosen start event, and test both workflows. 林均澔 [approved the revision][181-approved], and [the PR merged on December 17][181-merge].
 
 ## Contributions and report ownership
 
-| Member | CP3 responsibility recorded in the project | Report contribution |
-|---|---|---|
-| 吳普軒 | Design write-up and Week 14 stewardship | Design section (#149, PR #166) |
-| 張棨翔 | Product Owner, tool-test evidence, Week 15 stewardship | Technical section (#148), subject to final author confirmation |
-| 林均澔 | Evaluation synthesis and documentation | Evaluation section (#51) |
-| 劉順松 | Audit metrics and input for Evaluation (#41, #51) | Team process and retrospective (#150) |
+The merged PR counts are a December 17 snapshot of GitHub's merged-PR search by author in this repository. The steward weeks come from the [scheduled rotation][rotation]. The submission-day contributor graph and final section bylines are tracked in [#50][50].
 
-Before submission, each member should confirm the final section byline and evidence for their contributions. Insert the contributor graph captured on submission day from #50. Link the actual merged code PRs, review cycles, and steward entries in the final report.
+| Member | Project ownership and representative work | Scheduled steward weeks | Merged PRs | CP3 report contribution |
+|---|---|---|---:|---|
+| 吳普軒 | Frontend, CI, environment setup, and quick start. Built the [nurse-screen flow][70] and documented the [Week 14 handover][170]. | 8, 14, 16 | [28][hwupu-prs] | Design ([#166][166]) |
+| 張棨翔 | Product Owner, LLM, API, STT, and Docker Compose. Delivered [prompt v5][95] and the [GPU/CPU STT setup][117]. | 11, 15 | [41][xiang-prs] | Technical ([#154][154]) and demo script ([#173][173]) |
+| 林均澔 | Scenarios, test data, and English documentation. Built [live transcription][82] and improved [source-quote feedback][171]. | 10, 13 | [8][jun-prs] | Evaluation ([#182][182]) |
+| 劉順松 | Audit logs and evaluation metrics. Implemented the [persistent CP2 workflow and audit trail][73] and the [audit analyzer][181]. | 9, 12 | [5][lss-prs] | Audit numbers for Evaluation ([#41][41]) and Team process ([#150][150]) |
 
 ## Retrospective
 
-The team used separate evidence for implementation, design, and evaluation. Review of the final-record comparison led us to score what the nurse ultimately confirmed. The records also expose process gaps. Some steward handovers were recorded late, and the two tool runs and the paper baseline used different scenarios in a fixed order.
+### What went well
 
-Three proposals for team discussion:
+- The source sentence beside an AI-drafted field gave nurses something concrete to check. The [#171 review][171-review] tested where the source lookup could mislead and produced regression cases.
+- The [PR template][template], [AI usage rules][guidelines], and [prompt log in #181][181-log] documented what AI drafted and what a teammate checked. The two review cycles above show specific changes before approval.
+- The [paper comparison][baseline] and [scored final tool records][final] gave the team two measures of success. The tool runs were shorter, and the confirmed tool records still had at least as many wrong or missing fields as the paired paper runs.
 
-1. Close each steward handover in a short written checklist covering open PRs, CI status, and the next reviewer. Keep the handover link beside the rotation entry.
-2. After merging a stacked PR, inspect the effective diff against main and rerun the affected workflow at the resulting commit. Save the commit and check in the PR.
-3. Define the evaluation event timestamps and edit-count rules before the first pilot. Export the simulated audit data after each session and alternate workflow order across comparable scenarios when practical.
+### What did not go well
 
-Evidence: [Decision log](https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/DECISIONS.md), [review and revisions](https://github.com/hwupu/115A-535527-AIDLC-Final/pull/166), [stacked-PR incident](https://github.com/hwupu/115A-535527-AIDLC-Final/pull/123), [final tool records](https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/docs/cp3/TOOL_RUNS_FINAL_RECORD.md), [Team process issue](https://github.com/hwupu/115A-535527-AIDLC-Final/issues/150).
+- The [decision log][steward-gaps] records Weeks 9, 10, and 13 retrospectively. Week 9 has no verified handover or formal steward review. 林均澔 had no PRs to review in Weeks 10 and 13. The Week 12 → 13 and Week 13 → 14 handovers were also unrecorded at the time.
+- The [stacked PR incident][123] required a corrective PR to restore checklist and keyboard-shortcut changes to main. The paper comparison was added late, and the tool and paper runs used different scenarios in a fixed order. Medical terms such as 「瘻管」 and blood-pressure phrases exposed errors in [user testing][user-tests] and the [STT experiments][stt].
+
+### Three changes we would make next time
+
+These proposals match the [demo script at 3:30–4:30][demo].
+
+1. **Recruit triage nurses earlier and run the paper comparison in the first pilot.** Give each pair the same case in both workflows and alternate the order. Collect timing and the final confirmed record from the start, following the [baseline limitations][baseline] and the [audit-timing review][181-review].
+2. **Measure speech recognition on medical vocabulary in Week 1.** Record a small labeled set with phrases such as 「瘻管」 and 「血壓」. Track medical-term errors against the reference transcript. The [hotword experiment][stt] and [final tool records][final] show where this check was needed.
+3. **Record steward handovers as they happen and make PRs smaller.** During handover, record open PRs, CI status, and the next reviewer. Prefer small, independent changes and check the effective diff on main after a stacked merge. This addresses the [late stewardship records][steward-gaps] and the [repair after stacked merges][123].
+
+[board]: https://github.com/users/hwupu/projects/3
+[readme]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/README.md
+[rotation]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/README.md#L70-L85
+[handover]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/DECISIONS.md#L55-L73
+[steward-gaps]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/DECISIONS.md#L3-L4
+[template]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/.github/PULL_REQUEST_TEMPLATE.md
+[guidelines]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/AI_USAGE_GUIDELINES.md
+[demo]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/docs/cp3/DEMO_SCRIPT.md#L158-L167
+[baseline]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/docs/cp3/BASELINE_TEST_FORM_FILLED.md#4-summary-comparison-before-vs-after--limits
+[final]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/docs/cp3/TOOL_RUNS_FINAL_RECORD.md
+[user-tests]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/docs/cp3/USER_TESTS_U01-U04.md
+[stt]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/docs/cp3/evidence/stt-hotwords-2026-12-10
+[70]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/70
+[73]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/73
+[82]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/82
+[95]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/95
+[117]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/117
+[123]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/123
+[154]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/154
+[166]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/166
+[170]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/170
+[171]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/171
+[173]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/173
+[181]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/181
+[182]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/182
+[171-review]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/171#pullrequestreview-6323163927
+[171-approved]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/171#pullrequestreview-6366824205
+[181-review]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/181#pullrequestreview-6373034066
+[181-approved]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/181#pullrequestreview-6375228971
+[181-merge]: https://github.com/hwupu/115A-535527-AIDLC-Final/commit/d109c0fc5535f11694d87d9b5a914f248af33537
+[181-log]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/181/files
+[41]: https://github.com/hwupu/115A-535527-AIDLC-Final/issues/41
+[50]: https://github.com/hwupu/115A-535527-AIDLC-Final/issues/50
+[150]: https://github.com/hwupu/115A-535527-AIDLC-Final/issues/150
+[hwupu-prs]: https://github.com/hwupu/115A-535527-AIDLC-Final/pulls?q=is%3Apr+is%3Amerged+author%3Ahwupu
+[xiang-prs]: https://github.com/hwupu/115A-535527-AIDLC-Final/pulls?q=is%3Apr+is%3Amerged+author%3AXiangLibra
+[jun-prs]: https://github.com/hwupu/115A-535527-AIDLC-Final/pulls?q=is%3Apr+is%3Amerged+author%3Ajunlinwk
+[lss-prs]: https://github.com/hwupu/115A-535527-AIDLC-Final/pulls?q=is%3Apr+is%3Amerged+author%3A414551016
