@@ -1,6 +1,8 @@
 # 🩺🎙️ 115A-535527 AIDLC — AI 語音檢傷問診輔助系統
 
-![檢傷護理師畫面：逐字稿、問診提示（查核表）與 AI 草稿，檢傷級數由護理師決定（模擬資料）](docs/assets/cover.png)
+[![Demo 片段：護理師和病患對話時，逐字稿標出說話者，AI 草稿附上引用的原句（模擬病患，資料皆為虛構）](docs/assets/demo.gif)](https://www.youtube.com/watch?v=3dpFVylpZUc)
+
+點圖片到 YouTube 觀看 Demo 影片。病患由組員扮演，資料皆為虛構。
 
 ## 🚀 快速開始（demo）
 

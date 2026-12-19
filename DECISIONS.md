@@ -1,12 +1,32 @@
 # Decisions Log
 
-**Current code steward: 張棨翔 (Week 15, Dec 14 – 20), per the confirmed rotation.** Rotation schedule: `README.md`.
-Update this line via PR at every handover. Week 9 (劉順松) now has a retrospective evidence record below; a completed handover or formal review during that week is not verified. Week 10 (林均澔) was also recorded late. Week 13 (林均澔, Nov 30 – Dec 6) was also recorded late (entry below); neither the Week 12 → 13 nor the Week 13 → 14 handover was recorded. The Week 14 → 15 handover is recorded below (2026-12-13). Retrospective documentation must distinguish evidenced implementation from steward actions.
+**Current code steward: 吳普軒 (Week 16, Dec 21 – 27), per the confirmed rotation.** Rotation schedule: `README.md`.
+Update this line via PR at every handover. Week 9 (劉順松) now has a retrospective evidence record below; a completed handover or formal review during that week is not verified. Week 10 (林均澔) was also recorded late. Week 13 (林均澔, Nov 30 – Dec 6) was also recorded late (entry below); neither the Week 12 → 13 nor the Week 13 → 14 handover was recorded. The Week 14 → 15 and Week 15 → 16 handovers are recorded below (2026-12-13, 2026-12-20). Retrospective documentation must distinguish evidenced implementation from steward actions.
 
 Entry format: Status, Context, Decision, Consequences, Decided by. New entries go at the top of the 2026-11 block.
 
+## 2026-12-20 — Week 15 → 16 handover: 張棨翔 to 吳普軒
+- Status: proposed by 張棨翔; 吳普軒 confirms by approving this PR. The 15-minute checklist walkthrough (PR template,
+  CI green, `DECISIONS.md`, no real data or keys) is to be done at the handover.
+- Context: Week 16 (Dec 21 – 27) is the presentation week: Final Presentation on 12/21 (10:10–12:00, booth set up
+  by 10:20; location still to be announced on 12/20) and the CP3 submission on 12/24, 23:59, no late submissions.
+  `main` is frozen from 12/20; only report text and the TODO items below are merged.
+- Open PRs at handover: #184 (#150, Team process, 劉順松), waiting for 林均澔's second review. It closes #150.
+- Risks and dates for Week 16:
+  - 12/21, 9:30: restart the demo and check the GPU in three steps (#153); the containers have run since 12/15 and
+    can lose the GPU. Then turn the Cloudflare route on, and off again after the booth.
+  - 12/21 or after: the `TODO(12/21)` items listed in #50: the commit demoed, and a prompt-suite re-run on it for
+    `01-technical.md` and `03-evaluation.md`. The demo runs `556b8c9` (12/20). Check the GPU for other users' jobs
+    before the re-run.
+  - 12/24: recount merged PRs and take the contributor-graph screenshot that day (#184, #50); build
+    `Group01_CP3_report.pdf` with `scripts/build-report.sh`; `grep -n TODO docs/cp3/report/*.md` must be empty;
+    submit the report, the video and the repo link on E3; each member submits the peer evaluation.
+  - Nothing is known to be broken on `main`; CI was green before each merge this week.
+- Next: Week 16 is the last week in the rotation (`README.md`).
+- Decided by: the rotation in `README.md`; recorded by 張棨翔, with Claude Code drafting
+
 ## 2026-12-16 — Week 15 steward (張棨翔): record of the week
-- Status: in progress; completed by the Week 15 → 16 handover PR to 吳普軒 (12/20 or 12/21)
+- Status: completed 2026-12-20 (handover entry above)
 - Context: 張棨翔 is the code steward for Week 15 (Dec 14 – 20), the Buffer sprint: feature freeze, `main` frozen
   Dec 20. 張棨翔 also wrote most of the open work, so another member approves 張棨翔's PRs (handover entry below).
 - Handover from Week 14: 張棨翔 approved #170 on 12/14. The 15-minute checklist walkthrough with 吳普軒 was done.
@@ -56,18 +76,66 @@ Entry format: Status, Context, Decision, Consequences, Decided by. New entries g
     revision cycle both depend on #181.
   - Reviews, issue comments and board changes were posted by Claude Code under 張棨翔's account on 張棨翔's explicit
     instruction (`AI_USAGE_GUIDELINES.md` v0.3). 張棨翔 pressed every merge and is accountable for them.
-- Open on 12/16:
-  - 張棨翔's #175 (#174) and #176 (#143, #34): approved by 林均澔; waiting for the other reviews the PO asked for.
-  - 劉順松: #181 (#41, second review by 林均澔), the numbers for `TODO(#41)`, and #150 (not started).
-  - 林均澔: #182 (#51) and #183 (#53), waiting for 劉順松's review; the appendix and PDF steps for #50.
-  - 張棨翔: `TODO(12/21)` in `01-technical.md` (demo commit, prompt-suite re-run) and the E3 submission (#50).
-- Risks for the rest of the week:
-  - 劉順松 has no code PR merged since CP2. #181 has to merge before `main` freezes on 12/20 to meet the CP3
-    per-student outcomes.
-  - The Team process section (#150, 12 points) is not started.
-- Consequences: 林均澔 completed a CP3 revision cycle on #171 (changes requested → updated → approved). Changes were
-  requested only for real problems. Once 林均澔 approves the update, #181 is 劉順松's revision cycle as well.
+  - 12/16, evening: #175 (#174) and #176 (#143, #34), approved by 林均澔, were merged (`ce46752`, `5063e0a`);
+    #174, #143 and #34 closed.
+  - 12/17: 林均澔's second review approved #181 after the three fixes; #181 merged (`d109c0f`) and #41 closed. 張棨翔 re-ran its tests (2 passed) before the merge. 張棨翔 reviewed
+    and approved 林均澔's #185 (report appendix: all 34 links exist on `main`; `424387e`) and #186 (PDF build: run on
+    the workstation with sections 01, 02 and 05, 11 pages, 156 links; `1a1bc7d`), and 吳普軒's #187 (README shows a
+    GIF linked to the demo video; `ed7961a`). For #187 the members in the video agreed to an unlisted link in the
+    public repository, the same link the appendix and the submission use.
+  - 12/17: 劉順松 approved #183 after his change request (visitor roles, when the physician sees the report) was
+    addressed. 張棨翔 approved #182 after re-running #181 on a copy of the demo database: 劉順松's numbers for
+    `TODO(#41)` were reproduced exactly; one sentence on the BP-site checklist was corrected before the merge.
+  - 12/17: #188 opened for 林均澔: the Design section still said #27 was open and the BP site was a known gap.
+    On 12/18 #189 fixed both, added the #169 and #178 changes to 2.4 and the clinician check to two rows; 張棨翔
+    checked the screen text against the code and approved.
+  - 12/18: #182 (`75c65f0`), #183 (`ac15f24`) and #189 (`556b8c9`) merged; #51, #53 and #188 closed. #148 was
+    closed with its two `TODO(12/21)` moved to #50.
+  - 12/18: 劉順松 revised #184 (#150) after 林均澔's five review points: collaboration structure, repository
+    numbers, what went well, proposals that match the demo video, and a Phase 3 collaboration list of review-led
+    changes. All four members confirmed the three proposals.
+  - 12/20: the demo was moved to `main` (`556b8c9`, frontend only, so it now has #171's source hints). Booth roles:
+    張棨翔 restarts the demo at 9:30 and brings the laptop, tablet, power strip, phone hotspot and the offline video;
+    吳普軒 brings the poster; 林均澔 guides visitors. The built-in laptop microphone is used.
+- Per-student CP3 outcomes on 12/20: all four have a merged PR with substantive code since CP2 and a full revision
+  cycle (張棨翔 #136, #137, #140; 吳普軒 #138; 林均澔 #171 and #183; 劉順松 #181). Steward twice: 吳普軒 W8 and W14,
+  劉順松 W9 and W12, 林均澔 W10 and W13, 張棨翔 W11 and W15 (this entry).
+- Open at handover: #184 (#150), waiting for 林均澔's second review.
+- Consequences: every report section except Team process is on `main`. Changes were requested only for real
+  problems, and each one was fixed before approval.
 - Recorded by: 張棨翔, with Claude Code drafting
+
+## 2026-12-14 — Clinician check: a nurse confirmed the TTAS rules, the hint words and the answer keys (#143, #34, #89)
+- Status: proposed; the PO confirms in the PR
+- Context: the 2026-11-24 TTAS decision required a clinician to check the rules. The #89 word list and the
+  scenarios were marked 待確認 or DRAFT. The three sheets were given to one nurse together (#143).
+- Result (one nurse, 2026-12-14, role only; `docs/cp3/evidence/clinician-check-2026-12-14/`):
+  - TTAS: all 61 criteria and the 4 synonym lists ✓. The thresholds match the official table. "Reference only, never
+    selected, hidden while inputs are drafts" was judged clinically acceptable.
+  - STT: all 27 hint words ✓, none to remove. Not correcting automatically was judged safe. 瘻管 is the standard
+    spelling.
+  - Scenarios: every answer-key row for S01, S03 and S04 ✓.
+- What it settles:
+  - The scoring of the user tests and the paper baseline stands. In S03 the onset is 今天, so the AI's 昨天 was
+    wrong.
+  - The BP site is always recorded when one arm has a fistula ("病人安全與醫院評鑑稽核重點"). This confirms the
+    missing BP site as the most important open finding (`docs/cp3/USER_TESTS_U01-U04.md` §4).
+- Suggestions already in place: a denied complaint does not match (#141, PR #157); with several complaints the most
+  severe level wins (`ttas.py`, `reference()`); 「會喘」 already matches 喘.
+- Suggestions not done before the 12/20 freeze (Week 15 merges only bug fixes and demo needs); listed as next
+  steps in the report:
+  - more complaint words, e.g. 呼吸費力, 有痰, 心口痛, 胸口緊緊的, 壓迫感, 寒顫, 燒不退;
+  - more hint words: 心悸, 血便／黑便, 意識不清, 嗜睡, 畏寒. These need the 36-clip benchmark re-run, to check that
+    they insert no terms;
+  - allergy history and pain score (NRS 0–10) fields, shown as warnings;
+  - a 「瘻管？」 suggestion next to the heard word, never a replacement (judged very helpful);
+  - marking what a family member reported (家屬代訴).
+- Done in Week 15 (PO decision, 2026-12-14): the checklist question 「兩隻手都可以量血壓嗎？」 now needs the BP site as
+  well (#177, PR #178), as a safety bug fix. The AI prompt is unchanged, so the nurse still enters the site.
+- Consequences: the "not checked by a clinician" limit no longer applies to the TTAS rules, the hint words, or the
+  answer keys of S01, S03 and S04. It still applies to the other eight scenarios and to the assistant's question
+  and answer split of the transcripts. This is one nurse's view.
+- Decided by: 張棨翔 (PO), drafted with Claude Code
 
 ## 2026-12-14 — Speaker roles on for the demo and the 12/21 booth (#102)
 - Status: accepted (PO 張棨翔, 2026-12-14)

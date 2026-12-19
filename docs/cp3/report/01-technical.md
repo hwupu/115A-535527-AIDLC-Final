@@ -83,6 +83,7 @@ retrieval: the model is not allowed to use outside knowledge ([`DECISIONS.md`][d
 | Situation | What the nurse sees | Safeguard |
 |---|---|---|
 | Wrong value with a real quote | An 「AI 草稿」 field with its quote; the nurse corrects it | Nothing is saved until confirmed; the audit log keeps the AI value and the nurse's value |
+| Real quote, wrong person (a relative's illness, e.g. 「我媽媽有糖尿病」) | The illness as the patient's own 相關病史, with the quote | None in code: the quote check cannot tell whose illness it is, and 相關病史 can be confirmed with its section. Known failure, T15–T17 fail 5/5 each ([#174]) |
 | Value without support, or impossible number | Nothing: the field stays 「未提及」 for the nurse to fill | Quote check, plausibility bounds ([#133]) |
 | Misheard medical word | The quote shows the misheard word (e.g. 樓管 for 瘻管) | Vocabulary hint ([#144]); 瘻管 still fails. An automatic correction was measured and not adopted, because it inserted 瘻管 where nobody said it ([#89]); the nurse corrects it against the quote |
 | Slow model | Transcript appears first; drafts follow. On the workstation GPU a draft takes about 1 s; in November, on the CPU, 51–117 s | Parts of a long recording are drafted while talking ([#145]) |
@@ -93,8 +94,10 @@ retrieval: the model is not allowed to use outside knowledge ([`DECISIONS.md`][d
 
 - Automated tests on `main`: api 36, llm 57, stt 9, web 106, eval 5; CI runs lint, tests and a
   Docker build on every PR.
-- Prompt test suite ([`eval/cases.json`][cases], 14 cases): prompt v5 on gemma4:e4b passes 10/12 whole cases and
-  36/43 fields, the same on 2026-11-22 and 2026-12-10 ([evidence][ps]). `TODO(12/21)`: re-run on the demo commit.
+- Prompt test suite ([`eval/cases.json`][cases], 18 cases): prompt v5 on gemma4:e4b passes 10/12 whole cases and
+  36/43 fields on T01–T14, the same on 2026-11-22, 2026-12-10 and 2026-12-14 ([evidence][ps]). T15–T18, added from
+  the Week 15 ethics review, pass 1/4: a relative's illness is filed as the patient's history ([#174], [evidence][ps14]).
+  T18's pass is unstable: at temperature 0 its answer still depended on earlier requests (氣喘 found in 12 of 44 calls). `TODO(12/21)`: re-run on the demo commit.
 - STT on the workstation GPU (18 sentences, plain and masked): Whisper medium 0.3 s per clip; medical-term
   character error 0.087 without and 0.049 with the vocabulary hint, and no inserted terms ([evidence][stt]).
 - Version demoed at the Final Presentation: `TODO(12/21)` commit on `main`; fixes after 12/21 are listed here.
@@ -111,8 +114,10 @@ retrieval: the model is not allowed to use outside knowledge ([`DECISIONS.md`][d
 [#145]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/145
 [#146]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/146
 [#89]: https://github.com/hwupu/115A-535527-AIDLC-Final/issues/89
+[#174]: https://github.com/hwupu/115A-535527-AIDLC-Final/issues/174
 [stt]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/docs/cp3/evidence/stt-hotwords-2026-12-10
 [ps]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/docs/cp3/evidence/prompt-v5-2026-12-10
+[ps14]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/docs/cp3/evidence/prompt-v5-2026-12-14
 [v5]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/services/llm/prompts/v5.txt
 [llm]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/services/llm
 [llmmain]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/services/llm/app/main.py
