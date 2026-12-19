@@ -1,9 +1,109 @@
 # Decisions Log
 
-**Current code steward: 張棨翔 (Week 15, Dec 14 – 20), per the confirmed rotation.** Rotation schedule: `README.md`.
-Update this line via PR at every handover. Week 9 (劉順松) now has a retrospective evidence record below; a completed handover or formal review during that week is not verified. Week 10 (林均澔) was also recorded late. Week 13 (林均澔, Nov 30 – Dec 6) was also recorded late (entry below); neither the Week 12 → 13 nor the Week 13 → 14 handover was recorded. The Week 14 → 15 handover is recorded below (2026-12-13). Retrospective documentation must distinguish evidenced implementation from steward actions.
+**Current code steward: 吳普軒 (Week 16, Dec 21 – 27), per the confirmed rotation.** Rotation schedule: `README.md`.
+Update this line via PR at every handover. Week 9 (劉順松) now has a retrospective evidence record below; a completed handover or formal review during that week is not verified. Week 10 (林均澔) was also recorded late. Week 13 (林均澔, Nov 30 – Dec 6) was also recorded late (entry below); neither the Week 12 → 13 nor the Week 13 → 14 handover was recorded. The Week 14 → 15 and Week 15 → 16 handovers are recorded below (2026-12-13, 2026-12-20). Retrospective documentation must distinguish evidenced implementation from steward actions.
 
 Entry format: Status, Context, Decision, Consequences, Decided by. New entries go at the top of the 2026-11 block.
+
+## 2026-12-20 — Week 15 → 16 handover: 張棨翔 to 吳普軒
+- Status: proposed by 張棨翔; 吳普軒 confirms by approving this PR. The 15-minute checklist walkthrough (PR template,
+  CI green, `DECISIONS.md`, no real data or keys) is to be done at the handover.
+- Context: Week 16 (Dec 21 – 27) is the presentation week: Final Presentation on 12/21 (10:10–12:00, booth set up
+  by 10:20; location still to be announced on 12/20) and the CP3 submission on 12/24, 23:59, no late submissions.
+  `main` is frozen from 12/20; only report text and the TODO items below are merged.
+- Open PRs at handover: #184 (#150, Team process, 劉順松), waiting for 林均澔's second review. It closes #150.
+- Risks and dates for Week 16:
+  - 12/21, 9:30: restart the demo and check the GPU in three steps (#153); the containers have run since 12/15 and
+    can lose the GPU. Then turn the Cloudflare route on, and off again after the booth.
+  - 12/21 or after: the `TODO(12/21)` items listed in #50: the commit demoed, and a prompt-suite re-run on it for
+    `01-technical.md` and `03-evaluation.md`. The demo runs `556b8c9` (12/20). Check the GPU for other users' jobs
+    before the re-run.
+  - 12/24: recount merged PRs and take the contributor-graph screenshot that day (#184, #50); build
+    `Group01_CP3_report.pdf` with `scripts/build-report.sh`; `grep -n TODO docs/cp3/report/*.md` must be empty;
+    submit the report, the video and the repo link on E3; each member submits the peer evaluation.
+  - Nothing is known to be broken on `main`; CI was green before each merge this week.
+- Next: Week 16 is the last week in the rotation (`README.md`).
+- Decided by: the rotation in `README.md`; recorded by 張棨翔, with Claude Code drafting
+
+## 2026-12-16 — Week 15 steward (張棨翔): record of the week
+- Status: completed 2026-12-20 (handover entry above)
+- Context: 張棨翔 is the code steward for Week 15 (Dec 14 – 20), the Buffer sprint: feature freeze, `main` frozen
+  Dec 20. 張棨翔 also wrote most of the open work, so another member approves 張棨翔's PRs (handover entry below).
+- Handover from Week 14: 張棨翔 approved #170 on 12/14. The 15-minute checklist walkthrough with 吳普軒 was done.
+- What happened (Taiwan time):
+  - 12/14: the PRs open at handover were approved and merged: #166 (#149, Design section; the seven points of the
+    12/13 change request were all addressed; `5c676f6`) and #169 (#167, consent hint on the record button;
+    `6339cf0`). Also #170 (`f97ba5a`) and 林均澔's #172 (Week 13 record; `f6eb1d2`), after resolving its
+    `DECISIONS.md` conflict by keeping both entries.
+  - 12/14: "Request changes" on 林均澔's #171 (#24, C5), for a real problem: 「找不到這句來源」 was shown for quotes
+    the api accepts (with a speaker label, or across two lines), because the panel checked each line alone. The PR
+    description also lacked the AI-assistance section, the "I read every line" box and a prompt-log. 林均澔 fixed
+    both the same day, with tests. 吳普軒 approved on 12/14; 張棨翔 approved on 12/16 after checking each point
+    against the api's `transcript_of`. Merged 12/16 (`7994b9d`).
+  - 張棨翔's own PRs, each approved by 吳普軒 before the merge: #173 (#152, demo video script; `f23a423`), #178 (#177,
+    the checklist asks for the BP site, a safety fix from the clinician check; `088473f`) and #179 (#102, speaker
+    roles stay on in the demo; `2147f8b`). 張棨翔 approved 吳普軒's #180 (Design 2.4 follows #179; `de107d5`), merged
+    after #179 because it cites that entry.
+  - 12/15: #176 (#143) conflicted with #179 in `DECISIONS.md`; resolved by keeping both entries.
+  - Board: after the clinician check, #42 and #43 were closed as completed and #45 and #46 as not planned (12/14).
+    By PO decision on 12/16, #27 (physician sees the full transcript and the first AI draft) was closed as not
+    planned (feature freeze; it needs a new API), and #41 was narrowed (the error-injection tool is dropped).
+  - Demo (#153): on 12/14 the ollama container had lost the GPU (NVML error) and was restarted once another user's
+    job had finished. 張棨翔 then tested the HTTPS address with a phone and a second laptop (microphone, transcript
+    and draft all worked) and turned the route off. On 12/15 the workstation rebooted; the demo containers have no
+    restart policy, so the demo stayed down until it was started again on `main` (`de107d5`), with Whisper and
+    gemma4 back on the GPU.
+  - 12/16: 劉順松 opened #181 (#41, audit analyzer). 林均澔 requested changes the same evening for three points:
+    the confirmation time started at `session_created`, so a visit where the patient answers on the tablet first
+    also counted the patient's answering and waiting time (start at `session_claimed` when present); the synthetic
+    SQLite tests were not in the repo; the PR description lacked parts of the template. 劉順松 updated all three the
+    same day (`session_claimed` start, `eval/test_audit_metrics.py` with both flows) and asked for a second review.
+  - 12/16: 林均澔 opened #182 (#51, Evaluation section draft, with `TODO(#41)` for 劉順松's numbers) and #183 (#53,
+    Final Presentation talk, visitor script and Q&A). 林均澔 approved 張棨翔's #175 and #176. 劉順松 reviewed #175
+    (T15–T18 cases and expected answers are sound; one non-blocking suggestion on wording).
+  - 12/16: the PO asked by LINE that 劉順松 and 林均澔 review each other's work (劉順松: #182, #183, #175; 林均澔: a
+    second review of #181, #176, then #150) and offered 林均澔 two parts of #50: the appendix (`05-appendix.md`) and
+    the steps to join the sections into `Group01_CP3_report.pdf`. So that 劉順松 can run #181 without the
+    workstation, the PO gives him a copy of the demo database (simulated visits only; not committed).
+  - 12/16: demo video (#152) done. The 5-minute version is on YouTube, unlisted (https://youtu.be/3dpFVylpZUc, 4:19);
+    the 1–3 minute backup for the booth is an mp4 that is played offline. All three other members watched it (LINE).
+    Both acceptance boxes were ticked and #152 was closed as completed.
+  - The poster for the Final Presentation is printed (due 12/17).
+  - The CP3 page lists three outcomes per student: one more merged PR with substantive code since CP2, one PR with a
+    full revision cycle, and code steward at least twice, recorded in this file. On 12/16: 吳普軒 and 林均澔 meet
+    all three (steward W8 and W14; W10 and W13). 張棨翔 meets the first two; the second steward week (W15) counts
+    once this entry is merged (W11 is already recorded). 劉順松 was steward in W9 and W12; the code PR and the
+    revision cycle both depend on #181.
+  - Reviews, issue comments and board changes were posted by Claude Code under 張棨翔's account on 張棨翔's explicit
+    instruction (`AI_USAGE_GUIDELINES.md` v0.3). 張棨翔 pressed every merge and is accountable for them.
+  - 12/16, evening: #175 (#174) and #176 (#143, #34), approved by 林均澔, were merged (`ce46752`, `5063e0a`);
+    #174, #143 and #34 closed.
+  - 12/17: 林均澔's second review approved #181 after the three fixes; #181 merged (`d109c0f`) and #41 closed. 張棨翔 re-ran its tests (2 passed) before the merge. 張棨翔 reviewed
+    and approved 林均澔's #185 (report appendix: all 34 links exist on `main`; `424387e`) and #186 (PDF build: run on
+    the workstation with sections 01, 02 and 05, 11 pages, 156 links; `1a1bc7d`), and 吳普軒's #187 (README shows a
+    GIF linked to the demo video; `ed7961a`). For #187 the members in the video agreed to an unlisted link in the
+    public repository, the same link the appendix and the submission use.
+  - 12/17: 劉順松 approved #183 after his change request (visitor roles, when the physician sees the report) was
+    addressed. 張棨翔 approved #182 after re-running #181 on a copy of the demo database: 劉順松's numbers for
+    `TODO(#41)` were reproduced exactly; one sentence on the BP-site checklist was corrected before the merge.
+  - 12/17: #188 opened for 林均澔: the Design section still said #27 was open and the BP site was a known gap.
+    On 12/18 #189 fixed both, added the #169 and #178 changes to 2.4 and the clinician check to two rows; 張棨翔
+    checked the screen text against the code and approved.
+  - 12/18: #182 (`75c65f0`), #183 (`ac15f24`) and #189 (`556b8c9`) merged; #51, #53 and #188 closed. #148 was
+    closed with its two `TODO(12/21)` moved to #50.
+  - 12/18: 劉順松 revised #184 (#150) after 林均澔's five review points: collaboration structure, repository
+    numbers, what went well, proposals that match the demo video, and a Phase 3 collaboration list of review-led
+    changes. All four members confirmed the three proposals.
+  - 12/20: the demo was moved to `main` (`556b8c9`, frontend only, so it now has #171's source hints). Booth roles:
+    張棨翔 restarts the demo at 9:30 and brings the laptop, tablet, power strip, phone hotspot and the offline video;
+    吳普軒 brings the poster; 林均澔 guides visitors. The built-in laptop microphone is used.
+- Per-student CP3 outcomes on 12/20: all four have a merged PR with substantive code since CP2 and a full revision
+  cycle (張棨翔 #136, #137, #140; 吳普軒 #138; 林均澔 #171 and #183; 劉順松 #181). Steward twice: 吳普軒 W8 and W14,
+  劉順松 W9 and W12, 林均澔 W10 and W13, 張棨翔 W11 and W15 (this entry).
+- Open at handover: #184 (#150), waiting for 林均澔's second review.
+- Consequences: every report section except Team process is on `main`. Changes were requested only for real
+  problems, and each one was fixed before approval.
+- Recorded by: 張棨翔, with Claude Code drafting
 
 ## 2026-12-14 — Clinician check: a nurse confirmed the TTAS rules, the hint words and the answer keys (#143, #34, #89)
 - Status: proposed; the PO confirms in the PR
@@ -53,8 +153,8 @@ Entry format: Status, Context, Decision, Consequences, Decided by. New entries g
 - Decided by: 張棨翔 (PO), drafted with Claude Code
 
 ## 2026-12-13 — Week 14 → 15 handover: 吳普軒 to 張棨翔
-- Status: proposed by 吳普軒; 張棨翔 confirms by approving this PR. The 15-minute checklist walkthrough (PR template,
-  CI green, `DECISIONS.md`, no real data or keys) is still to be done on 12/14.
+- Status: accepted. 張棨翔 approved #170 on 2026-12-14. The 15-minute checklist walkthrough (PR template, CI
+  green, `DECISIONS.md`, no real data or keys) was done with 吳普軒 in Week 15 (Week 15 record above).
 - Context: Week 15 (Dec 14 – 20) is the Buffer sprint (`docs/ROADMAP.md`): feature freeze, poster printed Dec 17,
   `main` frozen Dec 20. From Week 15 only bug fixes and changes the demo needs are merged (`README.md`).
 - Open PRs at handover, both by 吳普軒, each waiting for 張棨翔's review:
