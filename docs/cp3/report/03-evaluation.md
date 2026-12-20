@@ -91,7 +91,7 @@ The scenarios differ (S03 is longer, with a fistula, a wristband and two BP valu
 
 | Test | Result | Source |
 |---|---|---|
-| Prompt suite, prompt v5 on gemma4:e4b, temperature 0 (18 synthetic cases) | T01–T12 whole cases 10/12 and T01–T14 fields 36/43, the same on 2026-11-22, 12-10 and 12-14. T15–T18 (relatives' illnesses, denied history), added after the Week 15 ethics lab: 1/4. `TODO(12/21)`: re-run on the demo commit | [12-10][ps10], [12-14][ps14] |
+| Prompt suite, prompt v5 on gemma4:e4b, temperature 0 (18 synthetic cases) | Final run on the demo commit `556b8c9` (2026-12-20): T01–T12 whole cases 10/12 and T01–T14 fields 36/42. The same cases fail as on 2026-11-22, 12-10 and 12-14 (fields 36/43 then; one fewer unsupported field now). T15–T18 (relatives' illnesses, denied history), added after the Week 15 ethics lab: 1/4 in all five runs | [12-10][ps10], [12-14][ps14], [12-20][ps20] |
 | Speech recognition, Whisper medium on the GPU, 36 clips | Medical-term character error 0.087 without and 0.049 with the vocabulary hint; no inserted terms; 瘻管 still misheard | [STT benchmark][stt] |
 | Automatic 瘻管 correction | Fixed 8 of 144 transcripts, but review found it inserting 瘻管 where nobody said it, so it was not adopted | [corrections][corr] |
 | Speaker labels, 47 scripted lines | 41 right, 1 wrong, 5 left for the nurse (prompt v2) | [speakers][spk] |
@@ -160,6 +160,7 @@ and changed 1 value each ([user tests §3][ut-time]).
 [clin-dec]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/DECISIONS.md#2026-12-14--clinician-check-a-nurse-confirmed-the-ttas-rules-the-hint-words-and-the-answer-keys-143-34-89
 [ps10]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/docs/cp3/evidence/prompt-v5-2026-12-10
 [ps14]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/docs/cp3/evidence/prompt-v5-2026-12-14
+[ps20]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/docs/cp3/evidence/prompt-v5-2026-12-20
 [stt]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/docs/cp3/evidence/stt-hotwords-2026-12-10
 [corr]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/docs/cp3/evidence/stt-corrections-2026-12-13
 [spk]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/docs/cp3/evidence/speakers-2026-12-13
