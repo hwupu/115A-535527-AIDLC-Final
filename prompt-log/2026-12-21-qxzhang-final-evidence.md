@@ -25,3 +25,8 @@ Another AI reviewed the final PDF. Check its suggestions and apply the four that
   coding assistant" and "Not every nurse re-enters from paper".
 - `04-team-process.md`: "Minimum collaboration per student" table, with a note on the weaker steward records;
   張棨翔's merged PRs 46, counting this PR.
+
+## Follow-up: contributor graph retaken
+The user asked to retake the contributor graph screenshot (headless Chrome, 15:13). It shows claude 180 and
+XiangLibra 105 (was 170 and 95); the others are unchanged. Report text and alt text updated. The graph counts
+commits on `main`, so this PR's own commits are not in it; the report says so.

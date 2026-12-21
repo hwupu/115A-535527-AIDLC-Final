@@ -13,7 +13,7 @@ appears; this appendix lists the main documents in one place.
 | Demo video (4 min 19 sec) | <https://youtu.be/3dpFVylpZUc> |
 | Contributor graph, taken 2026-12-21 | Below; live page: <https://github.com/hwupu/115A-535527-AIDLC-Final/graphs/contributors> |
 
-![GitHub contributor graph on 2026-12-21: claude 170 commits (co-author trailer), XiangLibra 95, hwupu 76, 414551016 22, junlinwk 17, LSS-580812 10](img/contributor-graph-2026-12-21.png)
+![GitHub contributor graph on 2026-12-21: claude 180 commits (co-author trailer), XiangLibra 105, hwupu 76, 414551016 22, junlinwk 17, LSS-580812 10](img/contributor-graph-2026-12-21.png)
 
 ## A.2 Handoff and decisions
 
