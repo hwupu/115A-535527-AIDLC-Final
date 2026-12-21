@@ -13,6 +13,26 @@ Four screens share one session: **patient** (answers fixed questions one at a ti
 **triage nurse** (recording, transcript, drafts, confirmation, triage level), **physician** (read-only confirmed
 record) and **admin** (evaluation runs and timing). Only simulated data is used.
 
+**Demo video (5 min):** <https://youtu.be/3dpFVylpZUc>. The three figures below are frames from it, in scenario
+S03 (a dialysis patient who is short of breath); a team member plays the patient and all data are fictional.
+
+![Nurse screen when the record is opened](img/demo-nurse-screen.png)
+
+*Figure 1. Nurse screen. Recording starts only after the patient consents; the patient's tablet answers are
+already in the transcript; the checklist marks what is answered (AI 草稿 = AI draft); the yellow banner is a
+量測禁忌 the nurse must confirm.*
+
+![Transcript with speaker labels, drafts with source quotes, and the triage level chosen by the nurse](img/demo-quotes-and-level.png)
+
+*Figure 2. Left: transcript with speaker labels the nurse can change. Right: each confirmed field with its
+source quote (來源). Bottom: saving is blocked while one AI draft is unconfirmed, and 檢傷級數 is chosen by the
+nurse.*
+
+![Physician view of the confirmed report](img/demo-physician-report.png)
+
+*Figure 3. Physician view: read-only, only after the nurse confirms; the nurse's level, the 量測禁忌, vital
+signs with the BP site, and each field with its source quote.*
+
 **Not built.** Danger-sign flags: the screens can show them as suggestions, but no clinician gave us thresholds,
 so the backend sends none; the TTAS reference level covers SpO₂ and temperature from the official table instead
 ([#18]). Speaker separation by voice: lines are labelled by content and the nurse corrects them ([#9], [#102]).
