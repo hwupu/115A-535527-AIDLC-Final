@@ -31,3 +31,14 @@ on the final version.
   matches the table.
 - Left for submission day: the contributor graph screenshot and the merged-PR recount, which the course and the
   report tie to that day. If a fix merges after 12/21, the "Fixes after" line must list it.
+
+## Update, 2026-12-21: packaging script (PR #192)
+- Asked: a script that packages the CP3 submission as one zip.
+- Produced: `scripts/package-cp3.sh`. It stops if a `TODO` is left in `docs/cp3/report/0*.md` or no contributor
+  graph image is in the report, builds the PDF with `scripts/build-report.sh`, and writes
+  `submission/Group01_CP3.zip` (report PDF, demo video link, repository and demoed-commit link), following the
+  submission list in #50. `--draft` builds a test package named `_DRAFT` despite TODOs.
+- Checked: run on `main`; it stopped on the remaining contributor-graph TODO, and the draft package was built
+  (18-page PDF).
+- After 吳普軒's review: the test counts in `01-technical.md` §1.5 were the 12-10 numbers. Re-counted on `main`
+  2026-12-21: api 48, llm 66, stt 10, eval 7 (run locally, all passed) and web 126 (CI run on `dbae670`).

@@ -92,8 +92,8 @@ retrieval: the model is not allowed to use outside knowledge ([`DECISIONS.md`][d
 
 ## 1.5 Tests and versions
 
-- Automated tests on `main`: api 36, llm 57, stt 9, web 106, eval 5; CI runs lint, tests and a
-  Docker build on every PR.
+- Automated tests on `main` (2026-12-21, all passing): api 48, llm 66, stt 10, web 126, eval 7; CI runs lint,
+  tests and a Docker build on every PR.
 - Prompt test suite ([`eval/cases.json`][cases], 18 cases): prompt v5 on gemma4:e4b passes 10/12 whole cases on
   T01–T12, the same on 2026-11-22, 2026-12-10, 2026-12-14 and, on the demo commit `556b8c9`, 2026-12-20; fields on
   T01–T14 were 36/43 and are 36/42 on 2026-12-20, the same 36 correct with one fewer unsupported field
