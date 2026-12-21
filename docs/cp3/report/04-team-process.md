@@ -22,7 +22,7 @@ These reviews led to changes in code, tests, and the report:
 
 ## Contributions and report ownership
 
-The merged PR counts below were recounted on December 21 with GitHub's merged-PR search by author; they include [#192][192], [#193][193] and [#PRNUM][PRNUM], the last three report PRs. The [contributor graph](#a1-repository-and-the-version-we-demoed) was captured the same day (appendix A.1, [#50][50]). The steward weeks come from the [scheduled rotation][rotation]. 劉順松 commits under two GitHub accounts, 414551016 and LSS-580812; the contributor graph lists them separately, and the PR count for 劉順松 is the sum (LSS-580812 has no merged PR). The graph also lists `claude`: 170 commits carry a `Co-Authored-By: Claude` trailer because they were written with Claude Code. GitHub credits each of them to the human author as well; every commit on `main` has a team member as its author, who reviewed and merged it.
+The merged PR counts below were recounted on December 21 with GitHub's merged-PR search by author; they include [#192][192], [#193][193] and [#194][194], the last three report PRs. The [contributor graph](#a1-repository-and-the-version-we-demoed) was captured the same day (appendix A.1, [#50][50]). The steward weeks come from the [scheduled rotation][rotation]. 劉順松 commits under two GitHub accounts, 414551016 and LSS-580812; the contributor graph lists them separately, and the PR count for 劉順松 is the sum (LSS-580812 has no merged PR). The graph also lists `claude`: 170 commits carry a `Co-Authored-By: Claude` trailer because they were written with Claude Code. GitHub credits each of them to the human author as well; every commit on `main` has a team member as its author, who reviewed and merged it.
 
 | Member | Project ownership and representative work | Scheduled steward weeks | Merged PRs | CP3 report contribution |
 |---|---|---|---:|---|
@@ -129,4 +129,4 @@ These proposals match the [demo script at 3:30–4:30][demo].
 [w12]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/DECISIONS.md#2026-11-24---week-12-steward-actions-and-future-merge-plan
 [w14]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/DECISIONS.md#2026-12-10--week-14-steward-吳普軒-record-of-the-week
 [w15]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/DECISIONS.md#2026-12-16--week-15-steward-張棨翔-record-of-the-week
-[PRNUM]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/PRNUM
+[194]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/194
