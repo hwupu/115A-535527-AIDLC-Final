@@ -39,3 +39,13 @@ Put screenshots of the tool and the YouTube link into the report PDF, using fram
 - Changed: the captions now follow the same symptom and nurse-selected level through handoff. The appendix
   uses the video duration recorded in the team log. The original Graphviz rendering remains available separately.
 - Verification by Codex: checked the embedded figures, marker positions and timestamp link targets in the A4 PDF.
+
+## Update, 2026-12-21: carried on from the other session (Claude Code / Claude Opus 5.5)
+- Committed the other session's changes as they were, after checking: the illustrated architecture matches the
+  components in §1.2 (Vue 3, FastAPI, SQLite, Whisper medium, LLM service with prompt v5 + JSON Schema, Ollama
+  gemma4:e4b; the nurse decides the level, TTAS rules are a reference only); the A/B markers sit on the save
+  block and level 3 in Figure 2 and on the confirmed cough and level 3 in Figure 3; the time links open 1:02, 2:18
+  and 2:25.
+- Merged `main` (#192): the appendix keeps the video length 4 min 19 s and the contributor graph from #192.
+- 吳普軒's review: 張棨翔's merged PR count is now 45, counting #192 and #193.
+- `scripts/package-cp3.sh` passes: 20 pages, no TODO.
