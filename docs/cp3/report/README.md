@@ -26,7 +26,7 @@ pandoc turns the Markdown into one HTML file with `report.css` and any images em
   commands in the script by hand.
 - Images: put them next to the section (for example `img/nurse.png`) and link them relatively, `![…](img/nurse.png)`.
   All other links stay full `https://github.com/...` URLs.
-- Each section starts on a new page; the first page is the title.
+- Each section starts on a new page, except the first, which follows the title on page 1.
 
 Before submitting, open the PDF and check: every section is there in order, tables fit the page, a few links open
 the right file on GitHub, the contributor-graph screenshot is in, and no `TODO` is left

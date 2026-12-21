@@ -22,12 +22,12 @@ These reviews led to changes in code, tests, and the report:
 
 ## Contributions and report ownership
 
-The merged PR counts below were recounted on December 21 with GitHub's merged-PR search by author; they include [#192][192], the PR that adds this table. The [contributor graph](#a1-repository-and-the-version-we-demoed) was captured the same day (appendix A.1, [#50][50]). The steward weeks come from the [scheduled rotation][rotation]. 劉順松 commits under two GitHub accounts, 414551016 and LSS-580812; the contributor graph lists them separately, and the PR count for 劉順松 is the sum (LSS-580812 has no merged PR). The graph also lists `claude`: 170 commits carry a `Co-Authored-By: Claude` trailer because they were written with Claude Code. GitHub credits each of them to the human author as well; every commit on `main` has a team member as its author, who reviewed and merged it.
+The merged PR counts below were recounted on December 21 with GitHub's merged-PR search by author; they include [#192][192] and [#193][193], the last two report PRs. The [contributor graph](#a1-repository-and-the-version-we-demoed) was captured the same day (appendix A.1, [#50][50]). The steward weeks come from the [scheduled rotation][rotation]. 劉順松 commits under two GitHub accounts, 414551016 and LSS-580812; the contributor graph lists them separately, and the PR count for 劉順松 is the sum (LSS-580812 has no merged PR). The graph also lists `claude`: 170 commits carry a `Co-Authored-By: Claude` trailer because they were written with Claude Code. GitHub credits each of them to the human author as well; every commit on `main` has a team member as its author, who reviewed and merged it.
 
 | Member | Project ownership and representative work | Scheduled steward weeks | Merged PRs | CP3 report contribution |
 |---|---|---|---:|---|
 | 吳普軒 | Frontend, CI, environment setup, and quick start. Built the [nurse-screen flow][70] and documented the [Week 14 handover][170]. | 8, 14, 16 | [28][hwupu-prs] | Design ([#166][166]) |
-| 張棨翔 | Product Owner, LLM, API, STT, and Docker Compose. Delivered [prompt v5][95] and the [GPU/CPU STT setup][117]. | 11, 15 | [44][xiang-prs] | Technical ([#154][154]) and demo script ([#173][173]) |
+| 張棨翔 | Product Owner, LLM, API, STT, and Docker Compose. Delivered [prompt v5][95] and the [GPU/CPU STT setup][117]. | 11, 15 | [45][xiang-prs] | Technical ([#154][154]) and demo script ([#173][173]) |
 | 林均澔 | Scenarios, test data, and English documentation. Built [live transcription][82] and improved [source-quote feedback][171]. | 10, 13 | [11][jun-prs] | Evaluation ([#182][182]) |
 | 劉順松 | Audit logs and evaluation metrics. Implemented the [persistent CP2 workflow and audit trail][73] and the [audit analyzer][181]. | 9, 12 | [6][lss-prs] | Audit numbers for Evaluation ([#41][41]) and Team process ([#150][150]) |
 
@@ -102,3 +102,4 @@ These proposals match the [demo script at 3:30–4:30][demo].
 [jun-prs]: https://github.com/hwupu/115A-535527-AIDLC-Final/pulls?q=is%3Apr+is%3Amerged+author%3Ajunlinwk
 [lss-prs]: https://github.com/hwupu/115A-535527-AIDLC-Final/pulls?q=is%3Apr+is%3Amerged+author%3A414551016
 [192]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/192
+[193]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/193

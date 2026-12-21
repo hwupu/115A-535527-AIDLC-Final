@@ -1,0 +1,38 @@
+// Architecture diagram for CP3 report §1.2. Render: dot -Tpng -Gdpi=200 architecture.dot -o architecture.png
+digraph G {
+  rankdir=LR; nodesep=0.35; ranksep=0.7; pad=0.15;
+  fontname="Noto Sans CJK TC";
+  node [shape=box, style="rounded,filled", fontname="Noto Sans CJK TC", fontsize=11, penwidth=1.2, margin="0.15,0.08"];
+  edge [fontname="Noto Sans CJK TC", fontsize=9, color="#555555", fontcolor="#333333", arrowsize=0.7];
+
+  subgraph cluster_people {
+    label="Browsers (Vue 3)"; fontsize=11; style="rounded,dashed"; color="#999999";
+    patient   [label=<<b>Patient screen</b> (tablet)<br/><font point-size="9">fixed questions, voice or text</font>>, fillcolor="#e8f5e9", color="#2e7d32"];
+    nurse     [label=<<b>Nurse screen</b><br/><font point-size="9">records after consent; confirms<br/>each field; picks 檢傷級數</font>>, fillcolor="#e8f5e9", color="#2e7d32"];
+    physician [label=<<b>Physician screen</b><br/><font point-size="9">read-only confirmed record</font>>, fillcolor="#e8f5e9", color="#2e7d32"];
+  }
+
+  api [label=<<b>api</b> (FastAPI, SQLite)<br/><font point-size="9">session + audit log (before/after values)<br/>no level or diagnosis accepted from AI<br/>AI never overwrites a nurse's edit<br/>TTAS reference level: rule table</font>>, fillcolor="#eeeeee", color="#424242"];
+
+  stt [label=<<b>stt</b> (Whisper medium)<br/><font point-size="9">GPU float16, CPU int8 fallback<br/>27-term vocabulary hint</font>>, fillcolor="#e3f2fd", color="#1565c0"];
+  llm [label=<<b>llm service</b><br/><font point-size="9">prompt v5 + JSON Schema<br/>code checks: quote must be in the<br/>transcript; numbers from the quote;<br/>impossible values dropped</font>>, fillcolor="#eeeeee", color="#424242"];
+  ollama [label=<<b>Ollama</b><br/><font point-size="9">gemma4:e4b (workstation GPU)<br/>gemma3:1b (laptop)</font>>, fillcolor="#e3f2fd", color="#1565c0"];
+
+  patient -> api [label="answers"];
+  nurse -> api [label="audio, edits,\nconfirmations, level"];
+  api -> nurse [label="transcript + AI drafts\nwith quotes (WebSocket)", style=dashed];
+  api -> physician [label="confirmed record only\n(polling)", style=dashed];
+  api -> stt [label="audio part\n(in memory, not stored)"];
+  stt -> api [label="transcript + times", style=dashed];
+  api -> llm [label="transcript so far"];
+  llm -> ollama [dir=both, xlabel="prompt → JSON "];
+  llm -> api [label="checked fields\n{value, source_span}", style=dashed];
+
+  {rank=same; stt; llm; ollama;}
+
+  labelloc=b; fontsize=9;
+  label=<<table border="0" cellspacing="4" cellpadding="2"><tr>
+    <td bgcolor="#e8f5e9" border="1" color="#2e7d32" width="14"> </td><td align="left">people (the nurse decides every field and the level)</td>
+    <td bgcolor="#eeeeee" border="1" color="#424242" width="14"> </td><td align="left">code (rules we can test)</td>
+    <td bgcolor="#e3f2fd" border="1" color="#1565c0" width="14"> </td><td align="left">AI models, run locally</td></tr></table>>;
+}

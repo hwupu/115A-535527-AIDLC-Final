@@ -13,23 +13,71 @@ Four screens share one session: **patient** (answers fixed questions one at a ti
 **triage nurse** (recording, transcript, drafts, confirmation, triage level), **physician** (read-only confirmed
 record) and **admin** (evaluation runs and timing). Only simulated data is used.
 
+Figures 1–3 follow one simulated visit in our [demo video](https://youtu.be/3dpFVylpZUc).
+A team member plays a dialysis patient with shortness of breath (S03). All data are fictional.
+
+<figure class="demo">
+  <figcaption>
+    <a href="https://youtu.be/3dpFVylpZUc?t=62">Watch at 1:02</a>
+    <strong>Figure 1</strong> The nurse opens the patient’s intake record
+  </figcaption>
+  <img src="img/demo-nurse-screen.png" alt="Patient responses appear on the left, with the checklist and a warning on the right.">
+  <p>The patient’s tablet answers already appear in the transcript. Recording requires consent.
+  The yellow banner asks the nurse to verify a restriction on the left arm (量測禁忌).
+  The checklist marks drafts with AI 草稿.</p>
+</figure>
+
+<figure class="demo">
+  <figcaption>
+    <a href="https://youtu.be/3dpFVylpZUc?t=138">Watch at 2:18</a>
+    <strong>Figure 2</strong> The nurse reviews the draft before saving
+  </figcaption>
+  <div class="frame">
+    <img src="img/demo-quotes-and-level.png" alt="The nurse can change speaker labels on the left and check source quotes on the right. One draft still blocks saving.">
+    <span class="marker" style="left:27.7%; top:77%" aria-hidden="true">A</span>
+    <span class="marker level" style="left:42%; top:93.3%" aria-hidden="true">B</span>
+  </div>
+  <div class="notes">
+    <p><span class="marker">A</span> <strong>Pending review.</strong> The nurse must confirm the last draft field
+    (fever, cough or cold symptoms) before saving.</p>
+    <p><span class="marker level">B</span> <strong>Nurse’s decision.</strong> The nurse has selected level 3.
+    The physician can read the report only after the nurse confirms it.</p>
+  </div>
+</figure>
+
+<figure class="demo">
+  <figcaption>
+    <a href="https://youtu.be/3dpFVylpZUc?t=145">Watch at 2:25</a>
+    <strong>Figure 3</strong> The physician reads the confirmed report
+  </figcaption>
+  <div class="frame">
+    <img src="img/demo-physician-report.png" alt="The report shows level 3, the left-arm restriction, the blood pressure measurement site and source quotes.">
+    <span class="marker" style="left:79.8%; top:88.2%" aria-hidden="true">A</span>
+    <span class="marker level" style="left:96%; top:27.4%" aria-hidden="true">B</span>
+  </div>
+  <div class="notes">
+    <p><span class="marker">A</span> <strong>Confirmed symptom.</strong> The report now shows the patient’s
+    own words, “有一點咳嗽” (“a slight cough”), beside the symptom.</p>
+    <p><span class="marker level">B</span> <strong>Read-only handoff.</strong> The physician sees the same
+    level 3 alongside the nurse’s confirmation time.</p>
+  </div>
+</figure>
+
 **Not built.** Danger-sign flags: the screens can show them as suggestions, but no clinician gave us thresholds,
 so the backend sends none; the TTAS reference level covers SpO₂ and temperature from the official table instead
 ([#18]). Speaker separation by voice: lines are labelled by content and the nurse corrects them ([#9], [#102]).
 
 ## 1.2 How it works
 
-```
- browser (Vue 3)                     api (FastAPI, SQLite)              stt (faster-whisper)
- nurse / patient screen ── audio ──▶ session + audit log ── clip ────▶ transcript + times
-        ▲                            │        ▲                          (GPU float16, CPU int8)
-        │  field.update (WebSocket)  │        └── drafted fields ──── llm service ── Ollama
-        └────────────────────────────┘             (checked)            (prompt v5 + JSON Schema)
- physician screen ◀── polls confirmed record ── api
-```
+<figure class="architecture">
+  <img src="img/architecture-ai.png" alt="FastAPI connects the Vue screens to SQLite, Whisper and the LLM service. The nurse reviews drafts and chooses the triage level.">
+  <figcaption><strong>Figure 4</strong> The nurse decides the triage level and confirms the report before
+  the physician can read it. Whisper and Gemma run locally. Dashed arrows show returned data.
+  <em>Illustration generated with OpenAI ImageGen.</em></figcaption>
+</figure>
 
 1. **Recording.** The nurse records on the nurse screen after the patient consents. A long recording is cut into
-   parts at a pause after 12 s (at 25 s at the latest), so drafts appear while the nurse is still talking ([#145]).
+   parts at a pause after 12 s (at 25 s at the latest), so drafts appear during the interview ([#145]).
    Audio is decoded in memory and never stored.
 2. **Speech to text.** [`services/stt`][stt] runs Whisper (`small` on laptops, `medium` on the workstation) on the GPU
    when one works, otherwise on the CPU ([#117]), with a 27-term medical vocabulary hint ([#144]). Each part is
