@@ -61,11 +61,11 @@ values (median 50.772 s). The run output records the interpolated p95 for reprod
 
 ## 3.3 Outcome: the record was not more complete
 
-| Final record, 16 fields | Wrong | Missing | Safety finding | Source |
+| Final record, 16 fields | Wrong | Missing | Wrong field in the final record; safety finding during the run | Source |
 |---|---:|---:|---|---|
-| Tool, run 1 (S03) | 1 | 3 | systolic BP drafted as 2, confirmed, corrected 10.7 s later; BP arm missing | [scoring][final] |
+| Tool, run 1 (S03) | 1 | 3 | Wrong: 相關病史 confirmed as 感冒 (key: 血液透析). During the run: systolic BP drafted as 2, confirmed, corrected 10.7 s later, so the final value is right; BP arm missing | [scoring][final] |
 | Paper, run 1 (S01) | 0 | 3 | pulse and temperature missing | [scoring][base-score] |
-| Tool, run 2 (S03) | 1 | 1 | BP arm missing | [scoring][final] |
+| Tool, run 2 (S03) | 1 | 1 | Wrong: onset 昨天 (key: 今天); BP arm missing | [scoring][final] |
 | Paper, run 2 (S01) | 0 | 0 | none | [scoring][base-score] |
 
 **The tool saved time but did not improve completeness.** All four testers said the tool's record was more
@@ -81,8 +81,9 @@ opinions as outcome evidence. The errors had three causes:
    it and corrected it 10.7 s later ([user tests §2][ut-run1]). Values outside physical bounds are now dropped and
    numbers are computed from the quote in code ([#133], [#136]).
 3. **The wrong sentence as source.** Run 2 recorded onset as 昨天 because 「昨天沒有去洗腎」 is in the same sentence
-   ([scoring][final]). On paper, run 1 missed pulse and temperature, which the tester said are easy to write down
-   wrongly ([baseline observations][base-obs]).
+   ([scoring][final]). Run 1 recorded 相關病史 as 感冒 instead of 血液透析, most likely from 「因為感冒不舒服」 in the
+   same sentence, and the nurse confirmed it. On paper, run 1 missed pulse and temperature, which the tester said
+   are easy to write down wrongly ([baseline observations][base-obs]).
 
 The scenarios differ (S03 is longer, with a fistula, a wristband and two BP values), so the counts are compared as
 "wrong or missing out of 16", not field by field.
@@ -125,6 +126,13 @@ and changed 1 value each ([user tests §3][ut-time]).
 - **Not re-tested with users.** Every change made after the user tests (§3.3) is checked by automated tests or
   recordings only.
 - **Facilitator.** The PO ran the sessions and recorded the observations; no one else watched.
+- **Scoring by the coding assistant.** Both the paper and the tool records were scored against the answer key by the
+  coding assistant. The nurse checked the answer keys (§3.1), not each score; the judgment calls are marked † in
+  the [scoring file][final].
+- **Not every nurse re-enters from paper.** The physician tester (U04) said that when no one is waiting, nurses
+  often type straight into the system during the interview and write only vital signs and keywords on paper
+  ([baseline notes][base-obs]). Our baseline (paper, then re-entry) is the busy-desk case, so the time saving may
+  be smaller where nurses already type directly.
 - This is a prototype on fictional data. We make no claim of clinical safety.
 
 ## 3.7 What we would test next

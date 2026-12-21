@@ -22,14 +22,29 @@ These reviews led to changes in code, tests, and the report:
 
 ## Contributions and report ownership
 
-The merged PR counts below were recounted on December 21 with GitHub's merged-PR search by author; they include [#192][192] and [#193][193], the last two report PRs. The [contributor graph](#a1-repository-and-the-version-we-demoed) was captured the same day (appendix A.1, [#50][50]). The steward weeks come from the [scheduled rotation][rotation]. 劉順松 commits under two GitHub accounts, 414551016 and LSS-580812; the contributor graph lists them separately, and the PR count for 劉順松 is the sum (LSS-580812 has no merged PR). The graph also lists `claude`: 170 commits carry a `Co-Authored-By: Claude` trailer because they were written with Claude Code. GitHub credits each of them to the human author as well; every commit on `main` has a team member as its author, who reviewed and merged it.
+The merged PR counts below were recounted on December 21 with GitHub's merged-PR search by author; they include [#192][192], [#193][193] and [#194][194], the last three report PRs. The [contributor graph](#a1-repository-and-the-version-we-demoed) was captured the same day, before [#194][194] was merged (appendix A.1, [#50][50]). The steward weeks come from the [scheduled rotation][rotation]. 劉順松 commits under two GitHub accounts, 414551016 and LSS-580812; the contributor graph lists them separately, and the PR count for 劉順松 is the sum (LSS-580812 has no merged PR). The graph also lists `claude`: 180 commits carry a `Co-Authored-By: Claude` trailer because they were written with Claude Code. GitHub credits each of them to the human author as well; every commit on `main` has a team member as its author, who reviewed and merged it.
 
 | Member | Project ownership and representative work | Scheduled steward weeks | Merged PRs | CP3 report contribution |
 |---|---|---|---:|---|
 | 吳普軒 | Frontend, CI, environment setup, and quick start. Built the [nurse-screen flow][70] and documented the [Week 14 handover][170]. | 8, 14, 16 | [28][hwupu-prs] | Design ([#166][166]) |
-| 張棨翔 | Product Owner, LLM, API, STT, and Docker Compose. Delivered [prompt v5][95] and the [GPU/CPU STT setup][117]. | 11, 15 | [45][xiang-prs] | Technical ([#154][154]) and demo script ([#173][173]) |
+| 張棨翔 | Product Owner, LLM, API, STT, and Docker Compose. Delivered [prompt v5][95] and the [GPU/CPU STT setup][117]. | 11, 15 | [46][xiang-prs] | Technical ([#154][154]) and demo script ([#173][173]) |
 | 林均澔 | Scenarios, test data, and English documentation. Built [live transcription][82] and improved [source-quote feedback][171]. | 10, 13 | [11][jun-prs] | Evaluation ([#182][182]) |
 | 劉順松 | Audit logs and evaluation metrics. Implemented the [persistent CP2 workflow and audit trail][73] and the [audit analyzer][181]. | 9, 12 | [6][lss-prs] | Audit numbers for Evaluation ([#41][41]) and Team process ([#150][150]) |
+
+### Minimum collaboration per student
+
+Each member against the three CP3 minimums, with the record a reader can open.
+
+| Member | Merged code PR since CP2 | Full cycle: changes requested → updated → approved | Code steward twice, in `DECISIONS.md` |
+|---|---|---|---|
+| 吳普軒 | [#138][138] (confirm a section's drafts at once), [#169][169] (record button says why it cannot start) | [#138][138-review]: 張棨翔 requested changes, then [approved][138-approved] | [Week 8][w8], [Week 14][w14] |
+| 張棨翔 | [#136][136] (spoken numbers), [#140][140] (TTAS reference level) | [#136][136-review]: 吳普軒 requested changes, then [approved][136-approved]; also [#140][140-review] | [Week 11][w11], [Week 15][w15] |
+| 林均澔 | [#171][171] (say when a field has no transcript source) | [#171][171-review]: 張棨翔 requested changes, then [approved][171-approved] | [Week 10][week10-steward], [Week 13][week13-steward] |
+| 劉順松 | [#181][181] (audit analyzer) | [#181][181-review]: 林均澔 requested changes, then [approved][181-approved] | [Week 9][week9-steward], [Week 12][w12] |
+
+The steward records are not equally strong. No pull request was opened in either of 林均澔's weeks, so those
+entries record the week, not reviews. Week 9 and Weeks 10 and 13 were written after the week, and Week 9 does not
+verify a handover or formal review; the entries say so.
 
 ## Retrospective
 
@@ -103,3 +118,15 @@ These proposals match the [demo script at 3:30–4:30][demo].
 [lss-prs]: https://github.com/hwupu/115A-535527-AIDLC-Final/pulls?q=is%3Apr+is%3Amerged+author%3A414551016
 [192]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/192
 [193]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/193
+[136]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/136
+[138]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/138
+[140]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/140
+[169]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/169
+[138-review]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/138#pullrequestreview-6282322815
+[138-approved]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/138#pullrequestreview-6282453170
+[w8]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/DECISIONS.md#2026-11-01--week-8-steward-吳普軒-two-approvals-handover-not-recorded
+[w11]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/DECISIONS.md#2026-11-22--week-11-code-steward-handover-張棨翔--劉順松
+[w12]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/DECISIONS.md#2026-11-24---week-12-steward-actions-and-future-merge-plan
+[w14]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/DECISIONS.md#2026-12-10--week-14-steward-吳普軒-record-of-the-week
+[w15]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/DECISIONS.md#2026-12-16--week-15-steward-張棨翔-record-of-the-week
+[194]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/194
