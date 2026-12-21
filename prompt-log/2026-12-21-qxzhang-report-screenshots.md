@@ -18,3 +18,10 @@ Put screenshots of the tool and the YouTube link into the report PDF, using fram
   fictional. The members agreed to the video being public (#187).
 - Noted for the team: in the video's physician view, TOCC 職業 reads 「退燒藥」, a wrong draft that was confirmed.
   Figure 3 is cropped above that row; whether to mention it in Evaluation is the team's decision.
+
+## Update, 2026-12-21: architecture diagram
+- Asked: turn the text diagram in §1.2 into a proper image.
+- Produced: `docs/cp3/report/img/architecture.dot` (Graphviz source, same content as the old text diagram plus
+  the code checks from §1.4) and `architecture.png` rendered from it (`dot -Tpng -Gdpi=200`, Git LFS); §1.2 now
+  shows it as Figure 4. Colours: people, code, AI models. An SVG was tried first and dropped: Chrome cut it off
+  and changed the font in the PDF.

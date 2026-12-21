@@ -39,14 +39,10 @@ so the backend sends none; the TTAS reference level covers SpO₂ and temperatur
 
 ## 1.2 How it works
 
-```
- browser (Vue 3)                     api (FastAPI, SQLite)              stt (faster-whisper)
- nurse / patient screen ── audio ──▶ session + audit log ── clip ────▶ transcript + times
-        ▲                            │        ▲                          (GPU float16, CPU int8)
-        │  field.update (WebSocket)  │        └── drafted fields ──── llm service ── Ollama
-        └────────────────────────────┘             (checked)            (prompt v5 + JSON Schema)
- physician screen ◀── polls confirmed record ── api
-```
+![Architecture: browsers, api, stt, llm service and Ollama](img/architecture.png)
+
+*Figure 4. Architecture. Green: people; grey: code; blue: AI models, all run locally. Dashed arrows are replies
+to the screens. Source: [`img/architecture.dot`][arch-dot].*
 
 1. **Recording.** The nurse records on the nurse screen after the patient consents. A long recording is cut into
    parts at a pause after 12 s (at 25 s at the latest), so drafts appear while the nurse is still talking ([#145]).
@@ -153,3 +149,4 @@ retrieval: the model is not allowed to use outside knowledge ([`DECISIONS.md`][d
 [#9]: https://github.com/hwupu/115A-535527-AIDLC-Final/issues/9
 [#102]: https://github.com/hwupu/115A-535527-AIDLC-Final/issues/102
 [demo-commit]: https://github.com/hwupu/115A-535527-AIDLC-Final/commit/556b8c94e0103c3610b9bf68758c3ddd00006b8f
+[arch-dot]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/docs/cp3/report/img/architecture.dot
