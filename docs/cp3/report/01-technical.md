@@ -13,25 +13,55 @@ Four screens share one session: **patient** (answers fixed questions one at a ti
 **triage nurse** (recording, transcript, drafts, confirmation, triage level), **physician** (read-only confirmed
 record) and **admin** (evaluation runs and timing). Only simulated data is used.
 
-**Demo video (5 min):** <https://youtu.be/3dpFVylpZUc>. The three figures below are frames from it, in scenario
-S03 (a dialysis patient who is short of breath); a team member plays the patient and all data are fictional.
+Figures 1–3 follow one simulated visit in our [demo video](https://youtu.be/3dpFVylpZUc).
+A team member plays a dialysis patient with shortness of breath (S03). All data are fictional.
 
-![Nurse screen when the record is opened](img/demo-nurse-screen.png)
+<figure class="demo">
+  <figcaption>
+    <a href="https://youtu.be/3dpFVylpZUc?t=62">Watch at 1:02</a>
+    <strong>Figure 1</strong> The nurse opens the patient’s intake record
+  </figcaption>
+  <img src="img/demo-nurse-screen.png" alt="Patient responses appear on the left, with the checklist and a warning on the right.">
+  <p>The patient’s tablet answers already appear in the transcript. Recording requires consent.
+  The yellow banner asks the nurse to verify a restriction on the left arm (量測禁忌).
+  The checklist marks drafts with AI 草稿.</p>
+</figure>
 
-*Figure 1. Nurse screen. Recording starts only after the patient consents; the patient's tablet answers are
-already in the transcript; the checklist marks what is answered (AI 草稿 = AI draft); the yellow banner is a
-量測禁忌 the nurse must confirm.*
+<figure class="demo">
+  <figcaption>
+    <a href="https://youtu.be/3dpFVylpZUc?t=138">Watch at 2:18</a>
+    <strong>Figure 2</strong> The nurse reviews the draft before saving
+  </figcaption>
+  <div class="frame">
+    <img src="img/demo-quotes-and-level.png" alt="The nurse can change speaker labels on the left and check source quotes on the right. One draft still blocks saving.">
+    <span class="marker" style="left:27.7%; top:77%" aria-hidden="true">A</span>
+    <span class="marker level" style="left:42%; top:93.3%" aria-hidden="true">B</span>
+  </div>
+  <div class="notes">
+    <p><span class="marker">A</span> <strong>Pending review.</strong> The nurse must confirm the last draft field
+    (fever, cough or cold symptoms) before saving.</p>
+    <p><span class="marker level">B</span> <strong>Nurse’s decision.</strong> The nurse has selected level 3.
+    The physician can read the report only after the nurse confirms it.</p>
+  </div>
+</figure>
 
-![Transcript with speaker labels, drafts with source quotes, and the triage level chosen by the nurse](img/demo-quotes-and-level.png)
-
-*Figure 2. Left: transcript with speaker labels the nurse can change. Right: each confirmed field with its
-source quote (來源). Bottom: saving is blocked while one AI draft is unconfirmed, and 檢傷級數 is chosen by the
-nurse.*
-
-![Physician view of the confirmed report](img/demo-physician-report.png)
-
-*Figure 3. Physician view: read-only, only after the nurse confirms; the nurse's level, the 量測禁忌, vital
-signs with the BP site, and each field with its source quote.*
+<figure class="demo">
+  <figcaption>
+    <a href="https://youtu.be/3dpFVylpZUc?t=145">Watch at 2:25</a>
+    <strong>Figure 3</strong> The physician reads the confirmed report
+  </figcaption>
+  <div class="frame">
+    <img src="img/demo-physician-report.png" alt="The report shows level 3, the left-arm restriction, the blood pressure measurement site and source quotes.">
+    <span class="marker" style="left:79.8%; top:88.2%" aria-hidden="true">A</span>
+    <span class="marker level" style="left:96%; top:27.4%" aria-hidden="true">B</span>
+  </div>
+  <div class="notes">
+    <p><span class="marker">A</span> <strong>Confirmed symptom.</strong> The report now shows the patient’s
+    own words, “有一點咳嗽” (“a slight cough”), beside the symptom.</p>
+    <p><span class="marker level">B</span> <strong>Read-only handoff.</strong> The physician sees the same
+    level 3 alongside the nurse’s confirmation time.</p>
+  </div>
+</figure>
 
 **Not built.** Danger-sign flags: the screens can show them as suggestions, but no clinician gave us thresholds,
 so the backend sends none; the TTAS reference level covers SpO₂ and temperature from the official table instead
@@ -39,13 +69,15 @@ so the backend sends none; the TTAS reference level covers SpO₂ and temperatur
 
 ## 1.2 How it works
 
-![Architecture: browsers, api, stt, llm service and Ollama](img/architecture.png)
-
-*Figure 4. Architecture. Green: people; grey: code; blue: AI models, all run locally. Dashed arrows are replies
-to the screens. Source: [`img/architecture.dot`][arch-dot].*
+<figure class="architecture">
+  <img src="img/architecture-ai.png" alt="FastAPI connects the Vue screens to SQLite, Whisper and the LLM service. The nurse reviews drafts and chooses the triage level.">
+  <figcaption><strong>Figure 4</strong> The nurse decides the triage level and confirms the report before
+  the physician can read it. Whisper and Gemma run locally. Dashed arrows show returned data.
+  <em>Illustration generated with OpenAI ImageGen.</em></figcaption>
+</figure>
 
 1. **Recording.** The nurse records on the nurse screen after the patient consents. A long recording is cut into
-   parts at a pause after 12 s (at 25 s at the latest), so drafts appear while the nurse is still talking ([#145]).
+   parts at a pause after 12 s (at 25 s at the latest), so drafts appear during the interview ([#145]).
    Audio is decoded in memory and never stored.
 2. **Speech to text.** [`services/stt`][stt] runs Whisper (`small` on laptops, `medium` on the workstation) on the GPU
    when one works, otherwise on the CPU ([#117]), with a 27-term medical vocabulary hint ([#144]). Each part is
@@ -149,4 +181,3 @@ retrieval: the model is not allowed to use outside knowledge ([`DECISIONS.md`][d
 [#9]: https://github.com/hwupu/115A-535527-AIDLC-Final/issues/9
 [#102]: https://github.com/hwupu/115A-535527-AIDLC-Final/issues/102
 [demo-commit]: https://github.com/hwupu/115A-535527-AIDLC-Final/commit/556b8c94e0103c3610b9bf68758c3ddd00006b8f
-[arch-dot]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/docs/cp3/report/img/architecture.dot

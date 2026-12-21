@@ -25,3 +25,17 @@ Put screenshots of the tool and the YouTube link into the report PDF, using fram
   the code checks from §1.4) and `architecture.png` rendered from it (`dot -Tpng -Gdpi=200`, Git LFS); §1.2 now
   shows it as Figure 4. Colours: people, code, AI models. An SVG was tried first and dropped: Chrome cut it off
   and changed the font in the PDF.
+
+## Follow-up on 2026-12-21 — report figures (#50)
+
+- Tool / model: OpenAI Codex (GPT-6.3 Astra) and OpenAI ImageGen.
+- Prompt: “你能改用AI生圖的方式來生成系統架構圖來讓架構變得更加漂亮嗎？”
+  The user then asked how to strengthen the demo screenshots and chose the annotated layout (“照你建議吧”).
+- Output: Codex used the documented workflow to draft a three-tier reference diagram. ImageGen illustrated
+  the patient, nurse and physician above FastAPI, with local Whisper, the LLM service and Ollama below.
+  Codex added English captions, matching symptom and triage-level markers, and links to the three video frames.
+- Kept: the original demo frames with CSS overlays and the illustrated architecture in Figure 4.
+  The nurse chooses the triage level. The TTAS table supplies a reference only.
+- Changed: the captions now follow the same symptom and nurse-selected level through handoff. The appendix
+  uses the video duration recorded in the team log. The original Graphviz rendering remains available separately.
+- Verification by Codex: checked the embedded figures, marker positions and timestamp link targets in the A4 PDF.
