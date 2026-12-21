@@ -94,13 +94,16 @@ retrieval: the model is not allowed to use outside knowledge ([`DECISIONS.md`][d
 
 - Automated tests on `main`: api 36, llm 57, stt 9, web 106, eval 5; CI runs lint, tests and a
   Docker build on every PR.
-- Prompt test suite ([`eval/cases.json`][cases], 18 cases): prompt v5 on gemma4:e4b passes 10/12 whole cases and
-  36/43 fields on T01–T14, the same on 2026-11-22, 2026-12-10 and 2026-12-14 ([evidence][ps]). T15–T18, added from
-  the Week 15 ethics review, pass 1/4: a relative's illness is filed as the patient's history ([#174], [evidence][ps14]).
-  T18's pass is unstable: at temperature 0 its answer still depended on earlier requests (氣喘 found in 12 of 44 calls). `TODO(12/21)`: re-run on the demo commit.
+- Prompt test suite ([`eval/cases.json`][cases], 18 cases): prompt v5 on gemma4:e4b passes 10/12 whole cases on
+  T01–T12, the same on 2026-11-22, 2026-12-10, 2026-12-14 and, on the demo commit `556b8c9`, 2026-12-20; fields on
+  T01–T14 were 36/43 and are 36/42 on 2026-12-20, the same 36 correct with one fewer unsupported field
+  ([evidence][ps], [demo commit][ps20]). T15–T18, added from the Week 15 ethics review, pass 1/4: a relative's
+  illness is filed as the patient's history ([#174], [evidence][ps14]). T18's pass is unstable: at temperature 0
+  its answer still depended on earlier requests (氣喘 found in 12 of 44 calls on 2026-12-14).
 - STT on the workstation GPU (18 sentences, plain and masked): Whisper medium 0.3 s per clip; medical-term
   character error 0.087 without and 0.049 with the vocabulary hint, and no inserted terms ([evidence][stt]).
-- Version demoed at the Final Presentation: `TODO(12/21)` commit on `main`; fixes after 12/21 are listed here.
+- Version demoed at the Final Presentation (2026-12-21): [`556b8c9`][demo-commit] on `main`; fixes after 12/21 are
+  listed in the appendix.
 
 [#80]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/80
 [#99]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/99
@@ -118,6 +121,7 @@ retrieval: the model is not allowed to use outside knowledge ([`DECISIONS.md`][d
 [stt]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/docs/cp3/evidence/stt-hotwords-2026-12-10
 [ps]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/docs/cp3/evidence/prompt-v5-2026-12-10
 [ps14]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/docs/cp3/evidence/prompt-v5-2026-12-14
+[ps20]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/docs/cp3/evidence/prompt-v5-2026-12-20
 [v5]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/services/llm/prompts/v5.txt
 [llm]: https://github.com/hwupu/115A-535527-AIDLC-Final/tree/main/services/llm
 [llmmain]: https://github.com/hwupu/115A-535527-AIDLC-Final/blob/main/services/llm/app/main.py
@@ -128,3 +132,4 @@ retrieval: the model is not allowed to use outside knowledge ([`DECISIONS.md`][d
 [#18]: https://github.com/hwupu/115A-535527-AIDLC-Final/issues/18
 [#9]: https://github.com/hwupu/115A-535527-AIDLC-Final/issues/9
 [#102]: https://github.com/hwupu/115A-535527-AIDLC-Final/issues/102
+[demo-commit]: https://github.com/hwupu/115A-535527-AIDLC-Final/commit/556b8c94e0103c3610b9bf68758c3ddd00006b8f
