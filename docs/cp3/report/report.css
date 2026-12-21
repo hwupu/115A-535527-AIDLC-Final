@@ -13,6 +13,8 @@ h1.title { font-size: 20pt; margin: 0 0 0.2em; }
 p.subtitle, p.date { margin: 0; color: #444; }
 h1 { font-size: 16pt; margin: 1.2em 0 0.4em; break-before: page; }
 h1.title { break-before: auto; }
+/* The first section starts on the title page instead of leaving it almost empty. */
+header#title-block-header + h1 { break-before: auto; }
 h2 { font-size: 13pt; margin: 1.1em 0 0.3em; break-after: avoid; }
 h3 { font-size: 11pt; margin: 0.9em 0 0.3em; break-after: avoid; }
 p, li { orphans: 3; widows: 3; }
