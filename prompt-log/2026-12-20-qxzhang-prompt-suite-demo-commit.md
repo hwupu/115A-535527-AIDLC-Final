@@ -22,3 +22,12 @@ on the final version.
 ## Not done
 - The "version demoed" lines in `01-technical.md` and `05-appendix.md` stay `TODO(12/21)` until after the
   presentation; the 12/24 items stay in #50.
+
+## Update, 2026-12-21 (after the Final Presentation)
+- Asked: fill in what can be filled now instead of waiting for 12/24.
+- Produced: the demoed commit `556b8c9` in `01-technical.md` §1.5 and `05-appendix.md` A.1 (the booth ran this
+  commit all day; the demo worktree was not changed); "Fixes after 2026-12-21: None"; and in `04-team-process.md`
+  the sentence that 劉順松 commits under two GitHub accounts (414551016 and LSS-580812), so the contributor graph
+  matches the table.
+- Left for submission day: the contributor graph screenshot and the merged-PR recount, which the course and the
+  report tie to that day. If a fix merges after 12/21, the "Fixes after" line must list it.

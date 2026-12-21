@@ -8,8 +8,8 @@ appears; this appendix lists the main documents in one place.
 | What | Link |
 |---|---|
 | Repository | <https://github.com/hwupu/115A-535527-AIDLC-Final> |
-| Commit demoed at the Final Presentation (2026-12-21) | `TODO(12/21)`: commit on `main` |
-| Fixes after 2026-12-21 | `TODO(12/24)`: list each fix with its PR, or "none" |
+| Commit demoed at the Final Presentation (2026-12-21) | [`556b8c9`](https://github.com/hwupu/115A-535527-AIDLC-Final/commit/556b8c94e0103c3610b9bf68758c3ddd00006b8f) on `main` |
+| Fixes after 2026-12-21 | None |
 | Demo video (5 min) | <https://youtu.be/3dpFVylpZUc> |
 | Contributor graph, taken on submission day | `TODO(12/24)`: screenshot from <https://github.com/hwupu/115A-535527-AIDLC-Final/graphs/contributors> |
 

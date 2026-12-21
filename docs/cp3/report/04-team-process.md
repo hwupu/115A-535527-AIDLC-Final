@@ -22,7 +22,7 @@ These reviews led to changes in code, tests, and the report:
 
 ## Contributions and report ownership
 
-The merged PR counts below are a December 17 snapshot of GitHub's merged-PR search by author. Refresh all four counts on December 24 and capture the contributor graph that day for the integrated report ([#50][50]). The steward weeks come from the [scheduled rotation][rotation].
+The merged PR counts below are a December 17 snapshot of GitHub's merged-PR search by author. Refresh all four counts on December 24 and capture the contributor graph that day for the integrated report ([#50][50]). The steward weeks come from the [scheduled rotation][rotation]. 劉順松 commits under two GitHub accounts, 414551016 and LSS-580812; the contributor graph lists them separately.
 
 | Member | Project ownership and representative work | Scheduled steward weeks | Merged PRs | CP3 report contribution |
 |---|---|---|---:|---|

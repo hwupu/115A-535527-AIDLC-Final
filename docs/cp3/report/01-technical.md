@@ -102,7 +102,8 @@ retrieval: the model is not allowed to use outside knowledge ([`DECISIONS.md`][d
   its answer still depended on earlier requests (氣喘 found in 12 of 44 calls on 2026-12-14).
 - STT on the workstation GPU (18 sentences, plain and masked): Whisper medium 0.3 s per clip; medical-term
   character error 0.087 without and 0.049 with the vocabulary hint, and no inserted terms ([evidence][stt]).
-- Version demoed at the Final Presentation: `TODO(12/21)` commit on `main`; fixes after 12/21 are listed here.
+- Version demoed at the Final Presentation (2026-12-21): [`556b8c9`][demo-commit] on `main`; fixes after 12/21 are
+  listed in the appendix.
 
 [#80]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/80
 [#99]: https://github.com/hwupu/115A-535527-AIDLC-Final/pull/99
@@ -131,3 +132,4 @@ retrieval: the model is not allowed to use outside knowledge ([`DECISIONS.md`][d
 [#18]: https://github.com/hwupu/115A-535527-AIDLC-Final/issues/18
 [#9]: https://github.com/hwupu/115A-535527-AIDLC-Final/issues/9
 [#102]: https://github.com/hwupu/115A-535527-AIDLC-Final/issues/102
+[demo-commit]: https://github.com/hwupu/115A-535527-AIDLC-Final/commit/556b8c94e0103c3610b9bf68758c3ddd00006b8f
