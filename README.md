@@ -4,6 +4,8 @@
 
 點圖片到 YouTube 觀看 Demo 影片。病患由組員扮演，資料皆為虛構。
 
+> **✅ 專案已完成（2026-12-26）。** 期末發表（12/21）與 CP3 都已完成，不再開發新功能。這是課程原型，只用模擬資料測試，不能用於臨床。最後的狀態見 [`DECISIONS.md`](DECISIONS.md)，要接手請從下面的快速開始和 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) 開始。
+
 ## 🚀 快速開始（demo）
 
 需求：Git、Node.js 24 與 pnpm（`corepack enable` 會裝好 repo 指定的版本）、Python 3.12 與 [uv](https://docs.astral.sh/uv/getting-started/installation/)，以及已啟動的 [Ollama](https://ollama.com/download)。第一次安裝和下載模型需要網路，之後在本機推論，不需要雲端 API 或金鑰。
@@ -106,7 +108,7 @@
 | AI 使用規則 | [`AI_USAGE_GUIDELINES.md`](AI_USAGE_GUIDELINES.md)、[`CLAUDE.md`](CLAUDE.md) |
 | 評估計畫、測試情境 | [`docs/EVALUATION_PLAN.md`](docs/EVALUATION_PLAN.md)、[`docs/SCENARIOS.md`](docs/SCENARIOS.md) |
 | 課程繳交（CP2 報告、設計理由、評估報告、prompt 卡、team session 紀錄） | [`docs/cp2/`](docs/cp2/)，從 [`Group01_CP2_Report.md`](docs/cp2/Group01_CP2_Report.md) 開始 |
-| CP3：期末報告草稿、臨床檢查表、各項測試證據 | [`docs/cp3/`](docs/cp3/)（報告在 `report/`，證據在 `evidence/`） |
+| CP3：期末報告、臨床檢查表、各項測試證據 | [`docs/cp3/`](docs/cp3/)（報告在 `report/`，證據在 `evidence/`） |
 | 訪談與原始資料 | [`docs/interviews/`](docs/interviews/)、[`docs/references/`](docs/references/)（歷史資料與課程提供的原始文件，不再修改） |
 | Backlog 與每個人的 ticket | [GitHub 看板](https://github.com/users/hwupu/projects/3)（唯一來源，文件裡不重複） |
 
@@ -125,7 +127,7 @@
 | 11–12 | 11/16 – 11/29 | **S2**：可編輯的草稿、來源標註、稽核、評估 harness。📌 **CP2：11/23 課堂 peer review demo，11/29 E3 截止** |
 | 13–14 | 11/30 – 12/13 | **S3**：安全測試、試測、正式評估 |
 | 15 | 12/14 – 12/20 | 🛟 緩衝週：修 bug、分析、海報與排練（功能凍結）。📌 **12/17 海報印好**、**12/20 main 凍結** |
-| 16 | **12/21** | 🏆 **期末發表** 10:10–12:00（海報、5 分鐘報告與問答、現場 demo；全員到場，12:00 前每人投票）。📌 **CP3 與組內互評 12/24 23:59 繳交** |
+| 16 | **12/21** | 🏆 **期末發表** 10:10–12:00（海報、5 分鐘報告與問答、現場 demo；全員到場，12:00 前每人投票）。📌 **CP3 12/24 23:59 截止（12/21 已繳交）**、**組內互評 12/27 23:59 截止** |
 
 日期與每個 Sprint 的目標以 [`docs/ROADMAP.md`](docs/ROADMAP.md) 為準；每個 Sprint 的項目在[看板](https://github.com/users/hwupu/projects/3)。
 

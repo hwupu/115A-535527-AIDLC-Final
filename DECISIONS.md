@@ -1,9 +1,32 @@
 # Decisions Log
 
-**Current code steward: 吳普軒 (Week 16, Dec 21 – 27), per the confirmed rotation.** Rotation schedule: `README.md`.
+**Project complete (2026-12-26). Last code steward: 吳普軒 (Week 16, Dec 21 – 27); there is no next handover.** Rotation schedule: `README.md`.
 Update this line via PR at every handover. Week 9 (劉順松) now has a retrospective evidence record below; a completed handover or formal review during that week is not verified. Week 10 (林均澔) was also recorded late. Week 13 (林均澔, Nov 30 – Dec 6) was also recorded late (entry below); neither the Week 12 → 13 nor the Week 13 → 14 handover was recorded. The Week 14 → 15 and Week 15 → 16 handovers are recorded below (2026-12-13, 2026-12-20). Retrospective documentation must distinguish evidenced implementation from steward actions.
 
 Entry format: Status, Context, Decision, Consequences, Decided by. New entries go at the top of the 2026-11 block.
+
+## 2026-12-26 — Week 16 steward (吳普軒): record of the week and project completion
+- Status: proposed by 吳普軒; accepted when a teammate approves this PR
+- Context: 吳普軒 is the code steward for Week 16 (Dec 21 – 27), the presentation week and the last week in the
+  rotation. `main` was frozen from 12/20; only the report, its evidence and the packaging script were merged.
+- What happened (Taiwan time):
+  - 12/21: the Final Presentation. 張棨翔 restarted the demo at 9:30 on `556b8c9`, checked the GPU, HTTPS and phone
+    recording, and turned the Cloudflare route off after the booth (#153).
+  - 12/21: four PRs by 張棨翔, each approved by 吳普軒 and then merged:
+    - #191 (prompt suite re-run on the demo commit; `dbae670`), after recomputing the results from the jsonl files.
+    - #192 (`scripts/package-cp3.sh`; `5375f0b`), after a change request: missing prompt-log entry, outdated test
+      counts, the contributor graph and the merged PR counts.
+    - #193 (screenshots and demo video link; `5667332`), after a change request on the merged PR count.
+    - #194 (wrong fields named, two limitations, per-student minimums; `87a7b1a`).
+  - 12/21: 張棨翔 uploaded CP3 to E3, packaged from `main` at `87a7b1a`. #50, the last open issue, was closed on 12/25.
+- Decision: the project is complete. No more features or fixes are planned, and there is no next steward.
+- State at completion: no open issues or PRs, every card on the board is Done, and CI on `main` is green. The
+  application code has not changed since the demo commit `556b8c9`.
+- Not done, and staying that way: the known limits in `README.md` and in the CP3 report (Evaluation 3.5 and 3.6). The
+  tool is a course prototype tested with simulated data only. It is not validated for clinical use.
+- Consequences: the repository stays public and unchanged for grading. Anyone who continues the work starts from
+  `README.md` and `docs/ARCHITECTURE.md`. Peer evaluations are individual E3 uploads, due 12/27, and are not kept here.
+- Decided by: 吳普軒, pending a teammate's approval; drafted with Claude Code
 
 ## 2026-12-20 — Week 15 → 16 handover: 張棨翔 to 吳普軒
 - Status: proposed by 張棨翔; 吳普軒 confirms by approving this PR. The 15-minute checklist walkthrough (PR template,

@@ -47,7 +47,7 @@ Keep about 20% buffer; velocity is unknown.
 | S2 | Reviewable draft | nurse can edit fields; JSON valid on dev scenarios; harness reports baseline metrics; 10 scenarios nurse-reviewed; **CP2 demo Nov 23, submitted by Nov 29** |
 | S3 | Safety, pilot, evaluation | safety tests pass; pilot done in Week 13; minimum-evidence data collected by about Dec 11 |
 | Buffer (Week 15) | Freeze and polish | blocker fixes only; analysis and write-up finished; poster and two rehearsals; `main` demo-ready |
-| Week 16 | DEMO | Final Presentation Dec 21; CP3 (report, demo video, repo link) and peer evaluation by Dec 24 |
+| Week 16 | DEMO | Final Presentation Dec 21; CP3 (report, demo video, repo link) by Dec 24, submitted Dec 21; peer evaluation by Dec 27 |
 
 Deferred by default (labelled `deferred`, no sprint): B6 incremental drafting, A4 speaker
 separation, P4 HTTPS, C9 ergonomics. They are listed in the scope levers below.
